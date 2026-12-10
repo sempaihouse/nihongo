@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sempai House 復習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom, calm and encouraging
+   IDEA: a study desk with stacks of 答案用紙 sorted by level, then by skill
+   PICTURE: the tiles and cards themselves; the question card large at the top while testing
+   COLOUR and TYPE: teal 4C7578 desk, off-white paper, coral accent, rose for mistakes; Zen Maru Gothic for Japanese, Be Vietnam Pro for Vietnamese
+   LAYOUT: one centred column of 760px, header band with back button, cards below */
+:root{--jp:"Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;color-scheme:light dark;--desk:light-dark(#4C7578,#1d3133);--paper:light-dark(#FAF8F3,#22282a);--ink:light-dark(#2D2926,#ece8e1);--soft:light-dark(#6b6560,#a9a39b);--line:light-dark(#e4ded3,#3a4244);--teal:light-dark(#4C7578,#8fbfc2);--tint:light-dark(#E4EDED,#2b3a3c);--coral:#F39D63;--coralTint:light-dark(#FDEEE2,#3d2e24);--rose:light-dark(#C0504F,#e98d8d);--roseTint:light-dark(#fbe7e6,#3e2627);--ok:light-dark(#2f7a55,#7fd0a4);--okTint:light-dark(#e3f3ea,#1f3a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.jp,.q{font-family:var(--jp)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+rt{font-size:.5em;color:var(--soft);font-weight:500;letter-spacing:.02em}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{color:#fff;padding:26px 16px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;opacity:.92;flex-wrap:wrap}
+.brand b{background:var(--coral);color:#2D2926;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(255,255,255,.14);border:0;color:#fff;font-weight:700;padding:8px 16px;min-height:44px;border-radius:999px;font-size:15px}
+.back:hover{background:rgba(255,255,255,.24)}
+.back[hidden]{display:none}
+.top h1{font-family:var(--jp);font-size:clamp(30px,6vw,44px);line-height:1.1;margin:12px 0 6px;font-weight:700;text-wrap:balance}
+.top p{margin:0;opacity:.9;font-size:16px}
+</style>
+<header class="wrap top">
+  <div class="brand"><b>SEMPAI HOUSE</b><span id="crumb">Ôn tập bổ trợ</span></div>
+  <button class="back" id="back" hidden>← Quay lại</button>
+  <h1 id="hTitle">日本語の復習</h1>
+  <p id="hSub">Web ôn tập bổ trợ cho học viên Sempai House</p>
+</header>
+
+<style>
+.card{background:var(--paper);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.06)}
+.tiles{display:grid;gap:14px}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;width:100%;border:0;color:var(--ink);background:var(--paper);border-radius:18px;padding:18px 20px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5);transition:transform .15s}
+.tile:hover:not(.off){transform:translateY(-2px)}
+.tile.off{cursor:default;opacity:.72}
+.tile .no{width:64px;height:64px;border-radius:16px;background:var(--tint);color:var(--teal);display:grid;place-items:center;text-align:center;font-weight:800;line-height:1.1;font-size:20px;font-family:var(--jp)}
+.tile .no small{display:block;font-size:11px;font-weight:700;opacity:.8;font-family:"Be Vietnam Pro",sans-serif}
+.tile h2{font-family:var(--jp);font-size:21px;margin:0 0 2px;line-height:1.3}
+.tile p{margin:0;color:var(--soft);font-size:14px}
+.tile .side{text-align:right;font-size:13px;color:var(--soft);white-space:nowrap}
+.tile .side b{display:block;font-size:22px;color:var(--coral)}
+.go{color:var(--teal);font-weight:800}
+.soonTag{display:inline-block;background:var(--coralTint);color:#b0602a;border-radius:99px;padding:3px 10px;font-weight:700;font-size:12px}
+.lvl .no{width:76px;height:76px;font-size:30px;background:var(--teal);color:var(--paper)}
+.note{border:2px dashed rgba(255,255,255,.35);border-radius:18px;padding:16px 20px;color:#fff;opacity:.88;font-size:15px;margin-top:14px}
+.sec{color:#fff;font-size:15px;font-weight:700;margin:22px 4px 10px;opacity:.9}
+@media(max-width:480px){.tile{grid-template-columns:auto minmax(0,1fr)}.tile .side{grid-column:2;text-align:left}.tile .side b{display:inline;font-size:16px;margin-right:6px}}
+</style>
+<main class="wrap">
+<section class="view" id="vTiles">
+  <div class="tiles" id="tiles"></div>
+  <p class="note" id="tilesNote" hidden></p>
+</section>
+
+<section class="view" id="vSoon" hidden>
+  <div class="card"><h2 style="margin:0 0 8px;font-size:24px" id="soonTitle">Đang chuẩn bị</h2><p style="margin:0;color:var(--soft)" id="soonText">Nội dung phần này sẽ được giáo viên cập nhật sớm. Bạn quay lại sau nhé!</p></div>
+</section>
+
+<style>
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.prog .pb{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+.prog b{white-space:nowrap;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin-top:16px}
+.fc{perspective:800px;height:168px;border:0;background:transparent;padding:0;color:var(--ink);text-align:center}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.on .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;align-content:center;gap:2px;padding:10px;background:var(--paper);box-shadow:0 10px 22px -14px rgba(0,0,0,.55)}
+.face.b{transform:rotateY(180deg);background:var(--tint)}
+.face .n{position:absolute;top:8px;left:10px;font-size:12px;color:var(--soft);font-weight:700}
+.face .ch{font-family:var(--jp);font-size:58px;line-height:1.1}
+.face .va{font-family:var(--jp);font-size:15px;color:var(--soft)}
+.face .hv{font-weight:800;font-size:19px;color:var(--teal)}
+.face .mn{font-size:13px;line-height:1.35}
+.face .st{font-size:12px;color:var(--soft)}
+.fc.known .face.f::after{content:"✓";position:absolute;top:6px;right:10px;color:var(--ok);font-weight:800}
+.mk{margin-top:4px;min-height:32px;border-radius:99px;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:700;font-size:12px;padding:2px 10px}
+.fc.known .mk{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.tog{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--teal)}
+.fcHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+<section class="view" id="vBothu" hidden>
+  <div class="card">
+    <h2 style="margin:0 0 6px;font-size:22px">Luyện tập</h2>
+    <p style="margin:0 0 14px;color:var(--soft)">Mỗi lần 20 câu ngẫu nhiên: nhìn bộ thủ đoán tên Hán Việt, hoặc đọc tên chọn đúng bộ. Ưu tiên bộ bạn chưa làm đúng.</p>
+    <div class="prog"><span class="pb"><i id="radBar"></i></span><b id="radNum">0 / 214</b></div>
+    <div class="row" hidden><label class="lbl" for="name2" style="margin:0">Họ và tên</label></div>
+    <input hidden class="in" id="name2" autocomplete="name" placeholder="Ví dụ: Nguyễn Thị Lan" maxlength="60" style="margin:6px 0 14px">
+    <button class="btn primary" id="radGo" disabled>Bắt đầu 20 câu</button>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="fcHead"><h2 style="margin:0;font-size:22px">Thẻ lật bộ thủ</h2><b id="knownNum" style="color:var(--teal)"></b></div>
+    <p style="margin:6px 0 0;color:var(--soft)">Bấm vào thẻ để lật xem tên Hán Việt và nghĩa. Thuộc rồi thì bấm "Đã thuộc".</p>
+    <div class="chips" id="chips"></div>
+    <label class="tog"><input type="checkbox" id="hideKnown"> Ẩn các bộ đã thuộc</label>
+    <div class="fcgrid" id="fcgrid"></div>
+  </div>
+</section>
+
+<style>
+.hvg .fc{height:218px}
+.hvg .face .ch{font-size:64px}
+.hvg .face .hv{font-size:20px}
+.hvg .face .rd{font-family:var(--jp);font-size:13px;color:var(--soft)}
+.hvg .face .ex{font-family:var(--jp);font-size:13px;line-height:1.35}
+.kprog{margin:18px 0 4px}
+.kprog p{margin:0 0 6px;color:var(--soft);font-size:14px}
+</style>
+<section class="view" id="vHV" hidden>
+  <div class="card">
+    <div class="fcHead"><h2 style="margin:0;font-size:22px">Thẻ lật Hán Việt</h2><b id="hvKnown" style="color:var(--teal)"></b></div>
+    <p style="margin:6px 0 0;color:var(--soft)">Bấm vào thẻ để lật xem âm Hán Việt, nghĩa, cách đọc và từ ví dụ. Thuộc rồi thì bấm "Đã thuộc".</p>
+    <div class="chips" id="hvChips"></div>
+    <label class="tog"><input type="checkbox" id="hvHide"> Ẩn các chữ đã thuộc</label>
+    <div class="fcgrid hvg" id="hvGrid"></div>
+  </div>
+</section>
+
+<style>
+.ckchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:8px;scroll-snap-type:x proximity}
+@media(min-width:720px){.ckchips{flex-wrap:wrap;overflow:visible}}
+.ckc{flex:none;min-height:42px;padding:6px 14px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:14px;font-family:var(--jp);scroll-snap-align:start}
+.ckc.has{background:var(--paper);color:var(--teal)}
+.ckc.on{background:var(--coral);color:#2D2926}
+.ckc:disabled{opacity:.45;cursor:default}
+.ckc .dn{color:var(--ok);margin-left:4px}
+.ckc.on .dn{color:#2D2926}
+.cktitle{font-family:var(--jp);font-size:clamp(22px,4.5vw,28px);line-height:1.9;margin:6px 0 10px}
+.player{background:var(--tint);border-radius:14px;padding:12px;display:grid;gap:10px;margin-bottom:14px}
+.player audio{width:100%}
+.player .row .chip{background:var(--paper)}
+.player .row .chip.on{background:var(--teal);color:var(--paper)}
+.script{border-top:1px solid var(--line);margin-top:6px}
+.ln{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-family:var(--jp);font-size:18px;line-height:2.1}
+.ln .sp{font-weight:700;color:var(--teal);font-size:16px}
+.ln.cont{border-top:0;padding-top:0}
+.ln.sep{display:block;text-align:center;color:var(--soft);line-height:1;padding:8px 0;font-size:14px}
+@media(max-width:540px){.ln{grid-template-columns:1fr}.ln .sp{line-height:1.5}}
+.bl{font:inherit;font-size:17px;min-width:3em;padding:2px 6px;margin:0 2px;border:0;border-bottom:2px solid var(--coral);border-radius:6px 6px 0 0;background:var(--coralTint);color:var(--ink);text-align:center}
+.bl:focus{outline:2px solid var(--coral)}
+.bl.ok{border-color:var(--ok);background:var(--okTint)}
+.bl.ng{border-color:var(--rose);background:var(--roseTint)}
+.ans{color:var(--ok);font-weight:700;font-size:15px;margin-left:2px}
+.ckres{margin:14px 0 0;font-weight:700}
+</style>
+<section class="view" id="vCK" hidden>
+  <div class="ckchips" id="ckChips" role="tablist" aria-label="Chọn bài"></div>
+  <div class="card">
+    <span class="tag" id="ckTag"></span>
+    <h2 class="cktitle" id="ckTitle"></h2>
+    <div id="ckBody">
+      <div class="player">
+        <audio id="au" controls preload="metadata"></audio>
+        <div class="row"><button class="chip" id="ckBack">⟲ Lùi 5 giây</button><button class="chip on" data-r="1">Tốc độ 1x</button><button class="chip" data-r="0.75">0.75x</button></div>
+      </div>
+      <p class="hint" style="margin-top:0">Nghe hội thoại và điền từ còn thiếu vào ô trống. Viết kanji hay hiragana đều được tính đúng.</p>
+      <div class="script" id="ckScript"></div>
+      <div class="row" style="margin-top:16px"><button class="btn primary" id="ckCheck">Kiểm tra</button><button class="btn ghost" id="ckShow">Xem đáp án</button><button class="btn accent" id="ckNew">Đề mới</button></div>
+      <p class="ckres" id="ckRes" aria-live="polite"></p>
+    </div>
+    <p id="ckEmpty" hidden style="color:var(--soft);margin:0">Bài này chưa có file nghe. Giáo viên sẽ cập nhật sớm nhé!</p>
+  </div>
+</section>
+
+<style>
+.lock{max-width:460px;margin:0 auto;text-align:center}
+.lock .ic{width:72px;height:72px;margin:0 auto 10px;border-radius:20px;background:var(--teal);color:var(--paper);display:grid;place-items:center;font:700 30px var(--jp)}
+.lock h2{margin:0 0 6px;font-size:24px}
+.lock p{margin:0 0 16px;color:var(--soft)}
+.lock .in{text-align:center;letter-spacing:.08em}
+.lock .err{color:var(--rose);font-weight:700;min-height:24px;margin:10px 0 0}
+.lock .btn{width:100%;margin-top:12px}
+</style>
+<section class="view" id="vLock" hidden>
+  <div class="card lock">
+    <div class="ic" id="lockIc">N5</div>
+    <h2 id="lockTitle">Nhập mã khoá học</h2>
+    <p>Mã do giáo viên Sempai House cung cấp. Mỗi máy chỉ cần nhập một lần.</p>
+    <form id="lockForm" autocomplete="off">
+      <label class="lbl" for="lockIn" style="text-align:left">Mã khoá học</label>
+      <input class="in" id="lockIn" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="latin" placeholder="Nhập mã">
+      <button class="btn primary" type="submit">Vào học</button>
+      <p class="err" id="lockErr" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.kysep{flex:none;width:2px;align-self:stretch;background:rgba(255,255,255,.45);border-radius:2px;margin:4px 6px}
+.kyc{display:grid;justify-items:center;gap:0;line-height:1.25;padding:6px 14px 8px;min-height:52px;border-radius:16px}
+.kyc .nm{font-family:var(--jp);font-size:16px;line-height:1.7}
+.kyc small{font-family:"Be Vietnam Pro",sans-serif;font-size:11px;font-weight:500;opacity:.85}
+.kyh{font-family:var(--jp);font-size:clamp(26px,5vw,34px);line-height:1.6;margin:0}
+.kyh small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;color:var(--soft);font-weight:500;line-height:1.3}
+details.learn{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+details.learn summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.lb{margin:12px 0 0}
+.lb h4{margin:14px 0 6px;font-size:16px}
+.lb h4 b{display:inline-block;background:var(--teal);color:var(--paper);border-radius:8px;padding:1px 10px;margin-right:8px;font-size:14px}
+.lb .rule{margin:4px 0 8px;font-family:var(--jp);line-height:2}
+.exs{display:flex;flex-wrap:wrap;gap:8px}
+.lt{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 4px}
+.lt th{width:72px;background:var(--teal);color:var(--paper);font-weight:800;font-size:15px;vertical-align:middle;text-align:center;padding:8px 4px;line-height:1.3}
+.lt th small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.lt td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.lt tr.g1st td,.lt tr:first-child td{border-top:1.5px solid var(--line)}
+.lt tr+tr th{border-top:1.5px solid rgba(255,255,255,.35)}
+.lt .rl{font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.9;margin-bottom:6px}
+.lt .ex{background:var(--paper);border:1px solid var(--line)}
+.hl{color:#d0302f;font-weight:800}
+:root[data-theme=dark] .hl{color:#ff8a80}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hl{color:#ff8a80}}
+.st{color:#d0302f;font-weight:800;margin-left:1px}
+.lnote{font-size:14px;color:var(--soft);margin:6px 0 0}
+.ex{background:var(--tint);border-radius:10px;padding:2px 12px;font-family:var(--jp);font-size:17px;line-height:2.1}
+.ex i{font-style:normal;color:var(--coral);margin:0 6px}
+.ex.star{background:var(--coralTint)}
+.rowt{border-collapse:collapse;font-family:var(--jp);margin:8px 0;font-size:16px}
+.rowt td,.rowt th{border:1px solid var(--line);padding:3px 7px;text-align:center}
+.rowt th{font-family:"Be Vietnam Pro",sans-serif;font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap}
+.rowt tr.hl td,.rowt tr.hl th{background:var(--coralTint);color:var(--ink);font-weight:700}
+.kyq{font-family:var(--jp);font-size:clamp(28px,6vw,40px);line-height:1.8;margin:6px 0 2px;font-weight:700}
+.kyq small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:15px;color:var(--soft);font-weight:500;line-height:1.3}
+.kyto{font-family:var(--jp);font-size:18px;margin:4px 0 12px}
+.kyin{display:flex;gap:10px;flex-wrap:wrap}
+.kyin .in{flex:1 1 200px;font-family:var(--jp);font-size:20px}
+.grpb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fbx{margin-top:14px;border-radius:14px;padding:14px 16px;line-height:1.7}
+.fbx.y{background:var(--okTint)}.fbx.n{background:var(--roseTint)}
+.fbx .t{font-weight:800;margin-bottom:4px}
+.fbx.y .t{color:var(--ok)}.fbx.n .t{color:var(--rose)}
+.fbx .jp{font-size:19px}
+.fbx dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:6px 0 0}
+.fbx dt{color:var(--soft);font-size:14px;padding-top:3px}
+.fbx dd{margin:0}
+.kyset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;color:var(--soft);font-size:14px}
+.kyset select{font:inherit;font-size:15px;min-height:40px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:4px 8px}
+</style>
+<section class="view" id="vKY" hidden>
+  <div class="ckchips" id="kyChips" role="tablist" aria-label="Chọn thể"></div>
+  <div class="card">
+    <h2 class="kyh" id="kyTitle"></h2>
+    <details class="learn" id="kyLearn" open><summary>📘 Cách chia (bấm để ẩn / hiện)</summary><div class="lb" id="kyLearnBody"></div></details>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin:0 0 10px;font-size:18px">✏️ Luyện tập</h3>
+    <div class="meta"><span id="kyNum"></span><span id="kyScore"></span></div>
+    <div class="bar"><i id="kyBar"></i></div>
+    <div id="kyQBox">
+      <div class="kyq" id="kyQ"></div>
+      <p class="kyto" id="kyTo"></p>
+      <div id="kyAnsBox"></div>
+      <div id="kyFb"></div>
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="kyNext" hidden>Câu tiếp →</button></div>
+    </div>
+    <div id="kyEnd" hidden></div>
+    <div class="kyset"><label for="kyRange">Chỉ dùng động từ đã học đến</label><select id="kyRange"></select></div>
+  </div>
+</section>
+
+<style>
+label.lbl{display:block;font-weight:700;margin-bottom:6px}
+.in{width:100%;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+.in:focus{border-color:var(--teal);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:0;font-weight:700;font-size:16px}
+.primary{background:var(--teal);color:var(--paper)}
+.accent{background:var(--coral);color:#2D2926}
+.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.check{display:flex;gap:8px;align-items:center;margin:14px 0 20px;color:var(--soft);font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 4px}
+.parts div{background:var(--tint);border-radius:12px;padding:12px;font-size:14px;line-height:1.35}
+.parts b{display:block;font-size:22px;color:var(--teal)}
+@media(max-width:520px){.parts{grid-template-columns:1fr}.parts div{display:flex;gap:10px;align-items:center}.parts b{font-size:18px}}
+</style>
+<section class="card view" id="vStart" hidden>
+  <label class="lbl" for="name" hidden>Họ và tên của bạn</label>
+  <input hidden class="in" id="name" autocomplete="name" placeholder="Ví dụ: Nguyễn Thị Lan" maxlength="60">
+  <label class="check"><input type="checkbox" id="shuf" checked> Trộn thứ tự câu hỏi và đáp án</label>
+  <div class="row">
+    <button class="btn primary" id="go" disabled>Bắt đầu làm bài</button>
+    <span id="startHint" style="color:var(--soft);font-size:14px"></span>
+  </div>
+  <div class="parts" id="parts"></div>
+</section>
+
+<style>
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);font-weight:500}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:10px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+.tag{display:inline-block;background:var(--tint);color:var(--teal);font-weight:700;font-size:13px;border-radius:99px;padding:3px 12px;margin-right:6px}
+.hint{color:var(--soft);font-size:15px;margin:14px 0 4px}
+.q{font-size:clamp(22px,4.4vw,30px);line-height:1.9;margin:4px 0 22px;font-weight:700;overflow-wrap:anywhere}
+.q .blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--coral);margin:0 .15em}
+.q .bigc{display:inline-block;font-size:clamp(64px,14vw,96px);line-height:1.1;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:18px;transition:border-color .15s,background .15s}
+.opt span:last-child{line-height:1.9}
+.opt.mid span:last-child{font-size:24px;line-height:1.3}
+.opt.big span:last-child{font-size:36px;line-height:1.2;font-family:var(--jp)}
+.opt:hover:not(:disabled){border-color:var(--teal);background:var(--tint)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--teal);font-weight:800;font-size:14px;font-family:"Be Vietnam Pro",sans-serif;line-height:1}
+.opt.right{border-color:var(--ok);background:var(--okTint)}.opt.right .k{background:var(--ok);color:var(--paper)}
+.opt.wrong{border-color:var(--rose);background:var(--roseTint)}.opt.wrong .k{background:var(--rose);color:var(--paper)}
+.opt:disabled{cursor:default}
+.fb{min-height:52px;margin:18px 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fb p{margin:0;font-weight:700}
+.fb .y{color:var(--ok)}.fb .n{color:var(--rose)}
+</style>
+<section class="card view" id="vQuiz" hidden>
+  <div class="meta"><span id="qNum">Câu 1 / 30</span><span id="qScore">Đúng: 0</span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div><span class="tag" id="qPart"></span><span class="tag" id="qLesson"></span></div>
+  <p class="hint" id="qHint"></p>
+  <div class="q" id="qText" lang="ja"></div>
+  <div class="opts" id="qOpts"></div>
+  <div class="fb"><p id="qFb" aria-live="polite"></p><button class="btn primary" id="next" hidden>Câu tiếp →</button></div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:520px){.res{grid-template-columns:1fr;text-align:center}.res .row{justify-content:center}}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring b{font-size:42px;color:var(--teal)}.ring small{display:block;color:var(--soft);font-size:14px}
+.res h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 6px}
+.res p{margin:0 0 16px;color:var(--soft)}
+h3{font-size:18px;margin:28px 0 10px}
+.wl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wl li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.wl .jp{font-size:18px;font-weight:700;line-height:1.9}
+.wl .a{color:var(--ok);font-weight:700}.wl .x{color:var(--rose);text-decoration:line-through}
+.wl small{color:var(--soft)}
+.allok{background:var(--okTint);color:var(--ok);border-radius:12px;padding:14px 16px;font-weight:700}
+.copied{color:var(--ok);font-weight:700;font-size:14px}
+#copyBox{width:100%;min-height:90px;margin-top:10px;font:14px/1.5 "Be Vietnam Pro",sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+</style>
+<section class="card view" id="vResult" hidden>
+  <div class="res">
+    <div class="ring" id="ring" style="--p:0"><div><span><b id="rScore">0</b><small>/ 30 câu</small></span></div></div>
+    <div>
+      <h2 id="rTitle"></h2>
+      <p id="rSub"></p>
+      <div class="row">
+        <button class="btn accent" id="again">Làm lại từ đầu</button>
+        <button class="btn primary" id="redo">Ôn lại câu sai</button>
+        <button class="btn ghost" id="copy">Sao chép kết quả</button>
+      </div>
+      <p class="copied" id="copyMsg" aria-live="polite" style="margin:10px 0 0"></p>
+      <textarea id="copyBox" hidden readonly></textarea>
+    </div>
+  </div>
+  <h3 id="wTitle">Các câu cần ôn lại</h3>
+  <ul class="wl" id="wList"></ul>
+</section>
+
+<style>
+.hist{margin-top:22px;color:#fff}
+.hist h2{font-size:20px;margin:0 0 4px}
+.hist>p{margin:0 0 14px;opacity:.85;font-size:14px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 64px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px}
+.hrow .hb{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.hrow .hb i{display:block;height:100%;background:var(--coral)}
+.hrow b{text-align:right;white-space:nowrap}
+.hrow small{display:block;opacity:.75;font-size:13px}
+.empty{opacity:.8;font-size:15px;padding:8px 0}
+.clear{margin-top:12px;background:transparent;border:0;color:#fff;opacity:.75;text-decoration:underline;font-size:14px;min-height:44px;padding:0}
+@media(max-width:440px){.hrow{grid-template-columns:minmax(0,1fr) 64px}.hrow .hb{display:none}}
+</style>
+<section class="hist" id="hist" hidden>
+  <h2>Lịch sử làm bài của bạn</h2>
+  <p>Lưu riêng trên trình duyệt của máy này: mỗi học viên chỉ thấy lịch sử của mình.</p>
+  <div id="hList"></div>
+  <button class="clear" id="hClear" hidden>Xoá lịch sử trên máy này</button>
+</section>
+</main>
+
+<script>
+{
+const PARTS = {1:'Nghĩa của từ',2:'Chọn từ tiếng Nhật',3:'Điền từ vào câu',4:'Tên bộ thủ',5:'Nhận diện bộ thủ',6:'Âm Hán Việt',7:'Nghĩa của kanji',8:'Cách đọc',9:'Chọn từ đúng'};
+const HINTS = {1:'Chọn nghĩa tiếng Việt đúng.',2:'Chọn từ tiếng Nhật có nghĩa đúng.',3:'Chọn từ thích hợp điền vào chỗ trống.',4:'Bộ thủ dưới đây tên là gì?',5:'Chọn đúng bộ thủ.',6:'Chữ kanji này có âm Hán Việt là gì?',7:'Chữ kanji này nghĩa là gì?',8:'Chọn cách đọc đúng của từ.',9:'Chọn từ tiếng Nhật đúng nghĩa.'};
+
+// ===== Từ vựng N4 (cứ 3 bài 1 bài ôn). Câu: [phần, bài, đề, [đáp án], vị trí đúng, gợi ý nghĩa]; Chữ{よみ} = furigana
+const N4_GOI = [
+ {id:'t26-28', title:'第26〜28課　語彙テスト', lessons:'26・27・28', q:[
+ [1,26,'「探{さが}します」',['Nhặt, lượm','Tìm, tìm kiếm','Liên lạc','Kiểm tra, khám bệnh'],1],
+ [1,26,'「間{ま}に 合{あ}います」',['Chậm, muộn (giờ)','Gặp nhau','Kịp (giờ)','Làm'],2],
+ [1,26,'「拾{ひろ}います」',['Nhặt, lượm','Đổ (rác)','Tìm kiếm','Dọn dẹp'],0],
+ [1,26,'「財布{さいふ}」',['Rác','Chai','Lon','Ví'],3],
+ [1,27,'「飼{か}います」（ペットを 飼{か}います）',['Mua','Nuôi','Chạy','Bay'],1],
+ [1,27,'「はっきり」',['Rõ ràng','Trực tiếp','Khá, tương đối','Lúc nào cũng'],0],
+ [1,27,'「心配{しんぱい}（な）」',['Kỳ lạ','Tuyệt vời','Rất thích','Lo lắng'],3],
+ [1,28,'「選{えら}びます」',['Múa','Nhai, cắn','Lựa, lựa chọn','Ghi lại'],2],
+ [1,28,'「熱心{ねっしん}（な）」',['Nghiêm túc, ngoan','Nhiệt tình','Siêu, giỏi','Vừa vặn'],1],
+ [1,28,'「景色{けしき}」',['Hiệu làm đẹp','Nhà bếp','Phong cảnh','Kinh nghiệm'],2],
+ [1,26,'「連絡{れんらく}します」',['Ghi lại','Kiểm tra','Liên lạc','Tìm kiếm'],2],
+ [1,27,'「ほかの」',['Rõ ràng','Khác','Lúc nào đó','Sau (thời gian)'],1],
+ [1,28,'「たいてい」',['Một lúc','Hơn nữa','Vì thế','Thường thì'],3],
+ [2,27,'Pháo hoa',['波{なみ}','声{こえ}','花火{はなび}','鳥{とり}'],2],
+ [2,26,'Chậm, muộn (giờ)',['遅{おく}れます','間{ま}に 合{あ}います','連絡{れんらく}します','探{さが}します'],0],
+ [2,28,'Giá cả',['給料{きゅうりょう}','品物{しなもの}','ボーナス','値段{ねだん}'],3],
+ [2,27,'Nghe thấy (âm thanh)',['見えます','聞こえます','できます','開{ひら}きます'],1],
+ [2,28,'Con gái (của mình)',['息子{むすこ}','娘{むすめ}さん','娘{むすめ}','息子{むすこ}さん'],2],
+ [2,28,'Vừa vặn',['ちょうど いい','偉{えら}い','まじめ','すばらしい'],0],
+ [2,28,'Kinh nghiệm',['人気{にんき}','力{ちから}','経験{けいけん}','景色{けしき}'],2],
+ [2,27,'Thú cưng, động vật nuôi',['ペット','パーティールーム','マンション','キッチン'],0],
+ [2,26,'Tình nguyện viên',['フリーマーケット','ボランティア','クリーニング','イベント'],1],
+ [3,26,'急{いそ}いで 行けば、9時の 電車に ＿＿よ。',['遅{おく}れます','見えます','間{ま}に 合{あ}います','できます'],2],
+ [3,27,'駅の 前に 新しい スーパーが ＿＿、便利{べんり}に なりました。',['できて','見えて','聞こえて','開{ひら}いて'],0],
+ [3,27,'部屋{へや}の 窓{まど}から 富士山{ふじさん}が ＿＿。',['見ます','聞こえます','できます','見えます'],3],
+ [3,28,'この 店の パンは よく ＿＿います。',['踊{おど}って','売{う}れて','かんで','選{えら}んで'],1],
+ [3,28,'ガムを ＿＿ながら、勉強{べんきょう}しては いけません。',['かみ','踊{おど}り','通{かよ}い','選{えら}び'],0],
+ [3,26,'部屋{へや}が まだ ＿＿いませんね。',['出して','拾{ひろ}って','片{かた}づいて','建{た}てて'],2,'Phòng vẫn chưa được dọn gọn gàng nhỉ.'],
+ [3,26,'燃{も}える ごみは どこに ＿＿ら いいですか。',['拾{ひろ}った','出した','探{さが}した','連絡{れんらく}した'],1,'Tôi nên đổ rác cháy được ở đâu?'],
+ [3,27,'ひらがな＿＿ 書けません。',['だけ','も','は','しか'],3,'Tôi chỉ viết được hiragana thôi.']
+ ]},
+ {id:'t29-31', title:'第29〜31課　語彙テスト', lessons:'29・30・31', q:[
+ [1,29,'「割{わ}れます」（コップが〜）',['Gãy','Rách','Vỡ','Hỏng'],2],
+ [1,29,'「汚{よご}れます」（服が〜）',['Bẩn','Ướt','Rách','Bung, rời'],0],
+ [1,29,'「落{お}とします」',['Nhặt lên','Thả xuống, đánh rơi','Lau, chùi','Thay'],1],
+ [1,29,'「忘{わす}れ物{もの}」',['Đồ bỏ quên','Hành lý','Giấy tờ','Quà tặng'],0],
+ [1,30,'「飾{かざ}ります」',['Treo','Sắp xếp','Dán','Trang trí'],3],
+ [1,30,'「植{う}えます」',['Trồng','Tưới','Cất','Để lại'],0],
+ [1,30,'「予習{よしゅう}します」',['Ôn tập','Chuẩn bị bài','Quyết định','Thu dọn'],1],
+ [1,30,'「引{ひ}き出{だ}し」',['Gương','Bình hoa','Ngăn kéo','Thùng rác'],2],
+ [1,30,'「隅{すみ}」',['Chính giữa','Xung quanh','Lối vào','Góc'],3],
+ [1,31,'「続{つづ}けます」',['Bắt đầu','Tiếp tục','Kết thúc','Nghỉ ngơi'],1],
+ [1,31,'「申{もう}し込{こ}みます」',['Đăng ký','Dự thi','Phát biểu','Xin nghỉ'],0],
+ [1,31,'「温泉{おんせん}」',['Sở thú','Nhà thờ','Suối nước nóng','Cao học'],2],
+ [1,31,'「ずっと」',['Chắc là','Vẫn','Một lúc','Suốt'],3],
+ [2,29,'Gãy (cây, cành)',['折{お}れます','破{やぶ}れます','外{はず}れます','壊{こわ}れます'],0],
+ [2,29,'Nhân viên nhà ga',['交番{こうばん}','駅前{えきまえ}','駅員{えきいん}','書類{しょるい}'],2],
+ [2,29,'Trả lời',['スピーチ','返事{へんじ}','書類{しょるい}','地震{じしん}'],1],
+ [2,30,'Gương',['花瓶{かびん}','人形{にんぎょう}','引{ひ}き出{だ}し','鏡{かがみ}'],3],
+ [2,30,'Hành lang',['廊下{ろうか}','玄関{げんかん}','壁{かべ}','池{いけ}'],0],
+ [2,30,'Ôn tập',['予習{よしゅう}します','決{き}めます','復習{ふくしゅう}します','並{なら}べます'],2],
+ [2,31,'Lễ cưới',['展覧会{てんらんかい}','結婚式{けっこんしき}','お葬式{そうしき}','入学{にゅうがく}試験{しけん}'],1],
+ [2,31,'Ngày nghỉ liên tục',['休憩{きゅうけい}','作文{さくぶん}','連休{れんきゅう}','発表{はっぴょう}'],2],
+ [2,31,'Chi nhánh',['本社{ほんしゃ}','支店{してん}','大学院{だいがくいん}','教会{きょうかい}'],1],
+ [3,29,'風{かぜ}で 木の 枝{えだ}が ＿＿います。',['折{お}れて','割{わ}れて','破{やぶ}れて','汚{よご}れて'],0],
+ [3,29,'この ドアは かぎが ＿＿います。',['掛{か}かって','消{き}えて','外{はず}れて','止{と}まって'],0,'Cửa này đang khoá.'],
+ [3,29,'だれも いないのに、電気が ＿＿いますね。',['つけて','ついて','消{け}して','開{あ}いて'],1,'Không có ai mà đèn vẫn đang sáng nhỉ.'],
+ [3,30,'授業{じゅぎょう}の 前に、よく ＿＿おいて ください。',['復習{ふくしゅう}して','片{かた}づけて','予習{よしゅう}して','決{き}めて'],2,'Trước giờ học, hãy chuẩn bị bài kỹ nhé.'],
+ [3,30,'壁{かべ}に カレンダーが ＿＿あります。',['植{う}えて','掛{か}けて','並{なら}べて','しまって'],1],
+ [3,30,'はさみを 使ったら、元{もと}の 所{ところ}に ＿＿おいて ください。',['飾{かざ}って','植{う}えて','掛{か}けて','戻{もど}して'],3],
+ [3,31,'来月、日本語能力試験{にほんごのうりょくしけん}を ＿＿つもりです。',['取{と}る','受{う}ける','続{つづ}ける','見{み}つける'],1],
+ [3,31,'来週、休みを ＿＿予定{よてい}です。',['受{う}ける','申{もう}し込{こ}む','取{と}る','休憩{きゅうけい}する'],2,'Tuần sau tôi định xin nghỉ.']
+ ]},
+ {id:'t32-34', title:'第32〜34課　語彙テスト', lessons:'32・33・34', q:[
+ [1,32,'「成功{せいこう}します」',['Thất bại','Thành công','Đỗ (kỳ thi)','Cố gắng'],1],
+ [1,32,'「合格{ごうかく}します」',['Đỗ (kỳ thi)','Trượt (kỳ thi)','Thành công','Tham gia'],0],
+ [1,32,'「冷{ひ}やします」',['Làm nóng','Làm khô','Làm mát, làm lạnh','Rửa sạch'],2],
+ [1,32,'「うるさい」',['Yên tĩnh','Kỳ lạ, thú vị','Đủ','Ồn ào'],3],
+ [1,32,'「十分{じゅうぶん}（な）」',['Đủ','Quá sức','Nguy hiểm','Miễn phí'],0],
+ [1,33,'「逃{に}げます」',['Ném','Trốn','Làm ồn','Bỏ cuộc'],1],
+ [1,33,'「あきらめます」',['Tuân thủ','Nói lại','Bỏ cuộc, từ bỏ','Chú ý'],2],
+ [1,33,'「締{し}め切{き}り」',['Quy tắc','Giảm giá','Lối ra','Hạn chót'],3],
+ [1,33,'「危険{きけん}」',['Nguy hiểm','Cấm vào','Cấm sử dụng','Chạy chậm'],0],
+ [1,33,'「割引{わりびき}」',['Miễn phí','Giảm giá','Tiền phạt','Đang tuyển'],1],
+ [1,34,'「組{く}み立{た}てます」',['Gập, bẻ','Đánh (răng)','Lắp ráp','Hỏi'],2],
+ [1,34,'「説明書{せつめいしょ}」',['Hình vẽ minh hoạ','Sách hướng dẫn','Đường kẻ','Mũi tên'],1],
+ [1,34,'「さっき」',['Tối qua','Trước đây','Chiều tối','Lúc nãy'],3],
+ [2,32,'Tạnh (mưa)',['晴{は}れます','曇{くも}ります','止{や}みます','続{つづ}きます'],2],
+ [2,32,'Bị cảm',['かぜを ひきます','けがを します','やけどを します','せきが 出ます'],0],
+ [2,32,'Tối nay',['夕方{ゆうがた}','今夜{こんや}','今朝{けさ}','遅{おそ}く'],1],
+ [2,33,'Lối ra',['入口','出口','非常口{ひじょうぐち}','受付{うけつけ}'],1],
+ [2,33,'Cảnh sát',['警察{けいさつ}','規則{きそく}','罰金{ばっきん}','地震{じしん}'],0],
+ [2,33,'Ghế, chỗ (ngồi)',['マーク','ボール','席{せき}','線{せん}'],2],
+ [2,34,'Hỏi',['説明{せつめい}します','質問{しつもん}します','注意{ちゅうい}します','出席{しゅっせき}します'],1],
+ [2,34,'Màu nâu',['黄色{きいろ}','紺{こん}','茶色{ちゃいろ}','黒{くろ}'],2],
+ [2,34,'(Vị) khách',['お客{きゃく}さん','お城{しろ}','お茶{ちゃ}','お皿{さら}'],0],
+ [3,32,'道が ＿＿いるかも しれませんから、早{はや}く 出かけましょう。',['込{こ}んで','空{す}いて','晴{は}れて','曇{くも}って'],0],
+ [3,32,'あしたは いい 天気で、よく ＿＿でしょう。',['曇{くも}る','止{や}む','晴{は}れる','込{こ}む'],2],
+ [3,32,'ビールは 冷蔵庫{れいぞうこ}で ＿＿おきましょう。',['止{や}んで','冷{ひ}やして','続{つづ}いて','晴{は}れて'],1],
+ [3,33,'あそこに 何と ＿＿ありますか。…「使用中{しようちゅう}」です。',['読{よ}んで','言{い}って','伝{つた}えて','書{か}いて'],3],
+ [3,33,'田中さんに、あしたの 会議{かいぎ}に 出席{しゅっせき}できないと ＿＿いただけませんか。',['伝{つた}えて','守{まも}って','注意{ちゅうい}して','戻{もど}って'],0],
+ [3,33,'約束{やくそく}は 必{かなら}ず ＿＿ください。',['投{な}げて','逃{に}げて','守{まも}って','外{はず}して'],2],
+ [3,34,'説明書{せつめいしょ}の ＿＿の とおりに、組{く}み立{た}てて ください。',['線{せん}','図{ず}','城{しろ}','席{せき}'],1,'Hãy lắp ráp đúng theo hình vẽ trong sách hướng dẫn.'],
+ [3,34,'寝る 前に、歯{は}を ＿＿ください。',['磨{みが}いて','折{お}って','差{さ}して','つけて'],0]
+ ]},
+ {id:'t35-37', title:'第35〜37課　語彙テスト', lessons:'35・36・37', q:[
+ [1,35,'「咲{さ}きます」（花が〜）',['Rụng','Nở','Héo','Trồng'],1],
+ [1,35,'「近所{きんじょ}」',['Hàng xóm','Nước ngoài','Tầng thượng','Đảo'],0],
+ [1,35,'「機会{きかい}」',['Thiết bị','Sự cho phép','Cơ hội','Lịch sử'],2],
+ [1,35,'「正{ただ}しい」',['Chi tiết','Cần thiết','Đặc biệt','Đúng'],3],
+ [1,35,'「海外{かいがい}」',['Cảng','Nước ngoài','Đằng ấy, phía đối diện','Leo núi'],1],
+ [1,36,'「慣{な}れます」（仕事に〜）',['Quen với','Gặp (tai nạn)','Quá (giờ)','Tiết kiệm tiền'],0],
+ [1,36,'「貯金{ちょきん}します」',['Tiêu tiền','Đổi tiền','Tiết kiệm tiền','Vay tiền'],2],
+ [1,36,'「このごろ」',['Ngày xưa','Hàng tuần','Cuối cùng thì cũng','Dạo này'],3],
+ [1,36,'「できるだけ」',['Tuyệt đối','Trong khả năng có thể','Nhất định','Hầu hết'],1],
+ [1,37,'「褒{ほ}めます」',['Khen','Mắng','Mời, rủ','Nhờ'],0],
+ [1,37,'「踏{ふ}みます」',['Lấy cắp','Làm hỏng','Dẫm','Làm bẩn'],2],
+ [1,37,'「輸出{ゆしゅつ}します」',['Nhập khẩu','Biên dịch','Phát minh','Xuất khẩu'],3],
+ [1,37,'「泥棒{どろぼう}」',['Cảnh sát','Kẻ trộm','Đồng nghiệp','Ai đó'],1],
+ [2,35,'Khỏi (bệnh)',['治{なお}ります','変{か}わります','困{こま}ります','付{つ}けます'],0],
+ [2,35,'Đảo',['港{みなと}','島{しま}','屋上{おくじょう}','向{む}こう'],1],
+ [2,35,'Rèm cửa',['レバー','キー','カーテン','ひも'],2],
+ [2,36,'Bị hỏng, bị thiu (thức ăn)',['腐{くさ}ります','過{す}ぎます','慣{な}れます','貯金{ちょきん}します'],0],
+ [2,36,'Hàng tháng',['毎週{まいしゅう}','毎月{まいつき}','毎年{まいとし}','毎日'],1],
+ [2,36,'Tuyệt đối',['必{かなら}ず','かなり','絶対{ぜったい}に','やっと'],2],
+ [2,37,'Nhập khẩu',['輸出{ゆしゅつ}します','翻訳{ほんやく}します','発見{はっけん}します','輸入{ゆにゅう}します'],3],
+ [2,37,'Gạo',['米{こめ}','麦{むぎ}','石油{せきゆ}','原料{げんりょう}'],0],
+ [2,37,'Trên toàn thế giới',['何語{なにご}','世紀{せいき}','世界中{せかいじゅう}','本物{ほんもの}'],2],
+ [3,35,'春{はる}に なれば、桜{さくら}が ＿＿。',['変{か}わります','咲{さ}きます','治{なお}ります','困{こま}ります'],1],
+ [3,35,'マウスで ここを ＿＿すれば、画面{がめん}が 変{か}わります。',['入力{にゅうりょく}','貯金{ちょきん}','招待{しょうたい}','クリック'],3],
+ [3,36,'日本の 生活{せいかつ}に もう ＿＿か。',['慣{な}れました','過{す}ぎました','腐{くさ}りました','会{あ}いました'],0],
+ [3,36,'冷蔵庫{れいぞうこ}に 入れないと、食べ物が ＿＿よ。',['慣{な}れます','過{す}ぎます','腐{くさ}ります','変{か}わります'],2],
+ [3,36,'家が 買えるように、毎月{まいつき} ＿＿います。',['招待{しょうたい}して','貯金{ちょきん}して','輸出{ゆしゅつ}して','注意{ちゅうい}して'],1],
+ [3,37,'電車の 中で 足を ＿＿ました。',['褒{ほ}められ','誘{さそ}われ','踏{ふ}まれ','頼{たの}まれ'],2],
+ [3,37,'テストで 100点{てん}を 取って、先生に ＿＿ました。',['しかられ','踏{ふ}まれ','取{と}られ','褒{ほ}められ'],3],
+ [3,37,'この 車は 日本から アメリカへ ＿＿います。',['輸出{ゆしゅつ}されて','輸入{ゆにゅう}されて','発見{はっけん}されて','翻訳{ほんやく}されて'],0,'Xe này được xuất khẩu từ Nhật sang Mỹ.']
+ ]},
+ {id:'t38-40', title:'第38〜40課　語彙テスト', lessons:'38・39・40', q:[
+ [1,38,'「育{そだ}てます」',['Vận chuyển','Chăm sóc, nuôi dạy','Nhập viện','Tham gia'],1],
+ [1,38,'「入院{にゅういん}します」',['Nhập viện','Ra viện','Khám bệnh','Thăm hỏi'],0],
+ [1,38,'「習慣{しゅうかん}」',['Sức khoẻ','Tính cách','Thói quen, tập quán','Phương pháp'],2],
+ [1,38,'「指輪{ゆびわ}」',['Con dấu','Điện nguồn','Em bé','Nhẫn'],3],
+ [1,38,'「海岸{かいがん}」',['Bờ biển','Nhà máy','Làng','Trước ga'],0],
+ [1,39,'「びっくりします」',['Thất vọng','Giật mình','Yên tâm','Cãi nhau'],1],
+ [1,39,'「がっかりします」',['Giật mình','Yên tâm','Thất vọng','Ly hôn'],2],
+ [1,39,'「複雑{ふくざつ}（な）」',['Vướng víu','Đơn giản','Cứng','Phức tạp'],3],
+ [1,39,'「恥{は}ずかしい」',['Xấu hổ, ngượng','Buồn','Bẩn','Vui'],0],
+ [1,39,'「台風{たいふう}」',['Sóng thần','Bão','Sấm','Động đất'],1],
+ [1,40,'「確{たし}かめます」',['Đếm','Đo, cân','Xác nhận','Thảo luận'],2],
+ [1,40,'「到着{とうちゃく}します」',['Xuất phát','Say rượu','Thuận lợi','Đến (nơi)'],3],
+ [1,40,'「忘年会{ぼうねんかい}」',['Tiệc cuối năm','Tiệc đầu năm','Tăng hai','Buổi phát biểu'],0],
+ [2,38,'Tắt (điện nguồn)',['入{い}れます','切{き}ります','掛{か}けます','つきます'],1],
+ [2,38,'Nhà máy',['工場{こうじょう}','村{むら}','海岸{かいがん}','小学校{しょうがっこう}'],0],
+ [2,38,'Năm kia',['ゆうべ','さっき','おととし','このごろ'],2],
+ [2,39,'Ly hôn',['結婚{けっこん}します','安心{あんしん}します','けんかします','離婚{りこん}します'],3],
+ [2,39,'Hoả hoạn',['事故{じこ}','火事{かじ}','地震{じしん}','雷{かみなり}'],1],
+ [2,39,'Mềm',['かたい','汚{きたな}い','やわらかい','悲{かな}しい'],2],
+ [2,40,'Cần thiết',['必要{ひつよう}','特別{とくべつ}','複雑{ふくざつ}','十分{じゅうぶん}'],0],
+ [2,40,'Đếm',['測{はか}ります','数{かぞ}えます','確{たし}かめます','相談{そうだん}します'],1],
+ [2,40,'Vết thương, vết xước',['まちがい','表{おもて}','傷{きず}','裏{うら}'],2],
+ [3,38,'出かける とき、かぎを ＿＿のを 忘{わす}れました。',['切{き}る','入{い}れる','運{はこ}ぶ','掛{か}ける'],3],
+ [3,38,'寝る 前に、パソコンの 電源{でんげん}を ＿＿ください。',['入{い}れて','切{き}って','掛{か}けて','押{お}して'],1],
+ [3,39,'その ニュースを 聞いて、＿＿しました。',['がっかり','あんしん','びっくり','けんか'],2,'Nghe tin đó, tôi giật mình.'],
+ [3,39,'台風{たいふう}で 木が ＿＿。',['倒{たお}れました','通{とお}りました','太{ふと}りました','答{こた}えました'],0],
+ [3,39,'道が ＿＿ので、地図{ちず}を かいて ください。',['邪魔{じゃま}な','複雑{ふくざつ}な','恥{は}ずかしい','やわらかい'],1],
+ [3,40,'飛行機{ひこうき}が 何時に ＿＿か、分かりません。',['出発{しゅっぱつ}する','酔{よ}う','測{はか}る','到着{とうちゃく}する'],3,'Tôi không biết mấy giờ máy bay đến nơi.'],
+ [3,40,'この ズボンは サイズが ＿＿かどうか、はいて みます。',['合{あ}う','出る','酔{よ}う','数{かぞ}える'],0],
+ [3,40,'この 箱{はこ}の ＿＿を 量{はか}って ください。',['成績{せいせき}','様子{ようす}','重{おも}さ','まちがい'],2]
+ ]},
+ {id:'t41-43', title:'第41〜43課　語彙テスト', lessons:'41・42・43', q:[
+ [1,41,'「珍{めずら}しい」',['Dễ thương','Hiếm','Thân thiện','Hiền lành'],1],
+ [1,41,'「お年玉{としだま}」',['Tiền mừng tuổi','Quà thăm hỏi','Quà mừng','Bưu thiếp'],0],
+ [1,41,'「興味{きょうみ}」',['Thông tin','Ngữ pháp','Hứng thú, quan tâm','Phát âm'],2],
+ [1,41,'「手袋{てぶくろ}」',['Khăn tay','Tất, vớ','Túi','Găng tay'],3],
+ [1,41,'「この間{あいだ}」',['Vừa rồi','Dạo này','Lúc nãy','Sắp tới'],0],
+ [1,42,'「包{つつ}みます」',['Trộn','Gói','Đun sôi','Xếp hàng'],1],
+ [1,42,'「計算{けいさん}します」',['Xếp hàng','Đun sôi','Tính, tính toán','Gói'],2],
+ [1,42,'「丈夫{じょうぶ}（な）」',['Nhàn','Lạ','Hạnh phúc','Chắc chắn'],3],
+ [1,42,'「目的{もくてき}」',['Mục đích','Niềm vui','Luận văn','Giáo dục'],0],
+ [1,42,'「平和{へいわ}」',['Chiến tranh','Hoà bình','Chính trị','Pháp luật'],1],
+ [1,43,'「減{へ}ります」',['Tăng','Lên (giá)','Giảm','Rơi'],2],
+ [1,43,'「つまらない」',['Ngon','Dở','Lạ','Chán, không hay'],3],
+ [1,43,'「楽{らく}（な）」',['Nhàn, nhàn nhã','Hạnh phúc','Lạ','Hiền lành'],0],
+ [2,41,'Cháu (của mình)',['祖父{そふ}','孫{まご}','お孫{まご}さん','祖母{そぼ}'],1],
+ [2,41,'Máy sưởi',['冷房{れいぼう}','温度{おんど}','暖房{だんぼう}','ドライバー'],2],
+ [2,41,'Trường mầm non',['小学校{しょうがっこう}','中学校{ちゅうがっこう}','大学院{だいがくいん}','幼稚園{ようちえん}'],3],
+ [2,42,'Luật sư',['弁護士{べんごし}','音楽家{おんがくか}','管理人{かんりにん}','医者'],0],
+ [2,42,'Ấm đun nước',['ミキサー','やかん','ふた','缶切{かんき}り'],1],
+ [2,42,'Nhiệt kế',['温度{おんど}','計算{けいさん}','体温計{たいおんけい}','材料{ざいりょう}'],2],
+ [2,43,'Xăng',['パンフレット','ドライブ','ばら','ガソリン'],3],
+ [2,43,'Hạnh phúc',['幸{しあわ}せ','変{へん}','楽{らく}','丈夫{じょうぶ}'],0],
+ [2,43,'Lý do',['目的{もくてき}','理由{りゆう}','情報{じょうほう}','中身{なかみ}'],1],
+ [3,41,'先生に 辞書{じしょ}を ＿＿。',['くださいました','あげました','いただきました','やりました'],2,'Tôi đã được thầy giáo cho cuốn từ điển.'],
+ [3,41,'毎朝 犬に えさを ＿＿。',['いただきます','くださいます','もらいます','やります'],3],
+ [3,42,'お湯{ゆ}を ＿＿のに、やかんを 使います。',['沸{わ}かす','混{ま}ぜる','包{つつ}む','並{なら}ぶ'],0],
+ [3,42,'プレゼントを きれいな 紙で ＿＿ください。',['混{ま}ぜて','包{つつ}んで','並{なら}んで','計算{けいさん}して'],1],
+ [3,42,'家を 買う ために、銀行で ＿＿を 借ります。',['ボーナス','材料{ざいりょう}','ローン','平和{へいわ}'],2],
+ [3,43,'シャツの ボタンが ＿＿そうですよ。',['切{き}れ','減{へ}り','増{ふ}え','とれ'],3],
+ [3,43,'ガソリンが ＿＿そうです。早く 入れましょう。',['なくなり','落{お}ち','上{あ}がり','増{ふ}え'],0],
+ [3,43,'この 料理は ＿＿ので、もう 食べたくないです。',['うまい','まずい','やさしい','幸{しあわ}せな'],1]
+ ]},
+ {id:'t44-46', title:'第44〜46課　語彙テスト', lessons:'44・45・46', q:[
+ [1,44,'「泣{な}きます」',['Cười','Khóc','Ngủ','Trượt'],1],
+ [1,44,'「乾{かわ}きます」（シャツが〜）',['Khô','Ướt','Bẩn','Rách'],0],
+ [1,44,'「薄{うす}い」（味が〜）',['Đặc, đậm','Dày','Loãng, nhạt','Nguy hiểm'],2],
+ [1,44,'「空気{くうき}」',['Nước mắt','Lượng','Thời tiết','Không khí'],3],
+ [1,44,'「和食{わしょく}」',['Món ăn kiểu Nhật','Món ăn kiểu Tây','Thức ăn','Áo quần giặt'],0],
+ [1,45,'「信{しん}じます」',['Thông báo','Tin','Huỷ','Chiến thắng'],1],
+ [1,45,'「領収書{りょうしゅうしょ}」',['Phiếu bảo hành','Câu trả lời','Hoá đơn','Đồng hồ báo thức'],2],
+ [1,45,'「急{きゅう}に」',['Cố, gắng','Kể cả như thế','Vừa mới','Đột nhiên'],3],
+ [1,45,'「中止{ちゅうし}」',['Huỷ (bỏ)','Cắm trại','Điểm số','Xuất phát'],0],
+ [1,46,'「届{とど}きます」（荷物{にもつ}が〜）',['Đưa, trao','Đến (hành lý)','Nướng','Trở về'],1],
+ [1,46,'「留守{るす}」',['Nguyên nhân','Nửa năm','Vắng nhà','Tình trạng'],2],
+ [1,46,'「たった今{いま}」',['Ngay cả bây giờ','Vừa đúng','Lúc nào đó','Vừa mới'],3],
+ [1,46,'「原因{げんいん}」',['Nguyên nhân','Sự việc','Trình tự','Kết quả'],0],
+ [2,44,'Cười',['泣{な}きます','笑{わら}います','眠{ねむ}ります','滑{すべ}ります'],1],
+ [2,44,'An toàn',['危険{きけん}','安心{あんしん}','安全{あんぜん}','丈夫{じょうぶ}'],2],
+ [2,44,'Nước mắt',['空気{くうき}','量{りょう}','洗濯物{せんたくもの}','涙{なみだ}'],3],
+ [2,45,'Phiếu bảo hành',['保証書{ほしょうしょ}','領収書{りょうしゅうしょ}','説明書{せつめいしょ}','回答{かいとう}'],0],
+ [2,45,'Thông báo',['信{しん}じます','知{し}らせます','キャンセルします','セットします'],1],
+ [2,45,'Kêu, reo (chuông)',['泣{な}きます','眠{ねむ}ります','鳴{な}ります','起{お}きます'],2],
+ [2,46,'Tốt nghiệp',['入学{にゅうがく}します','卒業{そつぎょう}します','留学{りゅうがく}します','合格{ごうかく}します'],1],
+ [2,46,'Đưa, trao',['届{とど}きます','焼{や}きます','向{む}かいます','渡{わた}します'],3],
+ [2,46,'Sàn (nhà)',['床{ゆか}','壁{かべ}','屋上{おくじょう}','廊下{ろうか}'],0],
+ [3,44,'雨で 道が ＿＿やすいですから、気を つけて ください。',['乾{かわ}き','滑{すべ}り','泣{な}き','笑{わら}い'],1],
+ [3,44,'この コーヒーは ＿＿すぎます。お湯{ゆ}を 足{た}して ください。',['薄{うす}','厚{あつ}','濃{こ}','細{ほそ}'],2],
+ [3,44,'一人ですから、部屋は ＿＿に します。',['ツイン','カット','ショート','シングル'],3],
+ [3,45,'火事{かじ}の 場合{ばあい}は、＿＿に 電話して ください。',['119番{ばん}','110番{ばん}','係員{かかりいん}','フロント'],0],
+ [3,45,'雨の 場合{ばあい}は、キャンプは ＿＿です。',['優勝{ゆうしょう}','中止{ちゅうし}','スタート','回答{かいとう}'],1],
+ [3,45,'目覚{めざ}まし時計が ＿＿のに、起きられませんでした。',['泣{な}いた','眠{ねむ}った','鳴{な}った','乾{かわ}いた'],2],
+ [3,46,'荷物{にもつ}は きのう 送{おく}りましたから、今日 ＿＿はずです。',['渡{わた}す','焼{や}ける','向{む}かう','届{とど}く'],3],
+ [3,46,'今 パンが ＿＿ところです。もう 少し 待って ください。',['焼{や}ける','届{とど}く','渡{わた}す','転{ころ}ぶ'],0]
+ ]},
+ {id:'t47-49', title:'第47〜49課　語彙テスト', lessons:'47・48・49', q:[
+ [1,47,'「集{あつ}まります」（人が〜）',['Chia tay','Tập trung','Qua đời','Thổi'],1],
+ [1,47,'「厳{きび}しい」',['Nghiêm khắc','Khủng khiếp','Sợ, đáng sợ','Hiền lành'],0],
+ [1,47,'「人口{じんこう}」',['Dữ liệu','Thực nghiệm','Dân số','Khoa học'],2],
+ [1,47,'「賛成{さんせい}」',['Phản đối','Đính ước','Quan hệ','Tán thành'],3],
+ [1,47,'「救急車{きゅうきゅうしゃ}」',['Xe tuần tra cảnh sát','Xe cấp cứu','Xe cứu hoả','Xe buýt'],1],
+ [1,48,'「降{お}ろします」',['Đưa đến','Ghi âm','Lấy xuống','Chăm sóc'],2],
+ [1,48,'「録音{ろくおん}します」',['Chăm sóc','Lấy xuống','Đưa đến','Ghi âm'],3],
+ [1,48,'「塾{じゅく}」',['Lò luyện thi, nơi học thêm','Học sinh','Trường mầm non','Kẹp tài liệu'],0],
+ [1,48,'「嫌{いや}（な）」',['Tự do','Chán, không thích','Bận rộn','Bình thường'],1],
+ [1,49,'「過{す}ごします」',['Sử dụng','Làm việc','Trải qua','Ngồi xuống'],2],
+ [1,49,'「召{め}し上{あ}がります」',['Nói (kính ngữ)','Xem (kính ngữ)','Biết (kính ngữ)','Ăn, uống (kính ngữ)'],3],
+ [1,49,'「たまに」',['Thỉnh thoảng','Luôn luôn','Vị nào cũng','Cho đến lúc đấy'],0],
+ [1,49,'「旅館{りょかん}」',['Bến xe buýt','Nhà khách kiểu Nhật','Khoa y','Buổi nói chuyện'],1],
+ [2,47,'Mùi',['味{あじ}','音{おと}','におい','声{こえ}'],2],
+ [2,47,'Phản đối',['賛成{さんせい}','関係{かんけい}','実験{じっけん}','反対{はんたい}'],3],
+ [2,47,'Thổi (gió)',['吹{ふ}きます','燃{も}えます','集{あつ}まります','別{わか}れます'],0],
+ [2,48,'Học sinh',['先生','生徒{せいと}','親{おや}','塾{じゅく}'],1],
+ [2,48,'Đưa đến, chuyển đến (đồ vật)',['降{お}ろします','録音{ろくおん}します','届{とど}けます','届{とど}きます'],2],
+ [2,49,'Làm việc (ở công ty)',['利用{りよう}します','掛{か}けます','過{す}ごします','勤{つと}めます'],3],
+ [2,49,'Biết (kính ngữ)',['ご存{ぞん}じです','ご覧{らん}に なります','おっしゃいます','なさいます'],0],
+ [2,49,'Bến xe buýt',['旅館{りょかん}','バス停{てい}','駐車場{ちゅうしゃじょう}','受付{うけつけ}'],1],
+ [2,49,'Vợ của người khác (kính ngữ)',['お子{こ}さん','お客様{きゃくさま}','奥様{おくさま}','皆様{みなさま}'],2],
+ [3,47,'天気予報{てんきよほう}に よると、あしたは 風が 強く ＿＿そうです。',['燃{も}える','吹{ふ}く','集{あつ}まる','亡{な}くなる'],1],
+ [3,47,'隣{となり}の 部屋{へや}から 変{へん}な ＿＿が します。何か 燃{も}えて いるようです。',['声{こえ}','味{あじ}','におい','人口{じんこう}'],2],
+ [3,47,'駅の 前に 人が たくさん ＿＿います。事故{じこ}の ようです。',['別{わか}れて','吹{ふ}いて','燃{も}えて','集{あつ}まって'],3],
+ [3,48,'先生は 生徒{せいと}に 自分{じぶん}の 声を ＿＿させました。',['録音{ろくおん}','世話{せわ}','利用{りよう}','賛成{さんせい}'],0],
+ [3,48,'子どもに 犬の ＿＿を させて います。',['録音{ろくおん}','世話{せわ}','降{お}ろし','実験{じっけん}'],1],
+ [3,48,'棚{たな}から 荷物{にもつ}を ＿＿ください。',['届{とど}けて','録音{ろくおん}して','降{お}ろして','過{す}ごして'],2],
+ [3,49,'先生、この 本を もう ＿＿か。',['召{め}し上{あ}がりました','おっしゃいました','いらっしゃいました','ご覧{らん}に なりました'],3],
+ [3,49,'部長{ぶちょう}は 毎朝 7時に 会社に ＿＿。',['いらっしゃいます','召{め}し上{あ}がります','なさいます','ご存{ぞん}じです'],0]
+ ]},
+ {id:'t50', title:'第50課　語彙テスト', lessons:'50', q:[
+ [1,50,'「参{まい}ります」',['Đi, đến (khiêm nhường)','Ở (khiêm nhường)','Làm (khiêm nhường)','Xem (khiêm nhường)'],0],
+ [1,50,'「拝見{はいけん}します」',['Biết (khiêm nhường)','Xem (khiêm nhường)','Gặp (khiêm nhường)','Nói (khiêm nhường)'],1],
+ [1,50,'「お目{め}に かかります」',['Xem (khiêm nhường)','Hỏi (khiêm nhường)','Gặp (khiêm nhường)','Đến (khiêm nhường)'],2],
+ [1,50,'「用意{ようい}します」',['Pha (cà phê)','Động viên','Hồi hộp','Chuẩn bị sẵn'],3],
+ [1,50,'「緊張{きんちょう}します」',['Hồi hộp','Cám ơn','Làm phiền','Phát huy'],0],
+ [1,50,'「さ来月{らいげつ}」',['Tháng sau','Tháng sau nữa','Tuần sau nữa','Năm sau nữa'],1],
+ [1,50,'「応援{おうえん}します」',['Cám ơn','Phát huy','Động viên','Chuẩn bị'],2],
+ [1,50,'「迷惑{めいわく}を かけます」',['Cám ơn','Động viên','Hồi hộp','Làm phiền'],3],
+ [2,50,'Biết (khiêm nhường ngữ)',['存{ぞん}じます','ご存{ぞん}じです','拝見{はいけん}します','申{もう}します'],0],
+ [2,50,'Làm (khiêm nhường ngữ)',['なさいます','いたします','おります','参{まい}ります'],1],
+ [2,50,'Ở (khiêm nhường ngữ)',['いらっしゃいます','参{まい}ります','おります','伺{うかが}います'],2],
+ [2,50,'Tiền thưởng (giải thưởng)',['お礼{れい}','スケジュール','ガイド','賞金{しょうきん}'],3],
+ [2,50,'Lịch làm việc',['スケジュール','メールアドレス','ガイド','ころ'],0],
+ [2,50,'Từ đáy lòng',['初{はじ}めに','心{こころ}から','さ来年{らいねん}','お元気{げんき}で'],1],
+ [3,50,'はじめまして。ミラーと ＿＿。',['おっしゃいます','申{もう}します','いたします','参{まい}ります'],1],
+ [3,50,'あした 3時に そちらへ ＿＿。',['いらっしゃいます','伺{うかが}います','おります','拝見{はいけん}します'],1],
+ [3,50,'先生の 作品{さくひん}を ＿＿しました。すばらしかったです。',['用意{ようい}','応援{おうえん}','拝見{はいけん}','緊張{きんちょう}'],2],
+ [3,50,'コーヒーを ＿＿ましょうか。',['入{い}れ','届{とど}け','降{お}ろし','渡{わた}し'],0,'Để tôi pha cà phê cho anh nhé?'],
+ [3,50,'夢{ゆめ}が ＿＿ように、がんばります。',['生{い}かす','感謝{かんしゃ}する','緊張{きんちょう}する','かなう'],3],
+ [3,50,'みなさまの 応援{おうえん}に 心{こころ}から ＿＿して おります。',['迷惑{めいわく}','感謝{かんしゃ}','用意{ようい}','緊張{きんちょう}'],1]
+ ]}
+];
+// ===== Từ vựng N5 (cứ 5 bài 1 bài ôn) – chờ tài liệu
+const N5_GOI = [
+ {id:'n5-t1-5', title:'第1〜5課　語彙テスト', lessons:'1・2・3・4・5', q:[
+ [1,1,'「医者{いしゃ}」',['Giáo viên','Bác sĩ','Nhà nghiên cứu','Kỹ sư'],1],
+ [1,1,'「会社員{かいしゃいん}」',['Nhân viên công ty','Nhân viên ngân hàng','Học sinh, sinh viên','Kỹ sư'],0],
+ [1,1,'「大学{だいがく}」',['Bệnh viện','Ngân hàng','Đại học','Bưu điện'],2],
+ [1,2,'「辞書{じしょ}」',['Tạp chí','Báo','Sổ tay','Từ điển'],3],
+ [1,2,'「名刺{めいし}」',['Danh thiếp','Thẻ điện thoại','Vở','Sách'],0],
+ [1,2,'「傘{かさ}」',['Chìa khoá','Ô, dù','Cặp sách','Đồng hồ'],1],
+ [1,3,'「食堂{しょくどう}」',['Phòng học','Văn phòng','Nhà ăn','Phòng họp'],2],
+ [1,3,'「受付{うけつけ}」',['Cầu thang','Thang máy','Nhà vệ sinh','Bộ phận tiếp tân'],3],
+ [1,3,'「靴{くつ}」',['Giày','Cà vạt','Rượu vang','Thuốc lá'],0],
+ [1,4,'「寝{ね}ます」',['Dậy, thức dậy','Ngủ, đi ngủ','Làm việc','Nghỉ ngơi'],1],
+ [1,4,'「図書館{としょかん}」',['Bưu điện','Bảo tàng mỹ thuật','Thư viện','Bách hoá'],2],
+ [1,5,'「友達{ともだち}」',['Gia đình','Bạn gái','Người','Bạn, bạn bè'],3],
+ [1,5,'「誕生日{たんじょうび}」',['Sinh nhật','Ngày nghỉ','Ngày mai','Năm nay'],0],
+ [2,1,'Học sinh, sinh viên',['先生{せんせい}','学生{がくせい}','教師{きょうし}','研究者{けんきゅうしゃ}'],1],
+ [2,2,'Bút chì',['ボールペン','ノート','鉛筆{えんぴつ}','シャープペンシル'],2],
+ [2,3,'Cầu thang',['エレベーター','エスカレーター','部屋{へや}','階段{かいだん}'],3],
+ [2,3,'Bao nhiêu tiền',['いくら','何階{なんがい}','何歳{なんさい}','どちら'],0],
+ [2,4,'Hôm qua',['今日{きょう}','昨日{きのう}','明日{あした}','おととい'],1],
+ [2,4,'Thứ năm',['火曜日{かようび}','金曜日{きんようび}','木曜日{もくようび}','水曜日{すいようび}'],2],
+ [2,5,'Tàu điện ngầm',['電車{でんしゃ}','新幹線{しんかんせん}','飛行機{ひこうき}','地下鉄{ちかてつ}'],3],
+ [2,5,'Ngày mồng 8 (đọc là)',['ようか','よっか','やっか','はつか'],0],
+ [2,5,'Tuần sau',['先週{せんしゅう}','来週{らいしゅう}','今週{こんしゅう}','来月{らいげつ}'],1],
+ [3,1,'はじめまして。マイク・ミラーです。アメリカから ＿＿。',['行{い}きました','来{き}ました','帰{かえ}りました','寝{ね}ました'],1],
+ [3,1,'＿＿ですが、お名前{なまえ}は？',['すみません','どうぞ','はじめまして','失礼{しつれい}'],3],
+ [3,2,'これは ＿＿の かぎですか。…私{わたし}のです。',['何{なん}','どこ','誰{だれ}','いつ'],2],
+ [3,3,'すみません、トイレは ＿＿ですか。…あそこです。',['誰{だれ}','何{なん}','いくら','どこ'],3],
+ [3,3,'この 靴{くつ}は ＿＿ですか。…3,000円{えん}です。',['いくら','何歳{なんさい}','何階{なんがい}','どこ'],0],
+ [3,4,'毎朝{まいあさ} 6時{じ}に ＿＿。',['寝{ね}ます','起{お}きます','終{お}わります','休{やす}みます'],1,'Hàng sáng tôi thức dậy lúc 6 giờ.'],
+ [3,4,'銀行{ぎんこう}は 9時{じ} ＿＿ 3時{じ}までです。',['まで','に','から','と'],2],
+ [3,5,'私{わたし}は 毎日{まいにち} ＿＿ 学校{がっこう}へ 行{い}きます。',['自転車{じてんしゃ}','一人{ひとり}で','バス','歩{ある}いて'],3,'Hàng ngày tôi đi bộ đến trường.']
+ ]},
+ {id:'n5-t6-10', title:'第6〜10課　語彙テスト', lessons:'6・7・8・9・10', q:[
+ [1,6,'「飲{の}みます」',['Ăn','Uống','Hút (thuốc)','Mua'],1],
+ [1,6,'「野菜{やさい}」',['Rau','Thịt','Cá','Trứng'],0],
+ [1,6,'「手紙{てがみ}」',['Báo cáo','Ảnh','Thư','Bài tập về nhà'],2],
+ [1,6,'「時々{ときどき}」',['Luôn luôn','Cùng nhau','Một chút','Thỉnh thoảng'],3],
+ [1,7,'「貸{か}します」',['Mượn, vay','Cho mượn, cho vay','Gửi','Nhận'],1],
+ [1,7,'「切符{きっぷ}」',['Vé','Giấy','Hành lý','Tiền'],0],
+ [1,7,'「お土産{みやげ}」',['Du lịch','Giáng sinh','Quà (mua khi đi xa về)','Hoa'],2],
+ [1,8,'「有名{ゆうめい}（な）」',['Yên tĩnh','Tiện lợi','Tốt bụng','Nổi tiếng'],3],
+ [1,8,'「暇{ひま}（な）」',['Rảnh rỗi','Bận','Khoẻ','Náo nhiệt'],0],
+ [1,8,'「寮{りょう}」',['Thị trấn','Ký túc xá','Nơi, chỗ','Cuộc sống'],1],
+ [1,9,'「約束{やくそく}」',['Thời gian','Việc bận','Cuộc hẹn, lời hứa','Tiền lẻ'],2],
+ [1,9,'「全然{ぜんぜん}」',['Nhiều','Đại khái','Ít, một ít','Hoàn toàn ~ không'],3],
+ [1,10,'「冷蔵庫{れいぞうこ}」',['Tủ lạnh','Giá sách','Hộp thư','Công tắc'],0],
+ [2,6,'Chụp (ảnh)',['書{か}きます','撮{と}ります','見{み}ます','会{あ}います'],1],
+ [2,7,'Dạy',['習{なら}います','借{か}ります','教{おし}えます','送{おく}ります'],2],
+ [2,7,'Mẹ (của mình)',['お母{かあ}さん','父{ちち}','お父{とう}さん','母{はは}'],3],
+ [2,8,'Khó',['難{むずか}しい','易{やさ}しい','忙{いそが}しい','楽{たの}しい'],0],
+ [2,8,'Rẻ',['高{たか}い','安{やす}い','低{ひく}い','古{ふる}い'],1],
+ [2,9,'Giỏi, khéo',['下手{へた}','好{す}き','上手{じょうず}','嫌{きら}い'],2],
+ [2,9,'Âm nhạc',['料理{りょうり}','野球{やきゅう}','歌{うた}','音楽{おんがく}'],3],
+ [2,10,'Bên cạnh',['隣{となり}','近{ちか}く','間{あいだ}','外{そと}'],0],
+ [2,10,'Hiệu sách',['喫茶店{きっさてん}','本屋{ほんや}','公園{こうえん}','乗{の}り場{ば}'],1],
+ [3,6,'デパートで 靴{くつ}を ＿＿。',['買{か}いました','飲{の}みました','聞{き}きました','吸{す}いました'],0],
+ [3,7,'はさみで 紙{かみ}を ＿＿。',['送{おく}ります','切{き}ります','かけます','貸{か}します'],1],
+ [3,7,'私{わたし}は 木村{きむら}さんに 花{はな}を ＿＿。',['もらいました','借{か}りました','あげました','習{なら}いました'],2,'Tôi đã tặng hoa cho chị Kimura.'],
+ [3,8,'富士山{ふじさん}は ＿＿ 山{やま}です。',['高{たか}く','高{たか}いな','高{たか}いの','高{たか}い'],3],
+ [3,8,'この 町{まち}は ＿＿ 静{しず}かじゃ ありません。',['あまり','とても','たくさん','よく'],0],
+ [3,9,'私{わたし}は 日本語{にほんご}が ＿＿ わかります。',['全然{ぜんぜん}','少{すこ}し','あまり','どうして'],1],
+ [3,9,'時間{じかん}が ありません＿＿、タクシーで 行{い}きます。',['が','まで','から','と'],2],
+ [3,10,'テーブルの 下{した}に 猫{ねこ}が ＿＿。',['あります','です','行{い}きます','います'],3]
+ ]},
+ {id:'n5-t11-15', title:'第11〜15課　語彙テスト', lessons:'11・12・13・14・15', q:[
+ [1,11,'「切手{きって}」',['Bưu thiếp','Tem','Phong bì','Gửi nhanh'],1],
+ [1,11,'「両親{りょうしん}」',['Bố mẹ','Anh chị em','Anh trai','Chị gái'],0],
+ [1,11,'「外国{がいこく}」',['Đường biển','Đường hàng không','Nước ngoài','Thế giới'],2],
+ [1,12,'「辛{から}い」',['Ngọt','Nặng','Mát','Cay'],3],
+ [1,12,'「涼{すず}しい」',['Ấm','Mát','Nóng','Lạnh'],1],
+ [1,12,'「空港{くうこう}」',['Sân bay','Khách sạn','Biển','Nhà ga'],0],
+ [1,12,'「試験{しけん}」',['Lễ hội','Tiệc','Kỳ thi, bài thi','Lá đỏ'],2],
+ [1,13,'「迎{むか}えます」',['Chơi','Bơi','Mệt','Đón'],3],
+ [1,13,'「欲{ほ}しい」',['Muốn có','Buồn, cô đơn','Rộng','Vất vả'],0],
+ [1,13,'「週末{しゅうまつ}」',['Đầu tuần','Cuối tuần','Hàng tuần','Tuần sau'],1],
+ [1,14,'「手伝{てつだ}います」',['Mang, cầm','Gọi','Giúp (làm việc)','Cho xem'],2],
+ [1,14,'「住所{じゅうしょ}」',['Tên','Bản đồ','Hộ chiếu','Địa chỉ'],3],
+ [1,15,'「歯医者{はいしゃ}」',['Nha sĩ','Bác sĩ','Hiệu cắt tóc','Chuyên môn'],0],
+ [2,11,'Em gái (của mình)',['姉{あね}','妹{いもうと}','妹{いもうと}さん','弟{おとうと}'],1],
+ [2,11,'Tổng cộng',['みんな','〜だけ','全部{ぜんぶ}で','どのくらい'],2],
+ [2,12,'Mùa thu',['春{はる}','夏{なつ}','冬{ふゆ}','秋{あき}'],3],
+ [2,13,'Chật, hẹp',['狭{せま}い','広{ひろ}い','寂{さび}しい','欲{ほ}しい'],0],
+ [2,13,'Kết hôn',['食事{しょくじ}します','結婚{けっこん}します','散歩{さんぽ}します','買{か}い物{もの}します'],1],
+ [2,14,'Đóng (cửa)',['開{あ}けます','消{け}します','閉{し}めます','止{と}めます'],2],
+ [2,14,'Muối',['砂糖{さとう}','地図{ちず}','名前{なまえ}','塩{しお}'],3],
+ [2,15,'Ngồi',['座{すわ}ります','立{た}ちます','置{お}きます','住{す}みます'],0],
+ [2,15,'Độc thân',['専門{せんもん}','独身{どくしん}','資料{しりょう}','製品{せいひん}'],1],
+ [3,11,'りんごを ＿＿ ください。',['一人{ひとり}','一枚{いちまい}','五{いつ}つ','一台{いちだい}'],2],
+ [3,11,'東京{とうきょう}から 大阪{おおさか}まで 新幹線{しんかんせん}で 3時間{じかん} ＿＿。',['かかります','休{やす}みます','あります','います'],0],
+ [3,12,'東京{とうきょう}と 大阪{おおさか}と ＿＿が 大{おお}きいですか。',['どれ','どちら','どこ','何{なん}'],1],
+ [3,13,'のどが ＿＿ました。何{なに}か 飲{の}みたいです。',['すき','いっぱい','疲{つか}れ','かわき'],3],
+ [3,13,'公園{こうえん}を ＿＿します。',['散歩{さんぽ}','結婚{けっこん}','登録{とうろく}','食事{しょくじ}'],0],
+ [3,14,'雨{あめ}が ＿＿いますから、傘{かさ}を 持{も}って 行{い}きましょう。',['待{ま}って','降{ふ}って','始{はじ}めて','呼{よ}んで'],1],
+ [3,14,'すみませんが、塩{しお}を ＿＿ ください。',['曲{ま}がって','急{いそ}いで','取{と}って','消{け}して'],2],
+ [3,15,'私{わたし}は 大阪{おおさか}に ＿＿います。',['知{し}って','使{つか}って','売{う}って','住{す}んで'],3]
+ ]},
+ {id:'n5-t16-20', title:'第16〜20課　語彙テスト', lessons:'16・17・18・19・20', q:[
+ [1,16,'「乗{の}り換{か}えます」',['Xuống (tàu)','Chuyển, đổi (tàu)','Lên (tàu)','Bấm (nút)'],1],
+ [1,16,'「暗{くら}い」',['Tối','Sáng','Ngắn','Trẻ'],0],
+ [1,16,'「留学生{りゅうがくせい}」',['Giáo viên','Nhân viên công ty','Du học sinh','Học sinh tiểu học'],2],
+ [1,17,'「忘{わす}れます」',['Nhớ','Đánh mất','Trả lại','Quên'],3],
+ [1,17,'「払{はら}います」',['Trả tiền','Trả lại','Cởi','Lo lắng'],0],
+ [1,17,'「危{あぶ}ない」',['Quan trọng','Nguy hiểm','Không sao','Đau'],1],
+ [1,17,'「熱{ねつ}」',['Cảm, cúm','Thuốc','Sốt','Bệnh'],2],
+ [1,18,'「捨{す}てます」',['Rửa','Đổi','Sưu tầm','Vứt, bỏ đi'],3],
+ [1,18,'「趣味{しゅみ}」',['Sở thích','Nhật ký','Tiền mặt','Cầu nguyện'],0],
+ [1,18,'「社長{しゃちょう}」',['Tổ trưởng','Giám đốc','Trưởng phòng','Nhân viên'],1],
+ [1,19,'「泊{と}まります」',['Leo (núi)','Giặt','Trọ (ở khách sạn)','Dọn vệ sinh'],2],
+ [1,19,'「眠{ねむ}い」',['Mạnh','Yếu','Mệt','Buồn ngủ'],3],
+ [1,20,'「調{しら}べます」',['Tìm hiểu, điều tra','Sửa chữa','Gọi điện thoại','Cần'],0],
+ [2,16,'Tóc',['頭{あたま}','髪{かみ}','顔{かお}','耳{みみ}'],1],
+ [2,16,'Chùa',['神社{じんじゃ}','教会{きょうかい}','お寺{てら}','公園{こうえん}'],2],
+ [2,17,'Thuốc',['熱{ねつ}','病気{びょうき}','風邪{かぜ}','薬{くすり}'],3],
+ [2,17,'Đi công tác',['出張{しゅっちょう}します','残業{ざんぎょう}します','出{で}かけます','心配{しんぱい}します'],0],
+ [2,18,'Lái (xe)',['予約{よやく}します','運転{うんてん}します','見学{けんがく}します','集{あつ}めます'],1],
+ [2,18,'Tiền mặt',['物価{ぶっか}','切手{きって}','現金{げんきん}','お金{かね}'],2],
+ [2,19,'Luyện tập',['洗濯{せんたく}します','掃除{そうじ}します','勉強{べんきょう}します','練習{れんしゅう}します'],3],
+ [2,20,'Sửa chữa, tu sửa',['修理{しゅうり}します','調{しら}べます','電話{でんわ}します','要{い}ります'],0],
+ [2,20,'Giá cả, vật giá',['値段{ねだん}','物価{ぶっか}','着物{きもの}','言葉{ことば}'],1],
+ [3,16,'朝{あさ} シャワーを ＿＿、会社{かいしゃ}へ 行{い}きます。',['入{はい}って','乗{の}って','浴{あ}びて','押{お}して'],2],
+ [3,16,'マリアさんは 背{せ}が ＿＿です。',['長{なが}い','明{あか}るい','若{わか}い','高{たか}い'],3],
+ [3,17,'ここで たばこを 吸{す}わないで ください。＿＿ですから。',['禁煙{きんえん}','大丈夫{だいじょうぶ}','大切{たいせつ}','問題{もんだい}'],0],
+ [3,17,'あしたまでに レポートを ＿＿なければ なりません。',['払{はら}わ','出{だ}さ','忘{わす}れ','脱{ぬ}が'],1,'Phải nộp báo cáo trước ngày mai.'],
+ [3,18,'ミラーさんは ピアノを ＿＿ことが できます。',['歌{うた}う','集{あつ}める','弾{ひ}く','洗{あら}う'],2],
+ [3,19,'富士山{ふじさん}に ＿＿ことが ありますか。',['泊{と}まった','なった','練習{れんしゅう}した','登{のぼ}った'],3],
+ [3,19,'寒{さむ}く ＿＿ました。',['なり','し','あり','でき'],0],
+ [3,20,'あした 東京{とうきょう}へ 行{い}く？…＿＿、行{い}かない。',['うん','ううん','はい','ええ'],1,'Mai cậu đi Tokyo không? …Không, tớ không đi.']
+ ]},
+ {id:'n5-t21-25', title:'第21〜25課　語彙テスト', lessons:'21・22・23・24・25', q:[
+ [1,21,'「足{た}ります」',['Thắng','Đủ','Thua','Nghĩ'],1],
+ [1,21,'「不便{ふべん}（な）」',['Bất tiện','Lãng phí','Giống','Tiện lợi'],0],
+ [1,21,'「意見{いけん}」',['Tin tức','Trận đấu','Ý kiến','Câu chuyện'],2],
+ [1,21,'「最近{さいきん}」',['Chắc chắn','Thật sự','Chắc, có thể','Gần đây'],3],
+ [1,22,'「生{う}まれます」',['Sinh ra','Mặc (áo)','Đội (mũ)','Đeo (kính)'],0],
+ [1,22,'「眼鏡{めがね}」',['Mũ','Kính','Áo len','Áo khoác'],1],
+ [1,23,'「触{さわ}ります」',['Kéo','Vặn (núm)','Sờ, chạm vào','Đổi'],2],
+ [1,23,'「引{ひ}っ越{こ}しします」',['Đi bộ','Qua (cầu)','Chú ý','Chuyển nhà'],3],
+ [1,23,'「交差点{こうさてん}」',['Ngã tư','Đèn tín hiệu','Bãi đỗ xe','Góc'],0],
+ [1,24,'「案内{あんない}します」',['Giới thiệu (người)','Hướng dẫn, dẫn đường','Giải thích','Chuẩn bị'],1],
+ [1,24,'「意味{いみ}」',['Toàn bộ','Bánh kẹo','Ý nghĩa','Cơm hộp'],2],
+ [1,25,'「田舎{いなか}」',['Đại sứ quán','Thành phố','Nhóm, đoàn','Quê, nông thôn'],3],
+ [1,25,'「考{かんが}えます」',['Nghĩ, suy nghĩ','Đến (ga)','Du học','Cố gắng'],0],
+ [2,21,'Thắng',['負{ま}けます','勝{か}ちます','足{た}ります','言{い}います'],1],
+ [2,21,'Thủ tướng',['大統領{だいとうりょう}','社長{しゃちょう}','首相{しゅしょう}','部長{ぶちょう}'],2],
+ [2,22,'Mũ',['眼鏡{めがね}','コート','セーター','帽子{ぼうし}'],3],
+ [2,23,'Cầu',['橋{はし}','道{みち}','角{かど}','信号{しんごう}'],0],
+ [2,23,'Âm thanh',['声{こえ}','音{おと}','歌{うた}','音楽{おんがく}'],1],
+ [2,23,'Hỏng (máy móc)',['修理{しゅうり}','準備{じゅんび}','故障{こしょう}','調子{ちょうし}'],2],
+ [2,24,'Giới thiệu',['説明{せつめい}します','案内{あんない}します','準備{じゅんび}します','紹介{しょうかい}します'],3],
+ [2,24,'Tự (mình)',['自分{じぶん}で','全部{ぜんぶ}で','一人{ひとり}で','みんなで'],0],
+ [2,25,'Đại sứ quán',['市役所{しやくしょ}','大使館{たいしかん}','図書館{としょかん}','美術館{びじゅつかん}'],1],
+ [3,21,'あしたは 雨{あめ}が 降{ふ}ると ＿＿。',['言{い}います','足{た}ります','思{おも}います','勝{か}ちます'],2],
+ [3,22,'田中{たなか}さんは 眼鏡{めがね}を ＿＿います。',['着{き}て','はいて','かぶって','かけて'],3],
+ [3,22,'これは 母{はは}が ＿＿ セーターです。',['作{つく}った','着{き}た','生{う}まれた','かけた'],0,'Đây là cái áo len mẹ tôi đã đan.'],
+ [3,23,'この 橋{はし}を ＿＿と、右{みぎ}に 駅{えき}が あります。',['歩{ある}く','渡{わた}る','回{まわ}す','曲{ま}がる'],1],
+ [3,23,'車{くるま}に 気{き}を ＿＿ください。',['かけて','回{まわ}して','つけて','引{ひ}いて'],2],
+ [3,24,'佐藤{さとう}さんが 私{わたし}に お菓子{かし}を ＿＿。',['あげました','やりました','もらいました','くれました'],3],
+ [3,25,'もし お金{かね}が ＿＿、旅行{りょこう}したいです。',['あったら','あっても','あって','あるので'],0,'Nếu có tiền thì tôi muốn đi du lịch.'],
+ [3,25,'いくら ＿＿、わかりません。',['考{かんが}えたら','考{かんが}えても','考{かんが}えて','考{かんが}えると'],1]
+ ]}
+];
+
+// ===== Kanji N5 của Sempai House: [bài, chữ, Hán Việt, âm đọc, nghĩa, mẹo nhớ, [[từ, cách đọc, nghĩa]]]
+const N5_KANJI = [[1,"一","Nhất","いち/ひと","một","Số 1 biểu thị bằng 1 ngón tay",[["一","いち","số 1"],["一つ","ひとつ","1 cái"]]],[1,"二","Nhị","に/ふた","hai","Số 2 biểu thị bằng 2 ngón tay",[["二","に","số 2"],["二つ","ふたつ","2 cái"]]],[1,"三","Tam","さん/みっ","ba","Số 3 biểu thị bằng 3 ngón tay",[["三","さん","số 3"],["三つ","みっつ","3 cái"]]],[1,"四","Tứ","し/よん","bốn","Hình tứ giác có 4 góc",[["四","よん/し","số 4"],["四つ","よっつ","4 cái"]]],[1,"五","Ngũ","ご/いつ","năm","Xếp 5 que diêm thành chữ NGŨ",[["五","ご","số 5"],["五つ","いつつ","5 cái"]]],[1,"六","Lục","ろく/むっ","sáu","Cách người Trung Quốc biểu thị số 6",[["六","ろく","số 6"],["六つ","むっつ","6 cái"],["六百","ろっぴゃく","600"]]],[1,"七","Thất","しち/なな","bảy","2 + 5 = 7",[["七","しち/なな","số 7"],["七つ","ななつ","7 cái"]]],[1,"八","Bát","はち/やっ","tám","Số 8 viết Katakana ハチ",[["八","はち","số 8"],["八つ","やっつ","8 cái"],["八百","はっぴゃく","800"]]],[2,"九","Cửu","きゅう/く/ここの","chín","Chống đẩy được 9 cái không?",[["九","きゅう/く","số 9"],["九つ","ここのつ","9 cái"]]],[2,"十","Thập","じゅう/とお","mười","Bó 10 thanh lại thành 1 bó",[["十","じゅう/とお","số 10"]]],[2,"百","Bách","ひゃく","trăm","100 nằm ngang",[["百","ひゃく","số 100"],["三百","さんびゃく","300"],["六百","ろっぴゃく","600"],["八百","はっぴゃく","800"]]],[2,"千","Thiên","せん","nghìn","Phẩy cho số 10 tăng NGHÌN lần",[["千","せん","1000"],["三千","さんぜん","3000"],["八千","はっせん","8000"],["千円","せんえん","1000 yên"]]],[2,"万","Vạn","まん","10 nghìn","Một VẠN gồm 5 chữ số",[["一万","いちまん","10,000"],["十万","じゅうまん","100,000"]]],[2,"円","Viên","えん/まる","tiền Nhật, viên mãn","Hình dạng một VÒNG TRÒN",[["百円","ひゃくえん","100 yên"]]],[2,"口","Khẩu","こう/くち","miệng","Hình dạng cái MIỆNG",[["口","くち","miệng"]]],[2,"目","Mục","もく/め","mắt","Hình dạng con MẮT",[["目","め","mắt"]]],[3,"日","Nhật","にち/ひ","ngày, mặt trời","Hình MẶT TRỜI",[["日曜日","にちようび","chủ nhật"],["日本","にほん","Nhật Bản"],["今日","きょう","hôm nay"]]],[3,"月","Nguyệt","がつ/げつ","trăng, tháng","Hình TRĂNG lưỡi liềm",[["月曜日","げつようび","thứ 2"],["一月","いちがつ","tháng 1"],["今月","こんげつ","tháng này"],["月","つき","trăng"]]],[3,"火","Hoả","か/ひ","lửa","Hình ngọn LỬA",[["火曜日","かようび","thứ 3"],["火","ひ","ngọn lửa"]]],[3,"水","Thuỷ","すい/みず","nước","Thác bắn NƯỚC ra xung quanh",[["水曜日","すいようび","thứ tư"],["水","みず","nước"]]],[3,"木","Mộc","もく/き","cây","Hình cái CÂY",[["木曜日","もくようび","thứ 5"],["木","き","cây cối"]]],[3,"金","Kim","きん/かね","vàng, tiền","Dưới ngọn núi có chôn VÀNG",[["金曜日","きんようび","thứ 6"],["お金","おかね","tiền"]]],[3,"土","Thổ","ど/つち","đất","Một mầm cây vươn lên từ ĐẤT",[["土曜日","どようび","thứ 7"]]],[3,"曜","Diệu","よう","bóng sáng mặt trời","Ngày đầu tuần con chim kêu piyo",[["曜日","ようび","ngày trong tuần"]]],[4,"本","Bản/Bổn","ほん/もと","gốc, cội rễ, sách","Chặt cây → sản xuất SÁCH",[["本","ほん","gốc, rễ, sách"],["日本","にほん","Nhật Bản"],["一本","いっぽん","1 cái"]]],[4,"人","Nhân","じん/ひと","người","NGƯỜI đứng bằng 2 chân",[["人","ひと","người"],["日本人","にほんじん","người Nhật"],["一人","ひとり","1 người"],["二人","ふたり","2 người"]]],[4,"今","Kim","こん/いま","bây giờ","BÂY GIỜ, đang ở nhà hát La La",[["今","いま","bây giờ, lúc này"],["今月","こんげつ","tháng này"],["今日","きょう","hôm nay"]]],[4,"寺","Tự","じ/てら","chùa","Nhìn kìa, chỗ đất kia có ngôi CHÙA",[["お寺","おてら","chùa"]]],[4,"時","Thời","じ/とき","thời, giờ","Chuông chùa → báo THỜI GIAN",[["一時","いちじ","1 giờ"]]],[4,"半","Bán","はん/なか","nửa","Chặt 3 cành cây → chỉ 1 GÃY ĐÔI",[["三時半","さんじはん","3 giờ rưỡi"],["半分","はんぶん","một nửa"]]],[4,"刀","Đao","とう/かたな","dao","Hình ảnh một con DAO",[["刀","かたな","đao, kiếm katana"]]],[4,"分","Phân","ふん/わ","phân, phút, chia","Dùng dao → cắt củi làm 2 PHẦN",[["五分","ごふん","5 phút"],["十分","じゅっぷん","10 phút"],["分かる","わかる","hiểu, biết"]]],[5,"上","Thượng","じょう/うえ","trên, dâng lên","Chỗ này nằm phía TRÊN mặt đất",[["上","うえ","trên, phía trên"],["上げる","あげる","nâng lên, giơ lên"]]],[5,"下","Hạ","か/げ/した","dưới, hạ","Chỗ này nằm phía DƯỚI mặt đất",[["下","した","phía dưới"],["下げる","さげる","hạ xuống"]]],[5,"中","Trung","ちゅう/なか","giữa, trong","Chỗ này ở chính GIỮA vòng tròn",[["中","なか","bên trong"]]],[5,"外","Ngoại","がい/そと","bên ngoài","Hãy hút thuốc ở bên NGOÀI",[["外","そと","bên ngoài"]]],[5,"右","Hữu","ゆう/みぎ","bên phải","Ăn bằng tay PHẢI",[["右","みぎ","bên phải"]]],[5,"工","Công","こう/く","công trường","Cái thước của thợ thủ CÔNG",[["工場","こうじょう","công trường"]]],[5,"左","Tả","さ/ひだり","bên trái","Nắm cái thước bằng tay TRÁI",[["左","ひだり","bên trái"]]],[5,"前","Tiền","ぜん/まえ","phía trước","Làm buổi tối → TRƯỚC khi trăng lên",[["前","まえ","trước khi, phía trước"],["午前","ごぜん","... giờ sáng"],["午前中","ごぜんちゅう","trong buổi sáng"]]],[6,"後","Hậu","ご/あと/うし","phía sau","Đi bộ ngược về PHÍA SAU con đường",[["後ろ","うしろ","phía sau, đằng sau"],["後で","あとで","sau khi"]]],[6,"午","Ngọ","ご","giữa trưa","10 và 2 → 12h, giữa TRƯA",[["午前","ごぜん","giờ sáng"],["午後","ごご","giờ chiều"],["午前中","ごぜんちゅう","trong buổi sáng"]]],[6,"門","Môn","もん/かど","cửa","Hình ảnh cánh CỔNG",[["門","もん","cổng"]]],[6,"間","Gian","かん/あいだ","khoảng","Giữa cánh CỔNG → thấy mặt trời",[["間","あいだ","ở giữa"],["時間","じかん","thời gian"],["二時間","にじかん","2 tiếng"]]],[6,"東","Đông","とう/ひがし","phía đông","Mặt trời mọc từ ĐÔNG → sau cái cây",[["東","ひがし","phía Đông"],["東口","ひがしぐち","cửa phía Đông"],["中東","ちゅうとう","Trung Đông"]]],[6,"西","Tây","せい/にし","phía tây","1 trong 4 hướng là HƯỚNG TÂY",[["西","にし","phía Tây"],["西口","にしぐち","cửa phía Tây"]]],[6,"南","Nam","なん/みなみ","phía nam","2 cây trong vườn → mọc phía NAM",[["南","みなみ","phía Nam"],["南口","みなみぐち","cửa phía Nam"],["東南アジア","とうなんアジア","Đông Nam Á"]]],[6,"北","Bắc","ほく/きた","phía bắc","Phía BẮC lạnh → ngồi gần nhau",[["北","きた","phía Bắc"],["北口","きたぐち","cửa phía Bắc"]]],[7,"田","Điền","でん/た","ruộng đất","Hình ảnh CÁNH ĐỒNG lúa",[["田中さん","たなかさん","anh/chị Tanaka"]]],[7,"力","Lực","りょく/ちから","sức lực","Có cơ bắp → có SỨC LỰC",[["力","ちから","sức mạnh"]]],[7,"男","Nam","だん/おとこ","con trai","ĐÀN ÔNG sức lực làm việc đồng áng",[["男の子","おとこのこ","cậu bé, bé trai"],["男の人","おとこのひと","người đàn ông"]]],[7,"女","Nữ","じょ/おんな","con gái","Hình một người PHỤ NỮ đang múa",[["女の子","おんなのこ","cô bé, bé gái"],["女の人","おんなのひと","người phụ nữ"]]],[7,"子","Tử","し/こ","bé con","Hình một ĐỨA TRẺ đang múa hát",[["男の子","おとこのこ","cậu bé, bé trai"],["女の子","おんなのこ","cô bé, bé gái"]]],[7,"学","Học","がく/まな","học","Đứa trẻ HỌC ở trường",[["学生","がくせい","học sinh"]]],[7,"生","Sinh","せい/い","sống, sinh sản","Cây sinh SỐNG trên mặt đất",[["学生","がくせい","học sinh"],["生まれる","うまれる","được sinh ra"],["生きる","いきる","sống"]]],[7,"先","Tiên/Tiền","せん/さき","trước","Có chuyện → Sếp chạy TRƯỚC",[["先生","せんせい","giáo viên"],["先月","せんげつ","tháng trước"]]],[8,"何","Hà","か/なに/なん","cái gì","Người đó đang vận chuyển GÌ đó?",[["何","なに・なん","gì, cái gì"],["何か","なにか","cái gì đó, thứ gì đó"],["何人","なんにん","mấy người"]]],[8,"父","Phụ","ふ/ちち","cha, bố","Ông BỐ cùng bộ râu nhếp",[["父","ちち","bố (nói về bố mình)"],["お父さん","おとうさん","bố (gọi bố)"],["父の日","ちちのひ","ngày của bố"]]],[8,"母","Mẫu","ぼ/はは","mẹ","Hình ảnh một người MẸ ôm con",[["母","はは","mẹ (mẹ mình)"],["お母さん","おかあさん","mẹ (gọi mẹ)"],["母の日","ははのひ","ngày của mẹ"]]],[8,"年","Niên","ねん/とし","năm, tuổi","Cả NĂM vất vả chỉ được 1 vụ mùa",[["三年生","さんねんせい","sinh viên năm 3"],["一年","いちねん","1 năm"],["今年","ことし","năm nay"]]],[8,"去","Khứ","きょ/さ","đã qua","Nghĩ về QUÁ KHỨ nhớ tới gốc rễ",[["去年","きょねん","năm ngoái"]]],[8,"毎","Mỗi","まい","mỗi","MỖI người đều có 1 người mẹ",[["毎日","まいにち","hằng ngày"],["毎月","まいつき","hằng tháng"],["毎年","まいとし","hằng năm"]]],[8,"王","Vương","おう","vua","Đức VUA đang đứng",[["王","おう","vua"]]],[8,"国","Quốc","こく/くに","quốc gia","Vua + Ngọc ấn → Trị vì ĐẤT NƯỚC",[["国","くに","đất nước"],["外国","がいこく","nước ngoài"],["中国","ちゅうごく","Trung Quốc"]]],[9,"見","Kiến","けん/み","nhìn thấy","Chân chạy, mắt → NHÌN đây đó",[["見る","みる","nhìn, xem"],["見せる","みせる","cho xem"],["見える","みえる","có thể nhìn thấy"]]],[9,"行","Hành/Hàng","こう/ぎょう/い","đi, thi hành","Ngã 4 đường → quyết định đường ĐI",[["行く","いく","đi"]]],[9,"米","Mễ","べい/こめ","gạo, nước Mỹ","Hình ảnh một bông lúa GẠO",[["お米","おこめ","gạo, cơm"]]],[9,"来","Lai","らい/く/き","đến","Tháng 10 ĐẾN → thu hoạch lúa",[["来る","くる","đến"],["来年","らいねん","năm sau"],["来週","らいしゅう","tuần sau"]]],[9,"良","Lương","りょう/よ","lành, tốt","Khi dạ dày lấp đầy → thấy TỐT lành",[["良い","よい","tốt lành"]]],[9,"食","Thực","しょく/た","ăn, đồ để ăn","Điều thú vị nhất ở nhà là ĂN",[["食べる","たべる","ăn"]]],[9,"飲","Ẩm","いん/の","uống","Mở miệng to, lúc ăn no, lúc UỐNG đã",[["飲む","のむ","uống"]]],[9,"会","Hội","かい/あ","gặp gỡ, trò chuyện","2 người GẶP nhau trong nhà",[["会う","あう","gặp"],["会話","かいわ","trò chuyện"]]],[10,"耳","Nhĩ","じ/みみ","tai","Hình ảnh một cái TAI",[["耳","みみ","tai"]]],[10,"聞","Văn","ぶん/もん/き","nghe thấy","Đứng ở cổng, ghé tai NGHE lén",[["聞く","きく","nghe"],["聞こえる","きこえる","có thể nghe thấy"]]],[10,"言","Ngôn","ごん/げん/い/こと","nói","Dùng miệng để NÓI điều gì đó",[["言う","いう","nói"]]],[10,"話","Thoại","わ/はな","lời nói","Dùng hàng ngàn từ → NÓI CHUYỆN",[["話す","はなす","nói chuyện"],["会話","かいわ","hội thoại"]]],[10,"立","Lập","りつ/た","đứng thẳng, gây dựng","Hình ảnh một người đang ĐỨNG",[["立つ","たつ","đứng"]]],[10,"待","Đãi","たい/ま","tiếp đãi","CHỜ em ở ngôi chùa ngay đường kia",[["待つ","まつ","chờ, đợi"]]],[10,"周","Chu","しゅう/まわ","khắp, vòng","Những gì bạn ăn đều trở về đất",[["周り","まわり","xung quanh"]]],[10,"週","Chu","しゅう","một tuần","Mất 1 TUẦN để đi hết con đường",[["今週","こんしゅう","tuần này"],["先週","せんしゅう","tuần trước"],["毎週","まいしゅう","hằng tuần"]]],[11,"大","Đại","だい/おお","to, lớn, đại","Khi dang rộng chân tay → trông TO lớn",[["大きい","おおきい","to, lớn"],["大学生","だいがくせい","sinh viên đại học"],["大人","おとな","người lớn"]]],[11,"小","Tiểu","しょう/ちい","nhỏ, bé, tiểu","Khi gập chân tay lại → trông NHỎ bé",[["小さい","ちいさい","nhỏ, bé"],["小学校","しょうがっこう","học sinh tiểu học"]]],[11,"高","Cao","こう/たか","cao, đắt","Cái tháp CAO được đặt trên nóc toà nhà",[["高い","たかい","cao, đắt"]]],[11,"安","An","あん/やす","rẻ, an toàn","Người phụ nữ cảm thấy AN tâm khi ở trong nhà",[["安い","やすい","rẻ, thấp"]]],[11,"新","Tân","しん/あたら","mới, tân","Đứng cầm rìu chặt cây, mở đường MỚI",[["新しい","あたらしい","mới"],["新聞","しんぶん","báo"]]],[11,"古","Cổ","こ/ふる","cũ, cổ","Nghe một câu chuyện 10 lần → CŨ",[["古い","ふるい","cũ"]]],[11,"元","Nguyên","げん/もと","gốc, nguyên","2 người cùng chạy → team MẠNH",[["元気な","げんきな","khoẻ"]]],[11,"気","Khí","き/け","khí, cảm giác","Thở mạnh → KHÍ sẽ thoát ra ngoài",[["元気な","げんきな","khoẻ"],["気をつける","きをつける","chú ý, cẩn thận"]]],[12,"多","Đa","た/おお","nhiều, đa","Có NHIỀU chữ Ta 夕",[["多い","おおい","nhiều"]]],[12,"少","Thiểu","しょう/すこ","ít, thiểu","Nếu bạn cắt những vật nhỏ (小) bạn sẽ chỉ nhận được rất ÍT",[["少し","すこし","một chút"],["少ない","すくない","ít"]]],[12,"広","Quảng","こう/ひろ","rộng, quảng","\"Đây là nhà tớ. RỘNG đúng không?\"",[["広い","ひろい","rộng"]]],[12,"早","Tảo","さっ/はや","sớm, tảo","Là quá SỚM nếu bạn thức dậy lúc 10h (十時) ngày chủ nhật (日)",[["早い","はやい","sớm"],["早く","はやく","sớm"]]],[12,"長","Trưởng","ちょう/なが","dài, trưởng","Hình ảnh một người có mái tóc DÀI",[["長い","ながい","dài"]]],[12,"明","Minh","みょう/あか","sáng, minh","Đặt mặt trời (日) và mặt trăng (月) cạnh nhau, mặt trời sẽ SÁNG hơn",[["明るい","あかるい","sáng"],["明日","あした","ngày mai"]]],[12,"好","Hảo","こう/す","thích, hảo","Người phụ nữ đó (女) THÍCH trẻ con (子)",[["好きな","すきな","thích, ưa"],["大好きな","だいすきな","rất thích"]]],[12,"友","Hữu","ゆう/とも","bạn bè, hữu","BẠN bè cùng hỗ trợ mỗi đứa một tay",[["友達","ともだち","bạn bè"]]],[13,"入","Nhập","にゅう/はい・い","vào, nhập","Người nào đó đang VÀO lều",[["入る","はいる","bước vào (入ります)"],["入り口","いりぐち","cửa vào"],["入学する","にゅうがくする","nhập học"]]],[13,"出","Xuất","しゅつ/で・だ","ra, xuất","Cửa RA ở đây!",[["出る","でる","đi ra (出ます)"],["出す","だす","đưa ra, lấy ra (出します)"],["出口","でぐち","cửa ra"]]],[13,"市","Thị","し/いち","thành phố, thị","Đi chợ trên THÀNH PHỐ để mua sắm ngày Tết",[["つくば市","つくばし","Tsukuba (Nhật)"],["市長","しちょう","thị trưởng"]]],[13,"町","Đinh","ちょう/まち","thị trấn, phố","Ở THỊ TRẤN này, bên cạnh con đường có những cánh đồng",[["町","まち","phố, thị trấn"]]],[13,"村","Thôn","そん/むら","làng, thôn","Đi về phía cái cây → thấy ngôi LÀNG",[["村","むら","làng"]]],[13,"雨","Vũ","う/あめ","mưa","Mây và mưa tạo ra chữ VŨ",[["雨","あめ","mưa"]]],[13,"電","Điện","でん","điện, điện lực","Trong cơn mưa, sét đánh tạo ĐIỆN xuống cánh đồng",[["電気","でんき","điện, bóng đèn"],["電話","でんわ","điện thoại"]]],[13,"車","Xa","しゃ/くるま","xe, xe hơi","Hình ảnh một chiếc XE",[["車","くるま","xe hơi, ô tô"],["電車","でんしゃ","tàu điện"]]],[14,"馬","Mã","ば/うま","con ngựa, mã","Hình ảnh một con NGỰA",[["馬","うま","ngựa"]]],[14,"駅","Dịch","えき","ga tàu, nhà ga","Nơi người chất đồ lên ngựa → NHÀ GA ngày xưa",[["駅","えき","nhà ga"]]],[14,"社","Xã","しゃ","công ty, xã","XÃ tổ chức dâng lễ → mùa bội thu",[["会社","かいしゃ","công ty"],["社会","しゃかい","xã hội"],["社長","しゃちょう","giám đốc"]]],[14,"校","Hiệu","こう","trường học, hiệu","Bố đến TRƯỜNG đón tôi",[["学校","がっこう","trường học"],["高校","こうこう","trường THPT"],["中学校","ちゅうがっこう","trường trung học"]]],[14,"店","Điếm","てん/みせ","cửa hàng, tiệm","Quầy cà chua → Trước CỬA HÀNG",[["店","みせ","cửa hàng"]]],[14,"銀","Ngân","ぎん","bạc, ngân","BẠC thì không tốt như vàng",[["銀行","ぎんこう","ngân hàng"]]],[14,"病","Bệnh","びょう","ốm, bệnh","Người ốm → ngủ trong BỆNH viện",[["病気","びょうき","ốm, bệnh"],["病院","びょういん","bệnh viện"]]],[14,"院","Viện","いん","viện, trường","Đã khoẻ mạnh → ra VIỆN",[["入院する","にゅういんする","vào viện"],["大学院","だいがくいん","đại học viện (sau đại học)"]]],[15,"休","Hưu","きゅう/やす","nghỉ, hưu","Người đang NGHỈ ở gốc cây",[["休む","やすむ","nghỉ, vắng"],["休み","やすみ","ngày nghỉ"]]],[15,"走","Tẩu","はし","chạy, tẩu","Vác bao đất nhưng vẫn CHẠY",[["走る","はしる","chạy"]]],[15,"起","Khởi","お","dậy, khởi","DẬY muộn nên phải chạy",[["起きる","おきる","thức dậy"],["起こす","おこす","đánh thức ai"]]],[15,"貝","Bối","かい","ốc, sò","Hình ảnh một con ỐC",[["貝","かい","sò, ốc"]]],[15,"買","Mãi","ばい/か","mua, mãi","Ngày xưa → dùng vỏ ốc MUA đồ",[["買う","かう","mua"]]],[15,"売","Mại","ばい/う","bán, mại","Một người đang đứng BÁN hàng",[["売る","うる","bán"]]],[15,"読","Đọc","どく/よ","đọc, độc","Rao bán hay như ĐỌC văn mẫu",[["読む","よむ","đọc"]]],[15,"書","Thư","しょ/か","viết, thư","Cầm bút VIẾT chữ NHẬT",[["書く","かく","viết"]]],[16,"帰","Quy","き/かえ","về, quay về","Chim én đang quay VỀ tổ",[["帰る","かえる","trở về"]]],[16,"勉","Miễn","べん","cố sức, gắng gỏi","Dùng hết sức lực học MIỄN là giỏi",[["勉強する","べんきょうする","học (tự học)"]]],[16,"弓","Cung","きゅう/ゆみ","cái cung","Hình ảnh một cái CUNG",[]],[16,"虫","Trùng","ちゅう/むし","sâu bọ","Hình ảnh một con CÔN TRÙNG",[["虫","むし","côn trùng, sâu bọ"]]],[16,"強","Cường","きょう/つよ","mạnh","Cung tên MẠNH bắn chết 4 con bọ",[["強い","つよい","khoẻ, mạnh"]]],[16,"持","Trì","じ/も","cầm, giữ","Một tay trụ trì CẦM cả ngôi chùa",[["持つ","もつ","cầm, nắm, có"],["お金持ち","おかねもち","người giàu có"],["気持ち","きもち","cảm giác"]]],[16,"名","Danh","めい/な","tên, danh dự","TÊN con chó là Taro",[["名前","なまえ","tên"]]],[16,"語","Ngữ","ご","ngôn ngữ, nói","Nói chuyện bằng 5 thứ TIẾNG",[["日本語","にほんご","tiếng Nhật"]]],[17,"春","Xuân","しゅん/はる","mùa xuân, xuân","XUÂN đến, 3 người đi ngắm mặt trời",[["春","はる","mùa xuân"],["春休み","はるやすみ","nghỉ xuân"]]],[17,"夏","Hạ","か/なつ","mùa hè, hạ","HÈ đến nóng quá, gục xuống bóng râm",[["夏","なつ","mùa hè"],["夏休み","なつやすみ","nghỉ hè"]]],[17,"秋","Thu","あき","mùa thu","THU đến, lúa chín hoá sắc lửa",[["秋","あき","mùa thu"]]],[17,"冬","Đông","とう/ふゆ","mùa đông","MÙA ĐÔNG, chạy bộ trên băng rất trơn",[["冬","ふゆ","mùa đông"],["冬休み","ふゆやすみ","kì nghỉ đông"]]],[17,"朝","Triều","ちょう/あさ","sớm, buổi sáng","BUỔI SÁNG ngày 10 tháng 10",[["朝","あさ","buổi sáng"],["今朝","けさ","sáng nay"]]],[17,"昼","Trú","ちゅう/ひる","buổi trưa, trú","TRƯA đến, kéo rèm lên cho nắng",[["昼","ひる","buổi trưa"],["昼間","ひるま","ban ngày"],["昼休み","ひるやすみ","nghỉ trưa"]]],[17,"夕","Tịch","ゆう","chiều tối, tịch","CHIỀU TỐI nhìn thấy trăng và chim",[["夕方","ゆうがた","chiều tối"]]],[17,"方","Phương","ほう/かた","phương hướng, phía","Hãy đi theo PHƯƠNG của lá cờ",[["夕方","ゆうがた","chiều tối"],["読み方","よみかた","cách đọc"]]],[18,"晩","Vãn","ばん","buổi tối, vãn","Trời TỐI rồi, phải nhanh về nhà",[["晩","ばん","buổi tối"],["今晩","こんばん","tối nay"],["毎晩","まいばん","mỗi tối"]]],[18,"夜","Dạ","や/よる","đêm, dạ","Ban ĐÊM, 1 người đội mũ đi ngắm trăng",[["夜","よる","đêm"],["今夜","こんや","đêm nay"]]],[18,"心","Tâm","しん/こころ","trái tim, tâm","TIM tôi đang rung lên",[["心","こころ","trái tim"],["安心する","あんしんする","yên lòng"]]],[18,"手","Thủ","しゅ/て","tay, thủ","Hình bàn TAY",[["手","て","tay"],["上手な","じょうずな","giỏi, tốt"],["下手な","へたな","kém, dở"]]],[18,"足","Túc","そく/あし","chân, túc","CHÂN chạy những bước dài",[["足","あし","chân"],["足りる","たりる","đầy đủ"]]],[18,"体","Thể","たい/からだ","cơ thể, thể","CƠ THỂ bị thương → nghỉ ở gốc cây",[["体","からだ","cơ thể"]]],[18,"首","Thủ","しゅ/くび","cổ, đầu, thủ đô","Chàng trai có cái CỔ dài + 2 sợi tóc",[["首","くび","cổ"]]],[18,"道","Đạo","どう/みち","đường, đạo","Anh cổ dài đi bộ trên ĐƯỜNG",[["道","みち","con đường"]]],[19,"山","Sơn","さん/やま","núi, sơn","Hình ảnh một ngọn NÚI",[["山","やま","núi"],["山道","やまみち","đường núi"],["山田さん","やまださん","anh/chị Yamada"]]],[19,"川","Xuyên","せん/かわ","sông, xuyên","DÒNG SÔNG đang chảy",[["川","かわ","sông"],["小川さん","おがわさん","anh/chị Ogawa"]]],[19,"林","Lâm","りん/はやし","rừng thưa, lâm","2 cây thành khu RỪNG THƯA",[["林","はやし","rừng thưa"]]],[19,"森","Sâm","しん/もり","rừng rậm, sâm","3 cây thành cánh RỪNG RẬM RẠP",[["森","もり","rừng rậm"],["森田さん","もりたさん","anh/chị Morita"]]],[19,"空","Không","くう/そら","bầu trời, không","Mở cửa, dùng thước đo BẦU TRỜI",[["空","そら","bầu trời"],["空気","くうき","không khí"]]],[19,"海","Hải","かい/うみ","biển, hải","Ngày nào cũng đi bơi ngoài BIỂN",[["海","うみ","biển"],["北海道","ほっかいどう","Hokkaido"]]],[19,"化","Hoá","か/ば","biến hoá, hoá","THAY ĐỔI, hết đứng lại ngồi",[["化学","かがく","môn hoá"]]],[19,"花","Hoa","か/はな","hoa","Ngọn cỏ lớn lên thay đổi thành HOA",[["花","はな","hoa"],["花見","はなみ","ngắm hoa"]]],[20,"天","Thiên","てん/あま","trời, thiên","Dang rộng 2 tay và nhìn lên TRỜI",[["天気","てんき","thời tiết"]]],[20,"赤","Xích","せき/あか","đỏ, xích","Nung đất làm gạch ĐỎ",[["赤い","あかい","đỏ"],["赤ちゃん","あかちゃん","em bé"]]],[20,"青","Thanh","せい/あお","xanh, thanh","Nhìn trăng đêm thấy chú cây XANH của chú cuội",[["青い","あおい","xanh"],["青空","あおぞら","trời xanh"]]],[20,"白","Bạch","はく/しろ","trắng, bạch","Một toà nhà màu TRẮNG",[["白い","しろい","trắng"]]],[20,"黒","Hắc","こく/くろ","đen, hắc","Đốt đồng thì đất chả ĐEN",[["黒い","くろい","đen"]]],[20,"色","Sắc","しき/いろ","màu sắc, sắc","Hình ảnh vòng xoáy với 2 MÀU",[["色","いろ","màu sắc"]]],[20,"魚","Ngư","ぎょ/さかな","cá, ngư","Hình ảnh một con CÁ",[["魚","さかな","cá"]]],[20,"犬","Khuyển","けん/いぬ","chó","Hình ảnh một con CHÓ",[["犬","いぬ","con chó"],["子犬","こいぬ","chó con"]]]];
+
+// ===== 聴解練習: [người nói, câu] ; '---' = ngắt cảnh ; [đáp án|cách viết khác] = luôn đục lỗ ; (đáp án|…) = có thể đục lỗ ngẫu nhiên ; Chữ{よみ} = furigana
+const CK_N5 = [
+ {n:1, title:'初{はじ}めまして', audio:'audio/n5-ck01.mp3', lines:[
+  ['佐藤{さとう}','(おはよう ございます)。'],
+  ['山田{やまだ}','おはよう ございます。'],
+  ['','佐藤{さとう}さん、[こちら]は マイク・ミラーさんです。'],
+  ['ミラー','[初{はじ}めまして]。'],
+  ['','マイク・ミラーです。'],
+  ['','[アメリカ]から [来{き}ました]。'],
+  ['','(どうぞ) [よろしく]。'],
+  ['佐藤{さとう}','佐藤{さとう}けい子{こ}です。'],
+  ['','どうぞ よろしく。']]},
+ {n:2, title:'これから お世話{せわ}に なります', audio:'audio/n5-ck02.mp3', lines:[
+  ['山田{やまだ}一郎{いちろう}','はい。 [どなた]ですか。'],
+  ['サントス','(408|４０８|よんひゃくはち)の サントスです。'],
+  '---',
+  ['サントス','(こんにちは)。 サントスです。'],
+  ['','これから [お世話{せわ}]に なります。'],
+  ['','どうぞ よろしく (お願{ねが}いします)。'],
+  ['山田{やまだ}一郎{いちろう}','[こちらこそ] よろしく お願{ねが}いします。'],
+  ['サントス','あのう、これ、[コーヒー]です。 どうぞ。'],
+  ['山田{やまだ}一郎{いちろう}','どうも (ありがとう) ございます。']]},
+ {n:3, title:'これを ください', audio:'audio/n5-ck03.mp3', lines:[
+  ['店員{てんいん}A','(いらっしゃいませ)。'],
+  ['マリア','すみません。 ワイン[売{う}り場{ば}]は どこですか。'],
+  ['店員{てんいん}A','[地下{ちか}] 1階{かい}です。'],
+  ['マリア','どうも。'],
+  '---',
+  ['マリア','すみません、その ワインを (見{み}せて) ください。'],
+  ['店員{てんいん}B','はい、どうぞ。'],
+  ['マリア','これは [どこの] ワインですか。'],
+  ['店員{てんいん}B','[日本{にほん}]のです。'],
+  ['マリア','[いくら]ですか。'],
+  ['店員{てんいん}B','(2,500|2500|にせんごひゃく)円{えん}です。'],
+  ['マリア','じゃ、これを [ください]。']]},
+ {n:4, title:'そちらは 何時{なんじ}までですか', audio:'audio/n5-ck04.mp3', lines:[
+  ['ミラー','すみません。「あすか」の [電話番号{でんわばんごう}]は (何番{なんばん})ですか。'],
+  ['佐藤{さとう}','「あすか」ですか。 [5275]の [2725]です。'],
+  ['ミラー','どうも ありがとう ございます。'],
+  '---',
+  ['店{みせ}の人{ひと}','はい、「あすか」です。'],
+  ['ミラー','すみません。 そちらは [何時{なんじ}]までですか。'],
+  ['店{みせ}の人{ひと}','[10時{じ}|じゅうじ]までです。'],
+  ['ミラー','(休{やす}み)は (何曜日{なんようび})ですか。'],
+  ['店{みせ}の人{ひと}','[日曜日{にちようび}]です。'],
+  ['ミラー','そうですか。 どうも。']]},
+ {n:5, title:'この 電車{でんしゃ}は 甲子園{こうしえん}へ 行{い}きますか', audio:'audio/n5-ck05.mp3', lines:[
+  ['サントス','すみません。 甲子園{こうしえん}まで (いくら)ですか。'],
+  ['女{おんな}の人{ひと}','[350|さんびゃくごじゅう]円{えん}です。'],
+  ['サントス','350円{えん}ですね。 (ありがとう ございました)。'],
+  ['女{おんな}の人{ひと}','[どう いたしまして]。'],
+  '---',
+  ['サントス','すみません。 甲子園{こうしえん}は [何番線{なんばんせん}]ですか。'],
+  ['駅員{えきいん}','[5番線{ばんせん}|ごばんせん]です。'],
+  ['サントス','どうも。'],
+  '---',
+  ['サントス','あのう、この [電車{でんしゃ}]は 甲子園{こうしえん}へ (行{い}きますか)。'],
+  ['男{おとこ}の人{ひと}','(いいえ)。 [次{つぎ}]の 「[普通{ふつう}]」ですよ。'],
+  ['サントス','そうですか。 どうも。']]},
+ {n:6, title:'いっしょに 行{い}きませんか', audio:'audio/n5-ck06.mp3', lines:[
+  ['佐藤{さとう}','ミラーさん。'],
+  ['ミラー','(何{なん})ですか。'],
+  ['佐藤{さとう}','あした [友達{ともだち}]と [お花見{はなみ}]を します。'],
+  ['','ミラーさんも いっしょに [行{い}きませんか]。'],
+  ['ミラー','いいですね。 [どこへ] 行{い}きますか。'],
+  ['佐藤{さとう}','大阪城{おおさかじょう}です。'],
+  ['ミラー','[何時{なんじ}]に 行{い}きますか。'],
+  ['佐藤{さとう}','(10時{じ}|じゅうじ)に 大阪駅{おおさかえき}で [会{あ}いましょう]。'],
+  ['ミラー','(わかりました)。'],
+  ['佐藤{さとう}','じゃ、また あした。']]},
+ {n:7, title:'いらっしゃい', audio:'audio/n5-ck07.mp3', lines:[
+  ['山田{やまだ}一郎{いちろう}','はい。'],
+  ['ジョゼ・サントス','サントスです。'],
+  '---',
+  ['山田{やまだ}一郎{いちろう}','[いらっしゃい]。 どうぞ [お上{あ}がり] ください。'],
+  ['ジョゼ・サントス','[失礼{しつれい}します]。'],
+  '---',
+  ['山田{やまだ}友子{ともこ}','コーヒーは [いかがですか]。'],
+  ['マリア・サントス','(ありがとう) ございます。'],
+  '---',
+  ['山田{やまだ}友子{ともこ}','どうぞ。'],
+  ['マリア・サントス','[いただきます]。'],
+  ['','この (スプーン)、すてきですね。'],
+  ['山田{やまだ}友子{ともこ}','ええ。 会社{かいしゃ}の 人{ひと}に [もらいました]。'],
+  ['','メキシコの [お土産{みやげ}]です。']]},
+ {n:8, title:'そろそろ 失礼{しつれい}します', audio:'audio/n5-ck08.mp3', lines:[
+  ['山田{やまだ}一郎{いちろう}','マリアさん、日本{にほん}の [生活{せいかつ}]は どうですか。'],
+  ['マリア・サントス','毎日{まいにち} とても [楽{たの}しい]です。'],
+  ['山田{やまだ}一郎{いちろう}','そうですか。 サントスさん、お仕事{しごと}は どうですか。'],
+  ['ジョゼ・サントス','そうですね。 [忙{いそが}しい]ですが、(おもしろい)です。'],
+  '---',
+  ['山田{やまだ}友子{ともこ}','コーヒー、もう [一杯{いっぱい}] いかがですか。'],
+  ['マリア・サントス','いいえ、[けっこう]です。'],
+  '---',
+  ['ジョゼ・サントス','あ、もう (6時{じ}|ろくじ)ですね。 [そろそろ] 失礼{しつれい}します。'],
+  ['山田{やまだ}一郎{いちろう}','そうですか。'],
+  ['マリア・サントス','きょうは どうも (ありがとう) ございました。'],
+  ['山田{やまだ}友子{ともこ}','いいえ。 また [いらっしゃって] ください。']]},
+ {n:9, title:'残念{ざんねん}ですが', audio:'audio/n5-ck09.mp3', lines:[
+  ['木村{きむら}','はい。'],
+  ['ミラー','木村{きむら}さんですか。 ミラーです。'],
+  ['木村{きむら}','ああ、ミラーさん。 (こんばんは)。 [お元気{げんき}]ですか。'],
+  ['ミラー','ええ、元気{げんき}です。'],
+  ['','あのう、木村{きむら}さん、[クラシック]の (コンサート)、いっしょに いかがですか。'],
+  ['木村{きむら}','いいですね。 [いつ]ですか。'],
+  ['ミラー','来週{らいしゅう}の [金曜日{きんようび}]の [晩{ばん}]です。'],
+  ['木村{きむら}','金曜日{きんようび}ですか。'],
+  ['','金曜日{きんようび}の 晩{ばん}は [ちょっと]……。'],
+  ['ミラー','だめですか。'],
+  ['木村{きむら}','ええ、[残念{ざんねん}]ですが、友達{ともだち}と [約束{やくそく}]が ありますから、……。'],
+  ['ミラー','そうですか。'],
+  ['木村{きむら}','ええ。 また (今度{こんど}) お願{ねが}いします。']]},
+ {n:10, title:'ナンプラー、ありますか', audio:'audio/n5-ck10.mp3', lines:[
+  ['ミラー','すみません。 アジアストアは [どこ]ですか。'],
+  ['女{おんな}の人{ひと}','アジアストアですか。'],
+  ['','あそこに [白{しろ}い] [ビル]が ありますね。'],
+  ['','あの ビルの [中{なか}]です。'],
+  ['ミラー','そうですか。 どうも (すみません)。'],
+  ['女{おんな}の人{ひと}','いいえ。'],
+  '---',
+  ['ミラー','あのう、ナンプラー、[ありますか]。'],
+  ['店員{てんいん}','はい。'],
+  ['','あちらに タイ[料理{りょうり}]の (コーナー)が あります。'],
+  ['','ナンプラーは [いちばん] [下{した}]です。'],
+  ['ミラー','(わかりました)。 どうも。']]},
+ {n:11, title:'これ、お願{ねが}いします', audio:'audio/n5-ck11.mp3', lines:[
+  ['管理人{かんりにん}','いい [天気{てんき}]ですね。 [お出{で}かけ]ですか。'],
+  ['ワン','ええ、ちょっと [郵便局{ゆうびんきょく}]まで。'],
+  ['管理人{かんりにん}','そうですか。 [行{い}ってらっしゃい]。'],
+  ['ワン','(行{い}って きます)。'],
+  '---',
+  ['ワン','これ、オーストラリアまで お願{ねが}いします。'],
+  ['郵便局員{ゆうびんきょくいん}','はい。 [船便{ふなびん}]ですか、[航空便{こうくうびん}]ですか。'],
+  ['ワン','航空便{こうくうびん}は (いくら)ですか。'],
+  ['郵便局員{ゆうびんきょくいん}','7,600円{えん}です。'],
+  ['ワン','船便{ふなびん}は？'],
+  ['郵便局員{ゆうびんきょくいん}','3,450円{えん}です。'],
+  ['ワン','[どのくらい] かかりますか。'],
+  ['郵便局員{ゆうびんきょくいん}','航空便{こうくうびん}で [7日{なのか}|なのか]、船便{ふなびん}で (2か月{げつ}|にかげつ|２かげつ)ぐらいです。'],
+  ['ワン','じゃ、船便{ふなびん}で お願{ねが}いします。']]},
+ {n:12, title:'祇園祭{ぎおんまつり}は どうでしたか', audio:'audio/n5-ck12.mp3', lines:[
+  ['ミラー','[ただいま]。'],
+  ['管理人{かんりにん}','[お帰{かえ}りなさい]。'],
+  ['ミラー','これ、京都{きょうと}の (お土産{みやげ})です。'],
+  ['管理人{かんりにん}','どうも すみません。'],
+  ['','祇園祭{ぎおんまつり}は [どうでしたか]。'],
+  ['ミラー','[おもしろかった]です。'],
+  ['','とても [にぎやかでした]。'],
+  ['管理人{かんりにん}','祇園祭{ぎおんまつり}は 京都{きょうと}の 祭{まつ}りで いちばん [有名{ゆうめい}]ですからね。'],
+  ['ミラー','そうですか。'],
+  ['','[写真{しゃしん}]を たくさん (撮{と}りました)。 これです。'],
+  ['管理人{かんりにん}','わあ、すごい 人{ひと}ですね。'],
+  ['ミラー','ええ。 ちょっと [疲{つか}れました]。']]},
+ {n:13, title:'別々{べつべつ}に お願{ねが}いします', audio:'audio/n5-ck13.mp3', lines:[
+  ['山田{やまだ}','もう (12時{じ}|じゅうにじ)ですよ。 [昼{ひる}ごはん]を [食{た}べに] 行{い}きませんか。'],
+  ['ミラー','ええ。'],
+  ['山田{やまだ}','どこへ 行{い}きますか。'],
+  ['ミラー','そうですね。 きょうは 日本料理{にほんりょうり}が [食{た}べたい]ですね。'],
+  ['山田{やまだ}','じゃ、「つるや」へ 行{い}きましょう。'],
+  '---',
+  ['店{みせ}の人{ひと}','ご[注文{ちゅうもん}]は？'],
+  ['ミラー','わたしは てんぷら(定食{ていしょく})。'],
+  ['山田{やまだ}','わたしは 牛{ぎゅう}どん。'],
+  ['店{みせ}の人{ひと}','てんぷら定食{ていしょく}と 牛{ぎゅう}どんですね。 [少々{しょうしょう}] [お待{ま}ち] ください。'],
+  '---',
+  ['店{みせ}の人{ひと}','1,680円{えん}で ございます。'],
+  ['ミラー','すみません。 [別々{べつべつ}に] お願{ねが}いします。'],
+  ['店{みせ}の人{ひと}','はい。 てんぷら定食{ていしょく}は (980|きゅうひゃくはちじゅう)円{えん}、牛{ぎゅう}どんは (700|ななひゃく)円{えん}です。']]},
+ {n:14, title:'みどり町{ちょう}まで お願{ねが}いします', audio:'audio/n5-ck14.mp3', lines:[
+  ['カリナ','みどり町{ちょう}まで [お願{ねが}いします]。'],
+  ['運転手{うんてんしゅ}','はい。'],
+  '---',
+  ['カリナ','すみません。 あの [信号{しんごう}]を [右{みぎ}]へ [曲{ま}がって] ください。'],
+  ['運転手{うんてんしゅ}','(右{みぎ})ですね。'],
+  ['カリナ','ええ。'],
+  '---',
+  ['運転手{うんてんしゅ}','(まっすぐ)ですか。'],
+  ['カリナ','ええ、まっすぐ [行{い}って] ください。'],
+  '---',
+  ['カリナ','あの [花屋{はなや}]の 前{まえ}で [止{と}めて] ください。'],
+  ['運転手{うんてんしゅ}','はい。'],
+  ['','(1,800|1800|せんはっぴゃく)円{えん}です。'],
+  ['カリナ','これで お願{ねが}いします。'],
+  ['運転手{うんてんしゅ}','3,200円{えん}の [お釣{つ}り]です。 ありがとう ございました。']]},
+ {n:15, title:'ご家族{かぞく}は？', audio:'audio/n5-ck15.mp3', lines:[
+  ['木村{きむら}','いい [映画{えいが}]でしたね。'],
+  ['ミラー','ええ。 わたしは [家族{かぞく}]を [思{おも}い出{だ}しました]。'],
+  ['木村{きむら}','そうですか。 ミラーさんの ご家族{かぞく}は？'],
+  ['ミラー','[両親{りょうしん}]と [姉{あね}]が (1人{ひとり}|ひとり) います。'],
+  ['木村{きむら}','どちらに (いらっしゃいます)か。'],
+  ['ミラー','両親{りょうしん}は ニューヨークの [近{ちか}く]に [住{す}んで] います。'],
+  ['','姉{あね}は ロンドンで [働{はたら}いて] います。'],
+  ['','木村{きむら}さんの ご家族{かぞく}は？'],
+  ['木村{きむら}','(3人{にん}|さんにん)です。 父{ちち}は [銀行員{ぎんこういん}]です。'],
+  ['','母{はは}は 高校{こうこう}で (英語{えいご})を [教{おし}えて] います。']]},
+ {n:16, title:'使{つか}い方{かた}を 教{おし}えて ください', audio:'audio/n5-ck16.mp3', lines:[
+  ['マリア','すみませんが、ちょっと [使{つか}い方{かた}]を [教{おし}えて] ください。'],
+  ['銀行員{ぎんこういん}','[お引{ひ}き出{だ}し]ですか。'],
+  ['マリア','そうです。'],
+  ['銀行員{ぎんこういん}','じゃ、[まず] ここを [押{お}して] ください。'],
+  ['マリア','はい。'],
+  ['銀行員{ぎんこういん}','[次{つぎ}に] キャッシュカードを ここに [入{い}れて]、(暗証番号{あんしょうばんごう})を 押{お}して ください。'],
+  ['マリア','はい。'],
+  ['','(押{お}しました)。'],
+  ['銀行員{ぎんこういん}','じゃ、[金額{きんがく}]を 押{お}して ください。'],
+  ['マリア','5万円{まんえん}ですが、5……。'],
+  ['銀行員{ぎんこういん}','この 「万{まん}」「円{えん}」を 押{お}します。'],
+  ['','[それから] この 「[確認{かくにん}]」ボタンを 押{お}して ください。'],
+  ['マリア','はい。 どうも ありがとう ございました。']]},
+ {n:17, title:'どう しましたか', audio:'audio/n5-ck17.mp3', lines:[
+  ['医者{いしゃ}','[どう しましたか]。'],
+  ['松本{まつもと}','きのうから のどが [痛{いた}くて]、[熱{ねつ}]も 少{すこ}し あります。'],
+  ['医者{いしゃ}','そうですか。 ちょっと 口{くち}を (開{あ}けて) ください。'],
+  '---',
+  ['医者{いしゃ}','[かぜ]ですね。 2、3日{にち} [ゆっくり] [休{やす}んで] ください。'],
+  ['松本{まつもと}','あのう、あしたから 東京{とうきょう}へ [出張{しゅっちょう}しなければ なりません]。'],
+  ['医者{いしゃ}','じゃ、きょうは [薬{くすり}]を 飲{の}んで、早{はや}く (寝{ね}て) ください。'],
+  ['松本{まつもと}','はい。'],
+  ['医者{いしゃ}','それから [今晩{こんばん}]は おふろに [入{はい}らないで] くださいね。'],
+  ['松本{まつもと}','はい、わかりました。'],
+  ['医者{いしゃ}','じゃ、[お大事{だいじ}に]。'],
+  ['松本{まつもと}','どうも (ありがとう) ございました。']]},
+ {n:18, title:'趣味{しゅみ}は 何{なん}ですか', audio:'audio/n5-ck18.mp3', lines:[
+  ['山田{やまだ}','サントスさんの [趣味{しゅみ}]は 何{なん}ですか。'],
+  ['サントス','[写真{しゃしん}]です。'],
+  ['山田{やまだ}','どんな 写真{しゃしん}を (撮{と}ります)か。'],
+  ['サントス','[動物{どうぶつ}]の 写真{しゃしん}です。 [特{とく}に] [馬{うま}]が 好{す}きです。'],
+  ['山田{やまだ}','へえ、それは おもしろいですね。'],
+  ['','日本{にほん}へ [来{き}てから]、馬{うま}の 写真{しゃしん}を 撮{と}りましたか。'],
+  ['サントス','いいえ。'],
+  ['','日本{にほん}では [なかなか] 馬{うま}を [見{み}る ことが できません]。'],
+  ['山田{やまだ}','(北海道{ほっかいどう})に 馬{うま}が たくさん いますよ。'],
+  ['サントス','ほんとうですか。'],
+  ['','じゃ、[夏休{なつやす}み]に ぜひ (行{い}きたい)です。']]},
+ {n:19, title:'ダイエットは あしたから します', audio:'audio/n5-ck19.mp3', lines:[
+  ['皆{みな}','[乾杯{かんぱい}]。'],
+  '---',
+  ['松本{まつもと}良子{よしこ}','マリアさん、[あまり] 食{た}べませんね。'],
+  ['マリア','ええ。 きのうから [ダイエット]を (して) います。'],
+  ['松本{まつもと}良子{よしこ}','そうですか。 わたしも ダイエットを [した ことが] あります。'],
+  ['マリア','どんな ダイエットですか。'],
+  ['松本{まつもと}良子{よしこ}','毎日{まいにち} りんご(だけ) [食{た}べたり]、水{みず}を たくさん [飲{の}んだり] しました。'],
+  ['','でも、[無理{むり}な] ダイエットは [体{からだ}]に よくないですね。'],
+  ['マリア','そうですね。'],
+  ['松本{まつもと}良子{よしこ}','マリアさん、この (アイスクリーム)、おいしいですよ。'],
+  ['マリア','そうですか。'],
+  ['','……。 ダイエットは [また] あしたから します。']]},
+ {n:20, title:'いっしょに 行{い}かない？', audio:'audio/n5-ck20.mp3', lines:[
+  ['小林{こばやし}','[夏休{なつやす}み]は 国{くに}へ [帰{かえ}る]？'],
+  ['タワポン','ううん。 [帰{かえ}りたい]けど、……。'],
+  ['小林{こばやし}','そう。'],
+  ['','タワポン君{くん}、富士山{ふじさん}に [登{のぼ}った] こと (ある)？'],
+  ['タワポン','ううん、ない。'],
+  ['小林{こばやし}','じゃ、[よかったら]、いっしょに [行{い}かない]？'],
+  ['タワポン','うん。 (いつごろ)？'],
+  ['小林{こばやし}','8月{がつ}の [初{はじ}め]ごろは どう？'],
+  ['タワポン','いいよ。'],
+  ['小林{こばやし}','じゃ、いろいろ [調{しら}べて]、また (電話{でんわ})するよ。'],
+  ['タワポン','ありがとう。 [待{ま}ってる]よ。']]},
+ {n:21, title:'わたしも そう 思{おも}います', audio:'audio/n5-ck21.mp3', lines:[
+  ['松本{まつもと}','あ、サントスさん、[久{ひさ}しぶり]ですね。'],
+  ['サントス','あ、松本{まつもと}さん、(お元気{げんき})ですか。'],
+  ['松本{まつもと}','ええ。 ちょっと ビール[でも] [飲{の}みませんか]。'],
+  ['サントス','いいですね。'],
+  '---',
+  ['サントス','今晩{こんばん} (10時{じ}|じゅうじ)から 日本{にほん}と ブラジルの サッカーの [試合{しあい}]が ありますね。'],
+  ['松本{まつもと}','ああ、そうですね。'],
+  ['','サントスさんは どちらが [勝{か}つと 思{おも}います]か。'],
+  ['サントス','[もちろん] ブラジルですよ。'],
+  ['松本{まつもと}','そうですね。 でも、[最近{さいきん}] 日本{にほん}も [強{つよ}く] なりましたよ。'],
+  ['サントス','ええ、わたしも そう (思{おも}います)が、……。'],
+  ['','あ、もう [帰{かえ}らないと]……。'],
+  ['松本{まつもと}','ええ、帰{かえ}りましょう。']]},
+ {n:22, title:'どんな 部屋{へや}を お探{さが}しですか', audio:'audio/n5-ck22.mp3', lines:[
+  ['不動産屋{ふどうさんや}','どんな [部屋{へや}]を [お探{さが}し]ですか。'],
+  ['ワン','そうですね。'],
+  ['','[家賃{やちん}]は 8万円{まんえん}ぐらいで、駅{えき}から [遠{とお}くない] [所{ところ}]が いいです。'],
+  ['不動産屋{ふどうさんや}','では、こちらは (いかが)ですか。'],
+  ['','駅{えき}から (10分{ぷん}|じゅっぷん)で、家賃{やちん}は 83,000円{えん}です。'],
+  ['ワン','ダイニングキッチンと [和室{わしつ}]ですね。'],
+  ['','すみません。 ここは 何{なん}ですか。'],
+  ['不動産屋{ふどうさんや}','[押{お}し入{い}れ]です。 [布団{ふとん}]を [入{い}れる] 所{ところ}ですよ。'],
+  ['ワン','そうですか。'],
+  ['','この 部屋{へや}、きょう [見{み}る ことが できます]か。'],
+  ['不動産屋{ふどうさんや}','ええ。 今{いま}から (行{い}きましょう)か。'],
+  ['ワン','ええ、お願{ねが}いします。']]},
+ {n:23, title:'どうやって 行{い}きますか', audio:'audio/n5-ck23.mp3', lines:[
+  ['図書館{としょかん}の人{ひと}','はい、みどり図書館{としょかん}です。'],
+  ['カリナ','あのう、そちらまで [どうやって] 行{い}きますか。'],
+  ['図書館{としょかん}の人{ひと}','本田駅{ほんだえき}から (12番{ばん}|じゅうにばん)の バスに [乗{の}って]、図書館前{としょかんまえ}で [降{お}りて] ください。 [3つ目{みっつめ}|みっつめ]です。'],
+  ['カリナ','3つ目{みっつめ}ですね。'],
+  ['図書館{としょかん}の人{ひと}','ええ。 [降{お}りると]、前{まえ}に [公園{こうえん}]が あります。'],
+  ['','図書館{としょかん}は 公園{こうえん}の 中{なか}の (白{しろ}い) [建物{たてもの}]です。'],
+  ['カリナ','わかりました。'],
+  ['','それから 本{ほん}を [借{か}りる とき]、何{なに}か [要{い}ります]か。'],
+  ['図書館{としょかん}の人{ひと}','お名前{なまえ}と ご[住所{じゅうしょ}]が わかる (物{もの})を 持{も}って 来{き}て ください。'],
+  ['カリナ','はい。 どうも ありがとう ございました。']]},
+ {n:24, title:'手伝{てつだ}いに 行{い}きましょうか', audio:'audio/n5-ck24.mp3', lines:[
+  ['カリナ','ワンさん、日曜日{にちようび} [引{ひ}っ越{こ}し]ですね。'],
+  ['','[手伝{てつだ}いに] 行{い}きましょうか。'],
+  ['ワン','ありがとう ございます。'],
+  ['','じゃ、すみませんが、(9時{じ}|くじ)ごろ お願{ねが}いします。'],
+  ['カリナ','[ほかに] だれが 手伝{てつだ}いに 行{い}きますか。'],
+  ['ワン','山田{やまだ}さんと ミラーさんが [来{き}て くれます]。'],
+  ['カリナ','(車{くるま})は？'],
+  ['ワン','山田{やまだ}さんに [貸{か}して もらいます]。'],
+  ['カリナ','昼{ひる}ごはんは [どう します]か。'],
+  ['ワン','えーと……。'],
+  ['カリナ','わたしが [お弁当{べんとう}]を 持{も}って (行{い}きましょう)か。'],
+  ['ワン','すみません。 お願{ねが}いします。'],
+  ['カリナ','じゃ、日曜日{にちようび}に。']]},
+ {n:25, title:'いろいろ お世話{せわ}に なりました', audio:'audio/n5-ck25.mp3', lines:[
+  ['木村{きむら}','[転勤{てんきん}]、[おめでとう] ございます。'],
+  ['ミラー','ありがとう ございます。'],
+  ['木村{きむら}','ミラーさんが 東京{とうきょう}へ [行{い}ったら]、[寂{さび}しく] なりますね。'],
+  ['佐藤{さとう}','そうですね。'],
+  ['木村{きむら}','東京{とうきょう}へ [行{い}っても]、大阪{おおさか}の ことを [忘{わす}れないで] くださいね。'],
+  ['ミラー','もちろん。 皆{みな}さん、[暇{ひま}]が [あったら]、ぜひ 東京{とうきょう}へ (遊{あそ}びに) 来{き}て ください。'],
+  ['サントス','ミラーさんも 大阪{おおさか}へ (来{き}たら)、電話{でんわ}を ください。'],
+  ['','いっしょに 飲{の}みましょう。'],
+  ['ミラー','ええ、ぜひ。'],
+  ['','皆{みな}さん、ほんとうに いろいろ [お世話{せわ}に なりました]。'],
+  ['佐藤{さとう}','[頑張{がんば}って] ください。 お[体{からだ}]に 気{き}を (つけて)。'],
+  ['ミラー','はい。 皆{みな}さんも どうぞ お元気{げんき}で。']]}
+];
+
+// ===== 214 bộ thủ: [chữ, tên Hán Việt, nghĩa, dạng biến thể]
+const RAD = [
+['一','Nhất','số một',''],['丨','Cổn','nét sổ',''],['丶','Chủ','điểm, chấm',''],['丿','Phiệt','nét phẩy',''],['乙','Ất','can thứ hai','乚'],['亅','Quyết','nét sổ có móc',''],
+['二','Nhị','số hai',''],['亠','Đầu','nắp, phía trên',''],['人','Nhân','người','亻'],['儿','Nhi','trẻ con',''],['入','Nhập','vào',''],['八','Bát','số tám',''],['冂','Quynh','vùng biên giới xa',''],['冖','Mịch','trùm khăn lên',''],['冫','Băng','nước đá',''],['几','Kỷ','ghế dựa',''],['凵','Khảm','há miệng',''],['刀','Đao','con dao','刂'],['力','Lực','sức mạnh',''],['勹','Bao','bao bọc',''],['匕','Chuỷ','cái thìa',''],['匚','Phương','tủ đựng',''],['匸','Hệ','che đậy, giấu giếm',''],['十','Thập','số mười',''],['卜','Bốc','xem bói',''],['卩','Tiết','đốt tre','㔾'],['厂','Hán','sườn núi, vách đá',''],['厶','Khư','riêng tư',''],['又','Hựu','lại nữa, một lần nữa',''],
+['口','Khẩu','cái miệng',''],['囗','Vi','vây quanh',''],['土','Thổ','đất',''],['士','Sĩ','kẻ sĩ',''],['夂','Truy','đến ở phía sau',''],['夊','Tuy','đi chậm',''],['夕','Tịch','đêm tối',''],['大','Đại','to lớn',''],['女','Nữ','nữ giới',''],['子','Tử','con',''],['宀','Miên','mái nhà',''],['寸','Thốn','đơn vị tấc',''],['小','Tiểu','nhỏ bé',''],['尢','Uông','yếu đuối',''],['尸','Thi','xác chết, thây ma',''],['屮','Triệt','mầm non',''],['山','Sơn','núi',''],['巛','Xuyên','sông ngòi','川'],['工','Công','người thợ, công việc',''],['己','Kỷ','bản thân',''],['巾','Cân','cái khăn',''],['干','Can','thiên can, can dự',''],['幺','Yêu','nhỏ nhắn',''],['广','Nghiễm','mái hiên',''],['廴','Dẫn','bước dài',''],['廾','Củng','chắp tay',''],['弋','Dặc','bắn, chiếm lấy',''],['弓','Cung','cái cung',''],['彐','Kệ','đầu con nhím',''],['彡','Sam','lông tóc dài',''],['彳','Xích','bước chân trái',''],
+['心','Tâm','quả tim, tâm trí','忄'],['戈','Qua','cây qua (binh khí)',''],['戸','Hộ','cửa một cánh','戶'],['手','Thủ','tay','扌'],['支','Chi','cành nhánh',''],['攴','Phộc','đánh khẽ','攵'],['文','Văn','văn chương',''],['斗','Đẩu','cái đấu',''],['斤','Cân','cái búa, rìu',''],['方','Phương','phương hướng',''],['无','Vô','không',''],['日','Nhật','mặt trời, ngày',''],['曰','Viết','nói rằng',''],['月','Nguyệt','mặt trăng, tháng',''],['木','Mộc','gỗ, cây cối',''],['欠','Khiếm','khiếm khuyết, thiếu',''],['止','Chỉ','dừng lại',''],['歹','Đãi','xấu xa, tệ hại',''],['殳','Thù','binh khí dài',''],['毋','Vô','chớ, đừng',''],['比','Tỷ','so sánh',''],['毛','Mao','lông',''],['氏','Thị','họ',''],['气','Khí','hơi nước',''],['水','Thuỷ','nước','氵'],['火','Hoả','lửa','灬'],['爪','Trảo','móng vuốt',''],['父','Phụ','cha',''],['爻','Hào','hào âm dương',''],['爿','Tường','mảnh gỗ, cái giường',''],['片','Phiến','mảnh, tấm',''],['牙','Nha','răng',''],['牛','Ngưu','trâu',''],['犬','Khuyển','con chó','犭'],
+['玄','Huyền','màu đen, huyền bí',''],['玉','Ngọc','đá quý, ngọc','王'],['瓜','Qua','quả dưa',''],['瓦','Ngoã','ngói',''],['甘','Cam','ngọt',''],['生','Sinh','sinh đẻ, sinh sống',''],['用','Dụng','dùng',''],['田','Điền','ruộng',''],['疋','Thất','tấm (vải)',''],['疒','Nạch','bệnh tật',''],['癶','Bát','gạt ngược lại',''],['白','Bạch','màu trắng',''],['皮','Bì','da',''],['皿','Mãnh','bát đĩa',''],['目','Mục','mắt',''],['矛','Mâu','cây giáo',''],['矢','Thỉ','mũi tên',''],['石','Thạch','đá',''],['示','Thị','chỉ thị; thần đất','礻'],['禸','Nhựu','vết chân thú',''],['禾','Hoà','lúa',''],['穴','Huyệt','hang lỗ',''],['立','Lập','đứng',''],
+['竹','Trúc','tre trúc',''],['米','Mễ','gạo',''],['糸','Mịch','sợi tơ nhỏ',''],['缶','Phẫu','đồ sành',''],['网','Võng','cái lưới','罒'],['羊','Dương','con dê',''],['羽','Vũ','lông vũ',''],['老','Lão','già',''],['而','Nhi','mà, và',''],['耒','Lỗi','cái cày',''],['耳','Nhĩ','tai',''],['聿','Duật','cây bút',''],['肉','Nhục','thịt','月'],['臣','Thần','bề tôi',''],['自','Tự','tự bản thân',''],['至','Chí','đến',''],['臼','Cữu','cái cối giã gạo',''],['舌','Thiệt','cái lưỡi',''],['舛','Suyễn','sai lầm',''],['舟','Chu','cái thuyền',''],['艮','Cấn','dừng, bền cứng',''],['色','Sắc','màu, dáng vẻ',''],['艸','Thảo','cỏ','艹'],['虍','Hô','vằn của con hổ',''],['虫','Trùng','sâu bọ',''],['血','Huyết','máu',''],['行','Hành','đi, thi hành',''],['衣','Y','áo','衤'],['襾','Á','che đậy, úp lên','西'],
+['見','Kiến','trông thấy',''],['角','Giác','góc, sừng thú',''],['言','Ngôn','nói',''],['谷','Cốc','thung lũng',''],['豆','Đậu','hạt đậu',''],['豕','Thỉ','con heo',''],['豸','Trãi','loài sâu không chân',''],['貝','Bối','vật báu, vỏ sò',''],['赤','Xích','màu đỏ',''],['走','Tẩu','đi, chạy',''],['足','Túc','chân',''],['身','Thân','thân thể',''],['車','Xa','chiếc xe',''],['辛','Tân','cay',''],['辰','Thần','thìn; nhật, nguyệt, tinh',''],['辵','Sước','chợt đi chợt dừng','辶'],['邑','Ấp','vùng đất, đất phong','阝(phải)'],['酉','Dậu','dậu; rượu',''],['釆','Biện','phân biệt',''],['里','Lý','dặm; làng xóm',''],
+['金','Kim','kim loại; vàng',''],['長','Trường','dài; lớn',''],['門','Môn','cửa hai cánh',''],['阜','Phụ','gò đất','阝(trái)'],['隶','Đãi','kịp, đến kịp',''],['隹','Chuy','chim đuôi ngắn',''],['雨','Vũ','mưa',''],['青','Thanh','màu xanh','靑'],['非','Phi','không, sai trái',''],
+['面','Diện','mặt',''],['革','Cách','da thú; thay đổi',''],['韋','Vi','da đã thuộc',''],['韭','Phỉ','rau hẹ',''],['音','Âm','âm thanh',''],['頁','Hiệt','đầu; trang giấy',''],['風','Phong','gió',''],['飛','Phi','bay',''],['食','Thực','ăn','飠'],['首','Thủ','đầu',''],['香','Hương','mùi hương',''],
+['馬','Mã','con ngựa',''],['骨','Cốt','xương',''],['高','Cao','cao',''],['髟','Bưu','tóc dài',''],['鬥','Đấu','chống nhau, chiến đấu',''],['鬯','Sưởng','rượu nếp',''],['鬲','Cách','cái nồi (đỉnh)',''],['鬼','Quỷ','con quỷ',''],['魚','Ngư','con cá',''],['鳥','Điểu','con chim',''],
+['鹵','Lỗ','đất mặn',''],['鹿','Lộc','con hươu',''],['麦','Mạch','lúa mạch','麥'],['麻','Ma','cây gai',''],
+['黄','Hoàng','màu vàng','黃'],['黍','Thử','lúa nếp',''],['黒','Hắc','màu đen','黑'],['黹','Chỉ','may vá, thêu thùa',''],
+['黽','Mãnh','con ếch; cố gắng',''],['鼎','Đỉnh','cái đỉnh',''],['鼓','Cổ','cái trống',''],['鼠','Thử','con chuột',''],
+['鼻','Tỵ','cái mũi',''],['斉','Tề','ngang bằng, cùng nhau','齊'],['歯','Xỉ','răng','齒'],['龍','Long','con rồng','竜'],['亀','Quy','con rùa','龜'],['龠','Dược','sáo ba lỗ','']
+];
+const STROKE_EDGES = [[1,1],[7,2],[30,3],[61,4],[95,5],[118,6],[147,7],[167,8],[176,9],[187,10],[197,11],[201,12],[205,13],[209,14],[211,15],[212,16],[214,17]];
+const strokes = n => { let s=1; for(const [k,v] of STROKE_EDGES){ if(n>=k) s=v; } return s; };
+const RADS = RAD.map((r,i)=>({n:i+1,c:r[0],hv:r[1],mn:r[2],va:r[3],st:strokes(i+1)}));
+const RGROUPS = [['Tất cả',()=>true],['1–2 nét',r=>r.st<=2],['3 nét',r=>r.st===3],['4 nét',r=>r.st===4],['5–6 nét',r=>r.st===5||r.st===6],['7 nét trở lên',r=>r.st>=7]];
+
+// ===== 活用練習 (luyện chia thể). Động từ N5 theo bài Minna: [bài, 辞書形, nhóm, nghĩa]
+const VERBS_N5 = [[4,"起{お}きる",2,"thức dậy"],[4,"寝{ね}る",2,"ngủ"],[4,"働{はたら}く",1,"làm việc"],[4,"休{やす}む",1,"nghỉ"],[4,"勉強{べんきょう}する",3,"học"],[4,"終{お}わる",1,"kết thúc"],[5,"行{い}く",1,"đi"],[5,"来{く}る",3,"đến"],[5,"帰{かえ}る",1,"về"],[6,"食{た}べる",2,"ăn"],[6,"飲{の}む",1,"uống"],[6,"吸{す}う",1,"hút (thuốc)"],[6,"見{み}る",2,"xem, nhìn"],[6,"聞{き}く",1,"nghe"],[6,"読{よ}む",1,"đọc"],[6,"書{か}く",1,"viết"],[6,"買{か}う",1,"mua"],[6,"撮{と}る",1,"chụp (ảnh)"],[6,"する",3,"làm"],[6,"会{あ}う",1,"gặp"],[7,"切{き}る",1,"cắt"],[7,"送{おく}る",1,"gửi"],[7,"あげる",2,"cho, tặng"],[7,"もらう",1,"nhận"],[7,"貸{か}す",1,"cho mượn"],[7,"借{か}りる",2,"mượn"],[7,"教{おし}える",2,"dạy"],[7,"習{なら}う",1,"học (từ ai đó)"],[7,"かける",2,"gọi (điện thoại)"],[9,"分{わ}かる",1,"hiểu"],[9,"ある",1,"có (đồ vật)"],[10,"いる",2,"có, ở (người, động vật)"],[11,"かかる",1,"mất, tốn (thời gian, tiền)"],[13,"遊{あそ}ぶ",1,"chơi"],[13,"泳{およ}ぐ",1,"bơi"],[13,"迎{むか}える",2,"đón"],[13,"疲{つか}れる",2,"mệt"],[13,"出{だ}す",1,"gửi (thư), nộp"],[13,"入{はい}る",1,"vào"],[13,"出{で}る",2,"ra"],[13,"結婚{けっこん}する",3,"kết hôn"],[13,"散歩{さんぽ}する",3,"đi dạo"],[14,"つける",2,"bật"],[14,"消{け}す",1,"tắt"],[14,"開{あ}ける",2,"mở"],[14,"閉{し}める",2,"đóng"],[14,"急{いそ}ぐ",1,"vội, gấp"],[14,"待{ま}つ",1,"đợi"],[14,"持{も}つ",1,"cầm, mang"],[14,"取{と}る",1,"lấy"],[14,"手伝{てつだ}う",1,"giúp"],[14,"呼{よ}ぶ",1,"gọi"],[14,"話{はな}す",1,"nói chuyện"],[14,"使{つか}う",1,"dùng"],[14,"止{と}める",2,"dừng, đỗ (xe)"],[14,"見{み}せる",2,"cho xem"],[14,"座{すわ}る",1,"ngồi"],[14,"立{た}つ",1,"đứng"],[14,"降{ふ}る",1,"rơi (mưa)"],[15,"置{お}く",1,"đặt, để"],[15,"作{つく}る",1,"làm, chế tạo"],[15,"売{う}る",1,"bán"],[15,"知{し}る",1,"biết"],[15,"住{す}む",1,"sống, ở"],[15,"研究{けんきゅう}する",3,"nghiên cứu"],[16,"乗{の}る",1,"lên (tàu, xe)"],[16,"降{お}りる",2,"xuống (tàu, xe)"],[16,"乗{の}り換{か}える",2,"chuyển, đổi (tàu)"],[16,"浴{あ}びる",2,"tắm (vòi sen)"],[16,"入{い}れる",2,"cho vào"],[16,"下{お}ろす",1,"rút (tiền)"],[16,"押{お}す",1,"ấn, bấm"],[16,"始{はじ}める",2,"bắt đầu"],[16,"見学{けんがく}する",3,"tham quan"],[17,"覚{おぼ}える",2,"nhớ"],[17,"忘{わす}れる",2,"quên"],[17,"なくす",1,"làm mất"],[17,"払{はら}う",1,"trả (tiền)"],[17,"返{かえ}す",1,"trả lại"],[17,"出{で}かける",2,"ra ngoài"],[17,"脱{ぬ}ぐ",1,"cởi"],[17,"心配{しんぱい}する",3,"lo lắng"],[17,"残業{ざんぎょう}する",3,"làm thêm giờ"],[17,"出張{しゅっちょう}する",3,"đi công tác"],[18,"できる",2,"có thể"],[18,"洗{あら}う",1,"rửa"],[18,"弾{ひ}く",1,"chơi (nhạc cụ)"],[18,"歌{うた}う",1,"hát"],[18,"集{あつ}める",2,"sưu tầm, tập hợp"],[18,"捨{す}てる",2,"vứt"],[18,"換{か}える",2,"đổi"],[18,"運転{うんてん}する",3,"lái xe"],[18,"予約{よやく}する",3,"đặt chỗ"],[19,"登{のぼ}る",1,"leo (núi)"],[19,"泊{と}まる",1,"trọ, ở lại"],[19,"掃除{そうじ}する",3,"dọn vệ sinh"],[19,"洗濯{せんたく}する",3,"giặt giũ"],[19,"練習{れんしゅう}する",3,"luyện tập"],[19,"なる",1,"trở thành, trở nên"],[20,"要{い}る",1,"cần"],[20,"調{しら}べる",2,"tìm hiểu, điều tra"],[20,"修理{しゅうり}する",3,"sửa chữa"],[21,"思{おも}う",1,"nghĩ"],[21,"言{い}う",1,"nói"],[21,"足{た}りる",2,"đủ"],[21,"勝{か}つ",1,"thắng"],[21,"負{ま}ける",2,"thua"],[22,"着{き}る",2,"mặc (áo)"],[22,"はく",1,"mặc (quần), đi (giày)"],[22,"かぶる",1,"đội (mũ)"],[22,"生{う}まれる",2,"được sinh ra"],[23,"回{まわ}す",1,"vặn"],[23,"引{ひ}く",1,"kéo"],[23,"変{か}える",2,"đổi, thay đổi"],[23,"触{さわ}る",1,"sờ, chạm"],[23,"動{うご}く",1,"chuyển động, chạy (máy)"],[23,"歩{ある}く",1,"đi bộ"],[23,"渡{わた}る",1,"qua (cầu, đường)"],[23,"引{ひ}っ越{こ}しする",3,"chuyển nhà"],[24,"くれる",2,"cho (mình)"],[24,"直{なお}す",1,"sửa, chữa"],[24,"紹介{しょうかい}する",3,"giới thiệu"],[24,"案内{あんない}する",3,"hướng dẫn, dẫn đường"],[24,"説明{せつめい}する",3,"giải thích"],[25,"考{かんが}える",2,"suy nghĩ"],[25,"着{つ}く",1,"đến nơi"],[25,"留学{りゅうがく}する",3,"du học"]];
+const VERBS_N4 = [[26,"探{さが}す",1,"tìm",0],[26,"遅{おく}れる",2,"chậm, muộn",1],[26,"間{ま}に合{あ}う",1,"kịp",1],[26,"やる",1,"làm",0],[26,"拾{ひろ}う",1,"nhặt",0],[26,"連絡{れんらく}する",3,"liên lạc",0],[27,"飼{か}う",1,"nuôi",0],[27,"走{はし}る",1,"chạy",0],[27,"見{み}える",2,"nhìn thấy được",1],[27,"聞{き}こえる",2,"nghe thấy được",1],[27,"開{ひら}く",1,"mở (lớp, tiệc)",0],[27,"建{た}てる",2,"xây",0],[28,"売{う}れる",2,"bán chạy",1],[28,"踊{おど}る",1,"nhảy, múa",0],[28,"かむ",1,"nhai, cắn",0],[28,"選{えら}ぶ",1,"chọn",0],[28,"通{かよ}う",1,"đi đi về về",0],[28,"メモする",3,"ghi chép",0],[29,"開{あ}く",1,"mở (cửa…)",1],[29,"閉{し}まる",1,"đóng (cửa…)",1],[29,"つく",1,"sáng (đèn)",1],[29,"消{き}える",2,"tắt (đèn)",1],[29,"壊{こわ}れる",2,"hỏng",1],[29,"割{わ}れる",2,"vỡ",1],[29,"折{お}れる",2,"gãy",1],[29,"破{やぶ}れる",2,"rách",1],[29,"汚{よご}れる",2,"bẩn",1],[29,"外{はず}れる",2,"tuột, bung ra",1],[29,"止{と}まる",1,"dừng",1],[29,"落{お}ちる",2,"rơi",1],[29,"落{お}とす",1,"đánh rơi",0],[29,"拭{ふ}く",1,"lau",0],[29,"取{と}り替{か}える",2,"thay",0],[29,"片付{かたづ}ける",2,"dọn dẹp",0],[30,"貼{は}る",1,"dán",0],[30,"掛{か}ける",2,"treo",0],[30,"飾{かざ}る",1,"trang trí",0],[30,"並{なら}べる",2,"xếp",0],[30,"植{う}える",2,"trồng",0],[30,"戻{もど}す",1,"trả về chỗ cũ",0],[30,"まとめる",2,"tóm tắt, gom lại",0],[30,"しまう",1,"cất",0],[30,"決{き}める",2,"quyết định",0],[30,"予習{よしゅう}する",3,"chuẩn bị bài",0],[30,"復習{ふくしゅう}する",3,"ôn bài",0],[31,"続{つづ}ける",2,"tiếp tục",0],[31,"見{み}つける",2,"tìm thấy",0],[31,"受{う}ける",2,"dự (thi)",0],[31,"申{もう}し込{こ}む",1,"đăng ký",0],[31,"休憩{きゅうけい}する",3,"nghỉ giải lao",0],[32,"運動{うんどう}する",3,"vận động",0],[32,"成功{せいこう}する",3,"thành công",0],[32,"失敗{しっぱい}する",3,"thất bại",0],[32,"合格{ごうかく}する",3,"đỗ (kỳ thi)",0],[32,"止{や}む",1,"tạnh (mưa)",1],[32,"晴{は}れる",2,"nắng, quang đãng",1],[32,"曇{くも}る",1,"có mây",1],[32,"続{つづ}く",1,"tiếp diễn",1],[32,"冷{ひ}やす",1,"làm lạnh",0],[33,"逃{に}げる",2,"chạy trốn",0],[33,"騒{さわ}ぐ",1,"làm ồn",0],[33,"あきらめる",2,"từ bỏ",0],[33,"投{な}げる",2,"ném",0],[33,"守{まも}る",1,"tuân thủ, giữ",0],[33,"伝{つた}える",2,"truyền đạt",0],[33,"注意{ちゅうい}する",3,"chú ý, nhắc nhở",0],[34,"磨{みが}く",1,"đánh (răng)",0],[34,"組{く}み立{た}てる",2,"lắp ráp",0],[34,"折{お}る",1,"gập, bẻ",0],[34,"見{み}つかる",1,"được tìm thấy",1],[34,"質問{しつもん}する",3,"hỏi",0],[34,"焼{や}く",1,"nướng",0],[35,"咲{さ}く",1,"nở (hoa)",1],[35,"変{か}わる",1,"thay đổi",1],[35,"困{こま}る",1,"gặp khó khăn",1],[35,"治{なお}る",1,"khỏi (bệnh)",1],[35,"クリックする",3,"nhấp chuột",0],[35,"入力{にゅうりょく}する",3,"nhập (dữ liệu)",0],[36,"届{とど}く",1,"được gửi đến",1],[36,"打{う}つ",1,"đánh, gõ",0],[36,"貯金{ちょきん}する",3,"tiết kiệm tiền",0],[36,"太{ふと}る",1,"béo lên",1],[36,"やせる",2,"gầy đi",1],[36,"過{す}ぎる",2,"quá (giờ)",1],[36,"慣{な}れる",2,"quen",1],[36,"腐{くさ}る",1,"thiu, hỏng (thức ăn)",1],[37,"叱{しか}る",1,"mắng",0],[37,"誘{さそ}う",1,"mời, rủ",0],[37,"起{お}こす",1,"đánh thức",0],[37,"招待{しょうたい}する",3,"mời",0],[37,"頼{たの}む",1,"nhờ",0],[37,"踏{ふ}む",1,"giẫm",0],[37,"壊{こわ}す",1,"làm hỏng",0],[37,"汚{よご}す",1,"làm bẩn",0],[37,"行{おこな}う",1,"tiến hành",0],[37,"輸出{ゆしゅつ}する",3,"xuất khẩu",0],[37,"輸入{ゆにゅう}する",3,"nhập khẩu",0],[37,"翻訳{ほんやく}する",3,"dịch",0],[37,"発明{はつめい}する",3,"phát minh",0],[37,"発見{はっけん}する",3,"phát hiện",0],[37,"褒{ほ}める",2,"khen",0],[38,"育{そだ}てる",2,"nuôi dạy",0],[38,"運{はこ}ぶ",1,"vận chuyển",0],[38,"亡{な}くなる",1,"qua đời",1],[38,"入院{にゅういん}する",3,"nhập viện",0],[38,"退院{たいいん}する",3,"ra viện",0],[39,"答{こた}える",2,"trả lời",0],[39,"倒{たお}れる",2,"đổ, ngã",1],[39,"通{とお}る",1,"đi qua",0],[39,"死{し}ぬ",1,"chết",1],[39,"びっくりする",3,"giật mình",1],[39,"がっかりする",3,"thất vọng",1],[39,"安心{あんしん}する",3,"yên tâm",1],[39,"けんかする",3,"cãi nhau",0],[39,"離婚{りこん}する",3,"ly hôn",0],[40,"数{かぞ}える",2,"đếm",0],[40,"測{はか}る",1,"đo",0],[40,"確{たし}かめる",2,"xác nhận",0],[40,"合{あ}う",1,"vừa, hợp",1],[40,"出発{しゅっぱつ}する",3,"xuất phát",0],[40,"到着{とうちゃく}する",3,"đến nơi",0],[40,"酔{よ}う",1,"say",1],[40,"相談{そうだん}する",3,"bàn bạc, trao đổi",0],[42,"包{つつ}む",1,"gói",0],[42,"沸{わ}かす",1,"đun sôi",0],[42,"混{ま}ぜる",2,"trộn",0],[42,"計算{けいさん}する",3,"tính toán",0],[42,"並{なら}ぶ",1,"xếp hàng",0],[43,"増{ふ}える",2,"tăng",1],[43,"減{へ}る",1,"giảm",1],[43,"上{あ}がる",1,"tăng (giá)",1],[43,"下{さ}がる",1,"giảm (giá)",1],[43,"切{き}れる",2,"đứt",1],[43,"取{と}れる",2,"tuột, bung (cúc áo)",1],[43,"なくなる",1,"hết",1],[44,"泣{な}く",1,"khóc",0],[44,"笑{わら}う",1,"cười",0],[44,"眠{ねむ}る",1,"ngủ",0],[44,"乾{かわ}く",1,"khô",1],[44,"濡{ぬ}れる",2,"ướt",1],[44,"滑{すべ}る",1,"trượt",0],[44,"調節{ちょうせつ}する",3,"điều chỉnh",0],[45,"信{しん}じる",2,"tin",0],[45,"キャンセルする",3,"huỷ",0],[45,"知{し}らせる",2,"thông báo",0],[45,"鳴{な}る",1,"kêu, reo",1],[45,"セットする",3,"cài đặt",0],[45,"優勝{ゆうしょう}する",3,"vô địch",0],[46,"焼{や}ける",2,"được nướng chín",1],[46,"渡{わた}す",1,"đưa, trao",0],[47,"吹{ふ}く",1,"thổi (gió)",1],[47,"燃{も}える",2,"cháy",1],[47,"集{あつ}まる",1,"tập trung",0],[47,"別{わか}れる",2,"chia tay",0],[48,"降{お}ろす",1,"hạ xuống, cho xuống",0],[48,"届{とど}ける",2,"đưa đến",0],[48,"録音{ろくおん}する",3,"ghi âm",0],[49,"利用{りよう}する",3,"sử dụng",0],[49,"勤{つと}める",2,"làm việc (ở công ty)",0],[49,"過{す}ごす",1,"trải qua",0],[50,"用意{ようい}する",3,"chuẩn bị",0],[50,"緊張{きんちょう}する",3,"hồi hộp",1],[50,"応援{おうえん}する",3,"cổ vũ",0],[50,"感謝{かんしゃ}する",3,"cảm ơn",0]];
+const NV5 = ['分{わ}かる','ある','いる','かかる','できる','降{ふ}る','要{い}る','足{た}りる','疲{つか}れる','生{う}まれる','終{お}わる','なる','知{し}る'];
+const ROWS = {a:'わかがさたなばまら', i:'いきぎしちにびみり', u:'うくぐすつぬぶむる', e:'えけげせてねべめれ', o:'おこごそとのぼもろ'};
+const shiftK = (c,r) => ROWS[r][ROWS.u.indexOf(c)];
+const kanaOf = s => s.replace(RB,'$2');
+const G2X = ['起{お}きる','借{か}りる','降{お}りる','浴{あ}びる','できる','足{た}りる','落{お}ちる','過{す}ぎる','信{しん}じる'];
+const NEWF = {kanou:1,ikou:1,meirei:1,kinshi:1,ba:1,ukemi:1,shieki:1};
+const tok = m => m.match(/[\u4E00-\u9FFF々]+\{[^}]+\}|./gu) || [];
+const diffHL = (from,to) => { const a=tok(from), b=tok(to); let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++; return rb(b.slice(0,i).join(''))+(i<b.length?`<span class="hl">${rb(b.slice(i).join(''))}</span>`:''); };
+const hlForm = (from,to,lab,fk) => { const a=tok(from), b=tok(to); let cp=0; while(cp<a.length&&cp<b.length&&a[cp]===b[cp]) cp++;
+  let st = from.endsWith('ます') ? (lab==='II' ? a.length-2 : a.length-3) : (lab==='III' ? a.length-2 : a.length-1);
+  if(fk==='kinshi') st = a.length;
+  st = Math.max(0, Math.min(st, cp));
+  return rb(b.slice(0,st).join(''))+`<span class="hl">${rb(b.slice(st).join(''))}</span>`; };
+const preMasu = m => { const t=tok(m), k=t.length-3; return k<0 ? rb(m) : rb(t.slice(0,k).join(''))+`<span class="hl">${rb(t[k])}</span>`+rb(t.slice(k+1).join('')); };
+const oneSyl = v => kanaOf(conj(v,'masu')).length===3;
+function vinfo(v){
+  const d=v.d, g=v.g;
+  if(g===3){ if(d==='来{く}る') return {kind:'kuru',p:''}; return {kind:'suru',p:d.slice(0,-2)}; }
+  return {kind:g===1?'g1':'g2', s:d.slice(0,-1), e:d.slice(-1)};
+}
+function conj(v, f){
+  const x = vinfo(v);
+  if(f==='jisho') return v.d;
+  if(NEWF[f]){
+    if(f==='kinshi') return v.d+'な';
+    if(x.kind==='kuru') return {kanou:'来{こ}られる',ikou:'来{こ}よう',meirei:'来{こ}い',ba:'来{く}れば',ukemi:'来{こ}られる',shieki:'来{こ}させる'}[f];
+    if(x.kind==='suru') return x.p+{kanou:'できる',ikou:'しよう',meirei:'しろ',ba:'すれば',ukemi:'される',shieki:'させる'}[f];
+    if(x.kind==='g2') return x.s+{kanou:'られる',ikou:'よう',meirei:'ろ',ba:'れば',ukemi:'られる',shieki:'させる'}[f];
+    const e=x.e, st=x.s;
+    return {kanou:st+shiftK(e,'e')+'る',ikou:st+shiftK(e,'o')+'う',meirei:st+shiftK(e,'e'),ba:st+shiftK(e,'e')+'ば',ukemi:st+shiftK(e,'a')+'れる',shieki:st+shiftK(e,'a')+'せる'}[f];
+  }
+  if(x.kind==='kuru') return {masu:'来{き}ます',te:'来{き}て',ta:'来{き}た',nai:'来{こ}ない'}[f];
+  if(x.kind==='suru') return x.p+{masu:'します',te:'して',ta:'した',nai:'しない'}[f];
+  if(x.kind==='g2') return x.s+{masu:'ます',te:'て',ta:'た',nai:'ない'}[f];
+  const e=x.e, s=x.s;
+  if(f==='masu') return s+shiftK(e,'i')+'ます';
+  if(f==='nai') return v.d==='ある' ? 'ない' : s+shiftK(e,'a')+'ない';
+  let te;
+  if(v.d==='行{い}く') te='って'; else if('うつる'.includes(e)) te='って'; else if('むぶぬ'.includes(e)) te='んで'; else if(e==='く') te='いて'; else if(e==='ぐ') te='いで'; else te='して';
+  if(f==='te') return s+te;
+  return s+te.replace(/て$/,'た').replace(/で$/,'だ');
+}
+const GN = {1:'I',2:'II',3:'III'};
+function grpWhy(v){
+  const m = kanaOf(conj(v,'masu')), c = m.slice(-3,-2);
+  if(v.g===3) return v.d==='来{く}る' ? '来{き}ます là động từ bất quy tắc → nhóm III (dù trước ます chỉ có 1 âm).' : 'Động từ dạng 「〜します」 → nhóm III.';
+  if(v.g===2){
+    if(oneSyl(v)) return `Trước ます chỉ có 1 âm 「${c}」 → nhóm II.`;
+    if(G2X.includes(v.d)) return `＊Ngoại lệ: trước ます là 「${c}」 (hàng い) nhưng thuộc nhóm II, cần nhớ thuộc.`;
+    return `Trước ます là 「${c}」 thuộc hàng え → nhóm II.`; }
+  const k = kanaOf(v.d); let n = `Trước ます là 「${c}」 thuộc hàng い → nhóm I.`;
+  if(k.endsWith('る') && (ROWS.i.includes(k.slice(-2,-1))||ROWS.e.includes(k.slice(-2,-1)))) n += ` Lưu ý: 辞書形 「${plain(v.d)}」 trông giống nhóm II nhưng là nhóm I.`;
+  return n;
+}
+function howTo(v, f){
+  const x = vinfo(v);
+  if(NEWF[f]){
+    if(f==='kinshi') return 'Mọi nhóm: 辞書形 + な.';
+    if(x.kind==='kuru') return {kanou:'来{く}る → 来{こ}られる (đọc こられる, bất quy tắc).',ikou:'来{く}る → 来{こ}よう (đọc こよう, bất quy tắc).',meirei:'来{く}る → 来{こ}い (đọc こい, bất quy tắc).',ba:'来{く}る → 来{く}れば (đọc くれば, bất quy tắc).',ukemi:'来{く}る → 来{こ}られる (đọc こられる, bất quy tắc).',shieki:'来{く}る → 来{こ}させる (đọc こさせる, bất quy tắc).'}[f];
+    if(x.kind==='suru') return {kanou:'する → できる (bất quy tắc).',ikou:'する → しよう (bất quy tắc).',meirei:'する → しろ (bất quy tắc).',ba:'する → すれば (bất quy tắc).',ukemi:'する → される (bất quy tắc).',shieki:'する → させる (bất quy tắc).'}[f];
+    if(x.kind==='g2') return {kanou:'Nhóm II: bỏ る, thêm られる.',ikou:'Nhóm II: bỏ る, thêm よう.',meirei:'Nhóm II: bỏ る, thêm ろ.',ba:'Nhóm II: bỏ る, thêm れば.',ukemi:'Nhóm II: bỏ る, thêm られる (giống 可能形).',shieki:'Nhóm II: bỏ る, thêm させる.'}[f];
+    const e=x.e, r={kanou:['e','る'],ikou:['o','う'],meirei:['e',''],ba:['e','ば'],ukemi:['a','れる'],shieki:['a','せる']}[f];
+    return `Nhóm I: đổi đuôi 「${e}」 (hàng う) → 「${shiftK(e,r[0])}」 (hàng ${{a:'あ',e:'え',o:'お'}[r[0]]})${r[1]?`, thêm ${r[1]}`:''}.` + (e==='う'&&r[0]==='a' ? ' Lưu ý: う → わ (không phải あ).' : '');
+  }
+  if(x.kind==='kuru') return {masu:'来{く}る → 来{き}ます (bất quy tắc, nhớ thuộc).',te:'来{き}ます → 来{き}て (bất quy tắc).',ta:'来{き}ます → 来{き}た (bất quy tắc).',nai:'来{き}ます → 来{こ}ない (đọc là こない).',jisho:'来{き}ます → 来{く}る (đọc là くる).'}[f];
+  if(x.kind==='suru') return {masu:'する → します.',te:'します → して.',ta:'します → した.',nai:'します → しない.',jisho:'します → する.'}[f];
+  if(x.kind==='g2') return {masu:'Nhóm II: bỏ る, thêm ます.',te:'Nhóm II: bỏ ます, thêm て.',ta:'Nhóm II: bỏ ます, thêm た.',nai:'Nhóm II: bỏ ます, thêm ない.',jisho:'Nhóm II: bỏ ます, thêm る.'}[f];
+  const e=x.e, i=shiftK(e,'i'), a=shiftK(e,'a');
+  if(f==='masu') return `Nhóm I: đổi đuôi 「${e}」 (hàng う) → 「${i}」 (hàng い), thêm ます.`;
+  if(f==='jisho') return `Nhóm I: đổi 「${i}」 (hàng い) → 「${e}」 (hàng う).`;
+  if(f==='nai'){ if(v.d==='ある') return 'Ngoại lệ: あります → ない (không phải あらない).'; return `Nhóm I: đổi 「${i}」 (hàng い) → 「${a}」 (hàng あ), thêm ない.` + (e==='う' ? ' Lưu ý: い → わ (không phải あ).' : ''); }
+  const T = f==='te' ? ['て','で'] : ['た','だ'];
+  if(v.d==='行{い}く') return `Ngoại lệ: 行{い}きます → 行{い}っ${T[0]} (không phải いい${T[0]}).`;
+  if('うつる'.includes(e)) return `Nhóm I, trước ます là 「${i}」: い・ち・り → っ${T[0]}.`;
+  if('むぶぬ'.includes(e)) return `Nhóm I, trước ます là 「${i}」: み・び・に → ん${T[1]}.`;
+  if(e==='く') return `Nhóm I, trước ます là 「き」: き → い${T[0]}.`;
+  if(e==='ぐ') return `Nhóm I, trước ます là 「ぎ」: ぎ → い${T[1]}.`;
+  return `Nhóm I, trước ます là 「し」: し → し${T[0]}.`;
+}
+function rowTable(hl){ const lab={a:'あ',i:'い',u:'う',e:'え',o:'お'};
+  return `<div class="scroll"><table class="rowt"><tbody>${['a','i','u','e','o'].map(r=>`<tr class="${hl.includes(r)?'hl':''}"><th>hàng ${lab[r]}</th>${[...ROWS[r]].map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+const B = (lab,rule,exs,star=[]) => ({lab,rule,exs,star});
+const KY_N5 = [
+ {k:'group', name:'動詞{どうし}のグループ', vi:'nhóm động từ', intro:'Động từ tiếng Nhật chia thành 3 nhóm. Muốn chia đúng mọi thể, trước hết phải nhận ra nhóm. Cách nhanh nhất: nhìn chữ đứng ngay trước ます (tô đỏ).', rows:['i','e'], group:true, blocks:[
+   B('I','Trước ます là âm hàng い (い・き・ぎ・し・ち・に・び・み・り)',[['書{か}きます'],['飲{の}みます'],['帰{かえ}ります'],['買{か}います'],['待{ま}ちます'],['話{はな}します']]),
+   B('II','Trước ます là âm hàng え',[['食{た}べます'],['教{おし}えます'],['開{あ}けます'],['忘{わす}れます']]),
+   B('II','Trước ます chỉ có 1 âm',[['寝{ね}ます'],['見{み}ます'],['います'],['出{で}ます'],['着{き}ます']]),
+   B('II','Ngoại lệ: trước ます là hàng い nhưng thuộc nhóm II',[['起{お}きます'],['借{か}ります'],['浴{あ}びます'],['降{お}ります'],['できます'],['足{た}ります']],[0,1,2,3,4,5]),
+   B('III','します, 〜します và 来{き}ます',[['します'],['勉強{べんきょう}します'],['来{き}ます']],[2])],
+   note:'＊ Ngoại lệ, cần nhớ thuộc. 来{き}ます chỉ có 1 âm nhưng là nhóm III.'},
+ {k:'masu', name:'ます形{けい}', vi:'thể ます', from:'jisho', intro:'ます形 là thể lịch sự dùng khi nói chuyện hằng ngày. Ở đây luyện đổi từ 辞書形 (dạng trong từ điển) sang ます形.', rows:['u','i'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng い, thêm ます',[['書{か}く','書{か}きます'],['泳{およ}ぐ','泳{およ}ぎます'],['話{はな}す','話{はな}します'],['待{ま}つ','待{ま}ちます'],['遊{あそ}ぶ','遊{あそ}びます'],['飲{の}む','飲{の}みます'],['帰{かえ}る','帰{かえ}ります'],['買{か}う','買{か}います']]),
+   B('II','Bỏ る, thêm ます',[['食{た}べる','食{た}べます'],['見{み}る','見{み}ます']]),
+   B('III','Bất quy tắc',[['する','します'],['来{く}る','来{き}ます']],[0,1])], note:'＊ Bất quy tắc, cần nhớ thuộc.'},
+ {k:'te', name:'て形{けい}', vi:'thể て', from:'masu', intro:'て形 dùng để nối câu, nhờ vả (〜てください), hành động đang diễn ra (〜ています), xin phép (〜てもいいですか)… Nhóm I chia theo chữ đứng trước ます.', blocks:[
+   B('I','い・ち・り → って',[['買{か}います','買{か}って'],['待{ま}ちます','待{ま}って'],['帰{かえ}ります','帰{かえ}って']]),
+   B('I','み・び・に → んで',[['飲{の}みます','飲{の}んで'],['遊{あそ}びます','遊{あそ}んで'],['死{し}にます','死{し}んで']]),
+   B('I','き → いて ・ ぎ → いで',[['書{か}きます','書{か}いて'],['泳{およ}ぎます','泳{およ}いで']]),
+   B('I','し → して',[['話{はな}します','話{はな}して']]),
+   B('I','Ngoại lệ duy nhất',[['行{い}きます','行{い}って']],[0]),
+   
+   B('II','Bỏ ます, thêm て',[['食{た}べます','食{た}べて'],['見{み}ます','見{み}て']]),
+   B('III','Bất quy tắc',[['します','して'],['来{き}ます','来{き}て']],[0,1])], note:'＊ Ngoại lệ / bất quy tắc, cần nhớ thuộc.'},
+ {k:'nai', name:'ない形{けい}', vi:'thể ない', from:'masu', intro:'ない形 là thể phủ định thông thường, dùng trong 〜ないでください, 〜なければなりません, 〜なくてもいいです…', rows:['i','a'], blocks:[
+   B('I','Đổi đuôi hàng い → hàng あ, thêm ない (riêng い → わ)',[['書{か}きます','書{か}かない'],['飲{の}みます','飲{の}まない'],['帰{かえ}ります','帰{かえ}らない'],['待{ま}ちます','待{ま}たない'],['買{か}います','買{か}わない']],[4]),
+   B('I','Ngoại lệ',[['あります','ない']],[0]),
+   B('II','Bỏ ます, thêm ない',[['食{た}べます','食{た}べない'],['見{み}ます','見{み}ない']]),
+   B('III','Bất quy tắc',[['します','しない'],['来{き}ます','来{こ}ない']],[0,1])], note:'＊ Ngoại lệ / bất quy tắc, cần nhớ thuộc. 来{き}ます → 来{こ}ない đọc là こない.'},
+ {k:'jisho', name:'辞書形{じしょけい}', vi:'thể từ điển', from:'masu', intro:'辞書形 là dạng gốc ghi trong từ điển, dùng trong 〜ことができます, 趣味{しゅみ}は〜ことです, 〜まえに…', rows:['i','u'], blocks:[
+   B('I','Đổi đuôi hàng い → hàng う',[['書{か}きます','書{か}く'],['泳{およ}ぎます','泳{およ}ぐ'],['話{はな}します','話{はな}す'],['飲{の}みます','飲{の}む'],['帰{かえ}ります','帰{かえ}る'],['買{か}います','買{か}う']]),
+   B('II','Bỏ ます, thêm る',[['食{た}べます','食{た}べる'],['見{み}ます','見{み}る']]),
+   B('III','Bất quy tắc',[['します','する'],['来{き}ます','来{く}る']],[0,1])], note:'＊ Bất quy tắc, cần nhớ thuộc. 来{く}る đọc là くる.'},
+ {k:'ta', name:'た形{けい}', vi:'thể た', from:'masu', intro:'た形 là thể quá khứ thông thường, dùng trong 〜たことがあります, 〜たり〜たりします, 〜たほうがいいです… Cách chia giống hệt て形, chỉ đổi て → た, で → だ.', blocks:[
+   B('I','い・ち・り → った',[['買{か}います','買{か}った'],['待{ま}ちます','待{ま}った'],['帰{かえ}ります','帰{かえ}った']]),
+   B('I','み・び・に → んだ',[['飲{の}みます','飲{の}んだ'],['遊{あそ}びます','遊{あそ}んだ']]),
+   B('I','き → いた ・ ぎ → いだ',[['書{か}きます','書{か}いた'],['泳{およ}ぎます','泳{およ}いだ']]),
+   B('I','し → した',[['話{はな}します','話{はな}した']]),
+   B('I','Ngoại lệ duy nhất',[['行{い}きます','行{い}った']],[0]),
+   B('II','Bỏ ます, thêm た',[['食{た}べます','食{た}べた'],['見{み}ます','見{み}た']]),
+   B('III','Bất quy tắc',[['します','した'],['来{き}ます','来{き}た']],[0,1])], note:'＊ Ngoại lệ / bất quy tắc, cần nhớ thuộc.'}
+];
+const KY_N4 = [...KY_N5,
+ {k:'kanou', sep:1, vol:1, name:'可能形{かのうけい}', vi:'thể khả năng', from:'jisho', intro:'Bài 27. Diễn tả "có thể làm…". VD: 日本語{にほんご}が 話{はな}せます. Trợ từ を thường đổi thành が.', rows:['u','e'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng え, thêm る',[['書{か}く','書{か}ける'],['飲{の}む','飲{の}める'],['泳{およ}ぐ','泳{およ}げる'],['帰{かえ}る','帰{かえ}れる'],['買{か}う','買{か}える']]),
+   B('II','Bỏ る, thêm られる',[['食{た}べる','食{た}べられる'],['見{み}る','見{み}られる']]),
+   B('III','Bất quy tắc',[['する','できる'],['来{く}る','来{こ}られる']],[0,1])], note:'＊ Bất quy tắc, cần nhớ thuộc. Động từ có sẵn nghĩa "có thể" như 分{わ}かる, できる, 見{み}える, 聞{き}こえる không chia thể này.'},
+ {k:'ikou', vol:1, name:'意向形{いこうけい}', vi:'thể ý chí', from:'jisho', intro:'Bài 31. Dạng thông thường của 〜ましょう ("cùng… nhé"), và dùng trong 〜と思{おも}っています ("định làm…").', rows:['u','o'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng お, thêm う',[['書{か}く','書{か}こう'],['飲{の}む','飲{の}もう'],['帰{かえ}る','帰{かえ}ろう'],['買{か}う','買{か}おう'],['待{ま}つ','待{ま}とう']]),
+   B('II','Bỏ る, thêm よう',[['食{た}べる','食{た}べよう'],['見{み}る','見{み}よう']]),
+   B('III','Bất quy tắc',[['する','しよう'],['来{く}る','来{こ}よう']],[0,1])], note:'＊ Bất quy tắc, cần nhớ thuộc. 来{こ}よう đọc là こよう.'},
+ {k:'meirei', vol:1, name:'命令形{めいれいけい}', vi:'thể mệnh lệnh', from:'jisho', intro:'Bài 33. Ra lệnh mạnh, thường gặp trên biển báo, khi cổ vũ thể thao, hoặc nam giới nói với người dưới.', rows:['u','e'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng え',[['書{か}く','書{か}け'],['急{いそ}ぐ','急{いそ}げ'],['飲{の}む','飲{の}め'],['止{と}まる','止{と}まれ'],['頑張{がんば}る','頑張{がんば}れ']]),
+   B('II','Bỏ る, thêm ろ',[['食{た}べる','食{た}べろ'],['見{み}る','見{み}ろ']]),
+   B('III','Bất quy tắc',[['する','しろ'],['来{く}る','来{こ}い']],[0,1])], note:'＊ Bất quy tắc, cần nhớ thuộc. 来{こ}い đọc là こい.'},
+ {k:'kinshi', vol:1, name:'禁止形{きんしけい}', vi:'thể cấm chỉ', from:'jisho', intro:'Bài 33. Cấm đoán mạnh: "không được…". Đây là thể dễ nhất: mọi nhóm đều lấy 辞書形 rồi thêm な.', blocks:[
+   B('I','辞書形 + な',[['書{か}く','書{か}くな'],['入{はい}る','入{はい}るな'],['使{つか}う','使{つか}うな']]),
+   B('II','辞書形 + な',[['食{た}べる','食{た}べるな'],['忘{わす}れる','忘{わす}れるな']]),
+   B('III','辞書形 + な',[['する','するな'],['来{く}る','来{く}るな']])], note:'来{く}るな đọc là くるな.'},
+ {k:'ba', name:'条件形{じょうけんけい}', vi:'thể điều kiện ば', from:'jisho', intro:'Bài 35. "Nếu… thì…". VD: 説明書{せつめいしょ}を 読{よ}めば、分{わ}かります.', rows:['u','e'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng え, thêm ば',[['書{か}く','書{か}けば'],['飲{の}む','飲{の}めば'],['買{か}う','買{か}えば'],['ある','あれば']]),
+   B('II','Bỏ る, thêm れば',[['食{た}べる','食{た}べれば'],['見{み}る','見{み}れば']]),
+   B('III','Bất quy tắc',[['する','すれば'],['来{く}る','来{く}れば']],[0,1])], note:'＊ Bất quy tắc, cần nhớ thuộc. 来{く}れば đọc là くれば.'},
+ {k:'ukemi', vol:1, name:'受身形{うけみけい}', vi:'thể bị động', from:'jisho', intro:'Bài 37. "Bị / được…". VD: 先生{せんせい}に 褒{ほ}められました.', rows:['u','a'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng あ, thêm れる (riêng う → わ)',[['書{か}く','書{か}かれる'],['踏{ふ}む','踏{ふ}まれる'],['呼{よ}ぶ','呼{よ}ばれる'],['叱{しか}る','叱{しか}られる'],['言{い}う','言{い}われる']],[4]),
+   B('II','Bỏ る, thêm られる (giống 可能形)',[['食{た}べる','食{た}べられる'],['褒{ほ}める','褒{ほ}められる']]),
+   B('III','Bất quy tắc',[['する','される'],['来{く}る','来{こ}られる']],[0,1])], note:'＊ Ngoại lệ / bất quy tắc, cần nhớ thuộc.'},
+ {k:'shieki', vol:1, name:'使役形{しえきけい}', vi:'thể sai khiến', from:'jisho', intro:'Bài 48. "Bắt / cho phép ai làm…". VD: 子{こ}どもに 野菜{やさい}を 食{た}べさせます.', rows:['u','a'], blocks:[
+   B('I','Đổi đuôi hàng う → hàng あ, thêm せる (riêng う → わ)',[['書{か}く','書{か}かせる'],['行{い}く','行{い}かせる'],['飲{の}む','飲{の}ませる'],['作{つく}る','作{つく}らせる'],['買{か}う','買{か}わせる']],[4]),
+   B('II','Bỏ る, thêm させる',[['食{た}べる','食{た}べさせる'],['見{み}る','見{み}させる']]),
+   B('III','Bất quy tắc',[['する','させる'],['来{く}る','来{こ}させる']],[0,1])], note:'＊ Ngoại lệ / bất quy tắc, cần nhớ thuộc.'}
+];
+const KY_ROUND = 10;
+let ky = null;
+function kyForms(lv){ return LEVELS[lv].ky||[]; }
+function renderKY(lv, k){
+  const L = LEVELS[lv], F = kyForms(lv), f = F.find(x=>x.k===k) || F[0]; lastLv = lv;
+  header(`${L.name}　活用{かつよう}練習{れんしゅう}`.replace(RB,'$1'),'Chọn thể ở hàng phía trên · xem cách chia rồi luyện ngay bên dưới','Trình độ '+L.name,lv);
+  const done = new Set(store.kyDone[lv]||[]);
+  $('kyChips').innerHTML = F.map(x=>`${x.sep?'<span class="kysep" aria-hidden="true"></span>':''}<button class="ckc has kyc${x.k===f.k?' on':''}" data-k="${x.k}" role="tab" aria-selected="${x.k===f.k}"><span class="nm">${rb(x.name)}${done.has(x.k)?'<span class="dn">✓</span>':''}</span><small>${esc(x.vi)}</small></button>`).join('');
+  $('kyTitle').innerHTML = `${rb(f.name)}<small>${esc(f.vi)}</small>`;
+  let h = `<p style="margin:0 0 6px">${rb(f.intro)}</p>` + (f.rows ? rowTable(f.rows) : '');
+  const grpLab = {I:'Nhóm<br>I',II:'Nhóm<br>II',III:'Nhóm<br>III'};
+  let rows = '';
+  f.blocks.forEach((b,i)=>{
+    const first = i===0 || f.blocks[i-1].lab!==b.lab;
+    const span = first ? f.blocks.slice(i).findIndex((x,j)=>j>0 && x.lab!==b.lab) : 0;
+    const n = first ? (span<0 ? f.blocks.length-i : span) : 0;
+    const exs = b.exs.map((e,j)=>`<span class="ex">${e[1] ? `${rb(e[0])}<i>→</i>${hlForm(e[0],e[1],b.lab,f.k)}` : (f.group ? preMasu(e[0]) : rb(e[0]))}${b.star.includes(j)?'<b class="st">*</b>':''}</span>`).join('');
+    rows += `<tr class="${first?'g1st':''}">${first?`<th rowspan="${n}">${grpLab[b.lab]}</th>`:''}<td><div class="rl">${rb(b.rule)}</div><div class="exs">${exs}</div></td></tr>`;
+  });
+  h += `<table class="lt"><tbody>${rows}</tbody></table>` + (f.note ? `<p class="lnote">${rb(f.note).replace(/＊/g,'<b class="st">＊</b>')}</p>` : '');
+  $('kyLearnBody').innerHTML = h;
+  $('kyLearn').open = !!store.kyOpen;
+  const maxB = Math.max(...L.verbs.map(v=>v.b)), minB = Math.min(...L.verbs.map(v=>v.b));
+  const cur = store.kyRange[lv] || maxB;
+  let o=''; for(let b=minB;b<=maxB;b++) o += `<option value="${b}"${b===cur?' selected':''}>bài ${b}</option>`;
+  $('kyRange').innerHTML = o;
+  store.kyLast[lv] = f.k; save();
+  show('vKY');
+  const on = $('kyChips').querySelector('.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  ky = {lv, f}; kyRound();
+}
+function kyRound(){
+  const L = LEVELS[ky.lv], maxB = +$('kyRange').value;
+  const pool = L.verbs.filter(v=>v.b<=maxB && !(ky.f.vol && v.nv));
+  let picks = shuffle(pool);
+  if(ky.f.k==='group'){ const g2x = shuffle(pool.filter(v=>G2X.includes(v.d)||(v.g===2&&oneSyl(v))||(v.g===1&&/る$/.test(kanaOf(v.d))&&(ROWS.i+ROWS.e).includes(kanaOf(v.d).slice(-2,-1))))); picks = [...new Set([...g2x.slice(0,3),...picks])]; picks = shuffle(picks.slice(0,KY_ROUND)); }
+  ky.list = picks.slice(0,KY_ROUND); ky.idx = 0; ky.score = 0;
+  $('kyQBox').hidden = false; $('kyEnd').hidden = true;
+  kyQ();
+}
+function kyQ(){
+  const v = ky.list[ky.idx], f = ky.f; ky.answered = false;
+  $('kyNum').textContent = `Câu ${ky.idx+1} / ${ky.list.length}`;
+  $('kyScore').textContent = `Đúng: ${ky.score}`;
+  $('kyBar').style.width = (ky.idx/ky.list.length*100)+'%';
+  const src = f.k==='group' ? conj(v,'masu') : conj(v, f.from);
+  $('kyQ').innerHTML = `${rb(src)}<small>${esc(v.m)}</small>`;
+  $('kyFb').innerHTML = ''; $('kyNext').hidden = true;
+  if(f.k==='group'){
+    $('kyTo').innerHTML = 'Động từ này thuộc nhóm nào?';
+    $('kyAnsBox').innerHTML = `<div class="grpb">${[1,2,3].map(g=>`<button class="opt" data-g="${g}" style="justify-content:center"><span>Nhóm ${GN[g]}</span></button>`).join('')}</div>`;
+  } else {
+    $('kyTo').innerHTML = `→ ${rb(f.name)} là gì?`;
+    $('kyAnsBox').innerHTML = `<div class="kyin"><input class="in" id="kyIn" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ja" placeholder="Gõ đáp án (kanji hoặc hiragana)" aria-label="Đáp án"><button class="btn primary" id="kyCheck">Kiểm tra</button></div>`;
+    setTimeout(()=>{ const i=$('kyIn'); if(i) i.focus({preventScroll:true}); },30);
+  }
+}
+function kyAnswer(val){
+  if(ky.answered) return;
+  const v = ky.list[ky.idx], f = ky.f;
+  let ok, ansHtml, youHtml='';
+  if(f.k==='group'){
+    ok = +val===v.g; ansHtml = `${preMasu(conj(v,'masu'))} → Nhóm ${GN[v.g]}`; youHtml = ok?'':`Bạn chọn: Nhóm ${GN[val]}`;
+    $('kyAnsBox').querySelectorAll('.opt').forEach(b=>{ b.disabled=true; if(+b.dataset.g===v.g) b.classList.add('right'); else if(b.dataset.g===String(val)) b.classList.add('wrong'); });
+  } else {
+    const t = conj(v,f.k), acc = [norm(plain(t)), norm(kanaOf(t))], u = norm(val);
+    if(!u) { $('kyIn').focus(); return; }
+    ok = acc.includes(u); ansHtml = hlForm(conj(v,f.from), t, GN[v.g], f.k); youHtml = ok?'':`Bạn viết: ${esc(val)}`;
+    $('kyIn').disabled = true; $('kyCheck').disabled = true;
+    $('kyIn').classList.add(ok?'ok':'ng'); $('kyIn').style.borderColor = ok?'var(--ok)':'var(--rose)';
+  }
+  ky.answered = true; if(ok) ky.score++;
+  $('kyScore').textContent = `Đúng: ${ky.score}`;
+  const why = f.k==='group' ? grpWhy(v) : howTo(v,f.k);
+  $('kyFb').innerHTML = `<div class="fbx ${ok?'y':'n'}"><div class="t">${ok?'Chính xác! よくできました':'Chưa đúng'}</div>${youHtml?`<div style="color:var(--soft);font-size:14px">${youHtml}</div>`:''}<dl>
+    <dt>Đáp án</dt><dd class="jp">${ansHtml}</dd>
+    <dt>Động từ</dt><dd><span class="jp">${rb(v.d)}</span> · ${esc(v.m)}</dd>
+    <dt>Nhóm</dt><dd>Nhóm ${GN[v.g]}</dd>
+    <dt>${f.k==='group'?'Vì sao':'Cách chia'}</dt><dd>${rb(why).replace(/＊/g,'<b class="st">＊</b>')}</dd></dl></div>`;
+  $('kyNext').hidden = false; $('kyNext').textContent = ky.idx===ky.list.length-1 ? 'Xem kết quả →' : 'Câu tiếp →';
+  $('kyNext').focus({preventScroll:true});
+}
+function kyFinish(){
+  const n = ky.list.length, s = ky.score, f = ky.f;
+  $('kyBar').style.width = '100%';
+  if(s >= n-1){ const a = store.kyDone[ky.lv]||(store.kyDone[ky.lv]=[]); if(!a.includes(f.k)){ a.push(f.k); save(); const c=$('kyChips').querySelector(`[data-k="${f.k}"] .nm`); if(c) c.insertAdjacentHTML('beforeend','<span class="dn">✓</span>'); } }
+  $('kyQBox').hidden = true; $('kyEnd').hidden = false;
+  $('kyEnd').innerHTML = `<div class="fbx ${s>=n-1?'y':'n'}" style="text-align:center"><div class="t" style="font-size:22px">${s} / ${n}</div><p style="margin:4px 0 12px">${s===n?'Đúng hết! すばらしい！':s>=n-1?'Rất tốt! Thể này đã có dấu ✓.':'Xem lại phần cách chia ở trên rồi luyện tiếp nhé!'}</p><button class="btn primary" id="kyMore">Luyện tiếp 10 câu</button></div>`;
+}
+
+const prep = t => ({...t, items:t.q.map((r,i)=>({id:i,part:r[0],tag:'Bài '+r[1],q:r[2],opts:r[3],ans:r[4],vi:r[5]||''}))});
+const LEVELS = {
+  n5:{name:'N5', every:5, ky:KY_N5, verbs:VERBS_N5.map(r=>({b:r[0],d:r[1],g:r[2],m:r[3],nv:NV5.includes(r[1])})), goi:N5_GOI.map(prep), ck:CK_N5, ckRange:[1,25], kanji:N5_KANJI.map(r=>({b:r[0],c:r[1],hv:r[2],rd:r[3],mn:r[4],mo:r[5],ex:r[6]})), kgroup:5},
+  n4:{name:'N4', every:3, ky:KY_N4, verbs:[...VERBS_N5.map(r=>({b:r[0],d:r[1],g:r[2],m:r[3],nv:NV5.includes(r[1])})), ...VERBS_N4.map(r=>({b:r[0],d:r[1],g:r[2],m:r[3],nv:!!r[4]}))], goi:N4_GOI.map(prep), ck:[], ckRange:[26,50], kanji:[], kgroup:3}
+};
+const ALLTESTS = Object.entries(LEVELS).flatMap(([lv,L])=>L.goi.map(t=>({...t,lv})));
+
+const KEY = 'sempai-n4-goi-26-28-v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RB = /([一-鿿々]+)\{([^}]+)\}/g;
+const rb = s => esc(s).replace(RB,'<ruby>$1<rt>$2</rt></ruby>');
+const plain = s => String(s).replace(RB,'$1');
+const range = l => { const a=l.split('・'); return a.length>1 ? a[0]+'–'+a[a.length-1] : a[0]; };
+
+let store = {name:'',hist:[],radOk:[],radKnown:[]};
+try{ const s = JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&Array.isArray(s.hist)) store = {...store,...s}; }catch(e){}
+store.hist.forEach(h=>{ if(!h.test) h.test='t26-28'; });
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
+const radOk = new Set(store.radOk||[]), radKnown = new Set(store.radKnown||[]);
+store.unlocked = store.unlocked||[];
+const LOCK = {n5:'fdf36391889191555c15c325736b30eefc82fa117578a1771736caee4837b9d5',n4:'409f873b37e5a794afa1e28a0afbeb942b8b3063053c3cc2a36df28c8dfa32ff',n3:'500a52d801032b190c09e39b0af01548eab6a7e5dee816e7e0396a09f327f81c'};
+async function sha(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+let lockLv = null;
+function showLock(lv){
+  lockLv = lv;
+  header('Nhập mã khoá học','Mỗi khoá học có một mã riêng do giáo viên cung cấp','Trình độ '+lv.toUpperCase(),'');
+  $('lockIc').textContent = lv.toUpperCase(); $('lockTitle').textContent = 'Khoá '+lv.toUpperCase();
+  $('lockIn').value=''; $('lockErr').textContent=''; $('hist').hidden = true;
+  show('vLock'); setTimeout(()=>$('lockIn').focus(),50);
+}
+store.kyDone = store.kyDone||{}; store.kyLast = store.kyLast||{}; store.kyRange = store.kyRange||{}; store.kyOpen = store.kyOpen===undefined?true:store.kyOpen;
+store.ckDone = store.ckDone||{}; store.ckLast = store.ckLast||{};
+store.kOk = store.kOk||{}; store.kKnown = store.kKnown||{};
+const kSet = (o,lv) => new Set(o[lv]||[]);
+const kAdd = (o,lv,c) => { const a=o[lv]||(o[lv]=[]); if(!a.includes(c)){ a.push(c); save(); } };
+const kDel = (o,lv,c) => { o[lv]=(o[lv]||[]).filter(x=>x!==c); save(); };
+let hvLv='n5', hvGroup=0;
+const saveRad = () => { store.radOk=[...radOk]; store.radKnown=[...radKnown]; save(); };
+
+let T=null, list=[], idx=0, score=0, wrong=[], picks={}, full=true, answered=false, lastLv='n4', rgroup=0;
+
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const VIEWS = ['vKY','vLock','vTiles','vSoon','vBothu','vHV','vCK','vStart','vQuiz','vResult'];
+const show = v => { for(const id of VIEWS) $(id).hidden = id!==v; window.scrollTo({top:0,behavior:'smooth'}); };
+const fmt = t => { const d=new Date(t); return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}); };
+const mine = h => true;
+const titleOf = id => id==='bothu' ? '214 bộ thủ – luyện tập' : (ALLTESTS.find(t=>t.id===id)||{title:''}).title;
+
+let parent = '';
+function header(title, sub, crumb, par){
+  $('hTitle').textContent = title; $('hSub').textContent = sub; $('crumb').textContent = crumb;
+  parent = par; $('back').hidden = par===null;
+  $('back').textContent = '← ' + (par===null ? '' : par==='' ? 'Trang chủ' : backName(par));
+  document.title = title.replace(/　/g,' ');
+}
+function backName(r){
+  if(LEVELS[r]) return 'Trình độ '+LEVELS[r].name;
+  const m = r.match(/^(n\d)-(goi|kanji|choukai)$/);
+  if(m) return {goi:'語彙テスト',kanji:'漢字テスト',choukai:'聴解練習'}[m[2]]+' '+LEVELS[m[1]].name;
+  return 'Quay lại';
+}
+
+function tile({href,no,small,title,desc,side,off,lvl}){
+  return `<button class="tile${off?' off':''}${lvl?' lvl':''}" ${off?'aria-disabled="true"':''} data-h="${esc(href||'')}"><span class="no"><span>${small?`<small>${esc(small)}</small>`:''}${no}</span></span><span><h2>${title}</h2><p>${desc}</p></span><span class="side">${side||''}</span></button>`;
+}
+function setTiles(html, note){ $('tiles').innerHTML = html; $('tilesNote').hidden = !note; $('tilesNote').textContent = note||''; show('vTiles'); }
+
+function renderHomeView(){
+  header('日本語の復習','Web ôn tập bổ trợ cho học viên Sempai House · chọn trình độ của bạn','Ôn tập bổ trợ',null);
+  setTiles([
+    tile({href:'n5',no:'N5',title:'初級 1　N5',desc:'Minna no Nihongo bài 1–25 · 語彙・漢字・聴解',side:'<span class="go">Vào học →</span>',lvl:1}),
+    tile({href:'n4',no:'N4',title:'初級 2　N4',desc:'Minna no Nihongo bài 26–50 · 語彙・漢字・聴解',side:'<span class="go">Vào học →</span>',lvl:1}),
+    tile({no:'N3',title:'中級　N3',desc:'Sẽ mở sau',side:'<span class="soonTag">Sắp có</span>',off:1,lvl:1})
+  ].join(''));
+}
+function renderLevel(lv){
+  const L = LEVELS[lv]; lastLv = lv;
+  const done = L.goi.filter(t=>t.items.length).length;
+  header(`${L.name}　ふくしゅう`,`Chọn phần bạn muốn ôn tập · trình độ ${L.name}`,'Trình độ '+L.name,'');
+  setTiles([
+    tile({href:lv+'-goi',no:'語',small:'Từ vựng',title:'語彙テスト',desc:`Bài ôn từ vựng, cứ ${L.every} bài học 1 bài test`,side:done?`<b>${done}</b>bài test`:'<span class="soonTag">Sắp có</span>'}),
+    tile({href:lv+'-kanji',no:'漢',small:'Kanji',title:'漢字テスト',desc:'Test kanji theo bài, ôn tổng hợp, Hán Việt, 214 bộ thủ',side:'<span class="go">Vào →</span>'}),
+    tile({href:lv+'-katsuyou',no:'活',small:'Chia thể',title:'活用練習',desc:'Học cách chia và luyện từng thể động từ',side:L.ky.length?`<b>${L.ky.length}</b>mục`:'<span class="soonTag">Sắp có</span>'}),
+    tile({href:lv+'-choukai',no:'聴',small:'Nghe',title:'聴解練習',desc:'Nghe hội thoại và điền từ còn thiếu',side:L.ck.length?`<b>${L.ck.length}</b>bài nghe`:'<span class="soonTag">Sắp có</span>'})
+  ].join(''));
+}
+function renderGoi(lv){
+  const L = LEVELS[lv]; lastLv = lv;
+  header(`${L.name}　語彙テスト`,`Bài ôn tập từ vựng sau mỗi ${L.every} bài học · làm lại bao nhiêu lần cũng được`,'Trình độ '+L.name,lv);
+  setTiles(L.goi.map(t=>{
+    if(!t.items.length) return tile({no:range(t.lessons),small:'Bài',title:esc(t.title),desc:`Bài ${range(t.lessons)}`,side:'<span class="soonTag">Sắp có</span>',off:1});
+    const h = store.hist.filter(x=>x.test===t.id && x.full && mine(x));
+    const best = h.length ? Math.max(...h.map(x=>x.s)) : null;
+    return tile({href:t.id,no:range(t.lessons),small:'Bài',title:esc(t.title),desc:`Bài ${range(t.lessons)} · ${t.items.length} câu`,side:best===null?'<span class="go">Làm bài →</span>':`<b>${best}/${t.items.length}</b>Cao nhất · ${h.length} lần`});
+  }).join(''), 'Các bài ôn tập tiếp theo sẽ được thêm dần.');
+}
+function kGroups(L){ const max=Math.max(...L.kanji.map(k=>k.b)); const g=[]; for(let i=1;i<=max;i+=L.kgroup) g.push([i,Math.min(i+L.kgroup-1,max)]); return g; }
+function renderKanji(lv){
+  const L = LEVELS[lv]; lastLv = lv;
+  header(`${L.name}　漢字テスト`,'Luyện kanji theo bài, ôn tổng hợp, học âm Hán Việt và 214 bộ thủ','Trình độ '+L.name,lv);
+  const n = radOk.size;
+  const bothu = tile({href:'bothu',no:'部',small:'214',title:'214 bộ thủ',desc:'Thẻ lật và luyện tập tên Hán Việt của bộ thủ',side:`<b>${n}/214</b>đã làm đúng`});
+  if(!L.kanji.length){
+    setTiles([
+      tile({no:'課',small:'Theo bài',title:'漢字テスト theo bài',desc:'Gộp các bài học thành bài test nhỏ',side:'<span class="soonTag">Sắp có</span>',off:1}),
+      tile({no:'総',small:'Tổng hợp',title:'Ôn tổng hợp',desc:'Mỗi lần 30 câu ngẫu nhiên cho tới khi đầy thanh tiến độ',side:'<span class="soonTag">Sắp có</span>',off:1}),
+      tile({no:'越',small:'Hán Việt',title:'Hán Việt',desc:'Thẻ lật kanji của level, mặt sau là âm Hán Việt',side:'<span class="soonTag">Sắp có</span>',off:1}),
+      bothu
+    ].join(''), `Phần kanji ${L.name} sẽ mở khi có danh sách kanji của Sempai House.`);
+    return;
+  }
+  const ok = kSet(store.kOk,lv), known = kSet(store.kKnown,lv), tot = L.kanji.length;
+  const groups = kGroups(L).map(([a,b])=>{
+    const ks = L.kanji.filter(k=>k.b>=a&&k.b<=b), id=`${lv}-k${a}-${b}`;
+    const h = store.hist.filter(x=>x.test===id && x.full && mine(x));
+    const best = h.length ? Math.max(...h.map(x=>x.s)) : null;
+    return tile({href:id,no:`${a}–${b}`,small:'Bài',title:`第${a}〜${b}課　漢字テスト`,desc:`${ks.length} chữ: ${ks.slice(0,8).map(k=>k.c).join(' ')}… · 30 câu ngẫu nhiên`,side:best===null?'<span class="go">Làm bài →</span>':`<b>${best}/30</b>Cao nhất · ${h.length} lần`});
+  });
+  setTiles([
+    `<p class="sec">漢字テスト theo bài</p>`, ...groups,
+    `<p class="sec">Ôn luyện</p>`,
+    tile({href:lv+'-ksou',no:'総',small:'Tổng hợp',title:'Ôn tổng hợp',desc:`Mỗi lần 30 câu ngẫu nhiên trong ${tot} chữ, ưu tiên chữ chưa làm đúng`,side:`<b>${ok.size}/${tot}</b>đã làm đúng`}),
+    tile({href:lv+'-hv',no:'越',small:'Hán Việt',title:'Hán Việt',desc:`Thẻ lật ${tot} chữ kanji ${L.name}, mặt sau là âm Hán Việt`,side:`<b>${known.size}/${tot}</b>đã thuộc`}),
+    bothu
+  ].join(''));
+}
+
+// ===== Câu hỏi kanji (tạo ngẫu nhiên mỗi lần làm)
+const cleanR = r => !/[\/・〜]/.test(r);
+const kEx = k => k.ex.filter(e=>e[0].includes(k.c) && cleanR(e[1]) && e[0]!==e[1]);
+function distract(ans, pool, n=3){ const seen=new Set([ans]), out=[]; for(const x of shuffle(pool)){ if(!seen.has(x)){ seen.add(x); out.push(x); if(out.length===n) break; } } return out; }
+function kItems(lv, pool, n, prefer){
+  const all = LEVELS[lv].kanji, ok = kSet(store.kOk,lv);
+  let picks = prefer ? shuffle(pool.filter(k=>!ok.has(k.c))).concat(shuffle(pool.filter(k=>ok.has(k.c)))) : shuffle(pool);
+  picks = picks.slice(0,n);
+  const types = shuffle(picks.map((_,i)=>[6,7,8,9][i%4]));
+  const allEx = all.flatMap(k=>kEx(k).map(e=>e));
+  return picks.map((k,i)=>{
+    let t = types[i]; const ex = kEx(k);
+    if((t===8||t===9) && !ex.length) t = i%2 ? 6 : 7;
+    const tag = `Bài ${k.b}`;
+    if(t===6){ const near = pool.length>8?pool:all; return {id:i,kj:k.c,part:6,tag,q:k.c,opts:[k.hv,...distract(k.hv,near.filter(x=>x.hv!==k.hv).map(x=>x.hv))],ans:0,vi:''}; }
+    if(t===7){ const near = pool.length>8?pool:all; return {id:i,kj:k.c,part:7,tag,q:k.c,opts:[k.mn,...distract(k.mn,near.filter(x=>x.mn!==k.mn).map(x=>x.mn))],ans:0,vi:''}; }
+    const e = ex[Math.floor(Math.random()*ex.length)];
+    if(t===8) return {id:i,kj:k.c,part:8,tag,q:e[0],opts:[e[1],...distract(e[1],allEx.filter(x=>x[1]!==e[1]).map(x=>x[1]))],ans:0,vi:'nghĩa: '+e[2]};
+    return {id:i,kj:k.c,part:9,tag,q:e[2],opts:[e[0],...distract(e[0],allEx.filter(x=>x[2]!==e[2]&&x[0]!==e[0]).map(x=>x[0]))],ans:0,vi:''};
+  });
+}
+function kTest(lv, a, b){
+  const L = LEVELS[lv];
+  if(a===null){ return {id:lv+'-ksou',title:`${L.name} 漢字 ôn tổng hợp`,lv,kanji:true,gen:()=>kItems(lv,L.kanji,30,true)}; }
+  const pool = L.kanji.filter(k=>k.b>=a&&k.b<=b);
+  return {id:`${lv}-k${a}-${b}`,title:`第${a}〜${b}課　漢字テスト`,lv,kanji:true,gen:()=>kItems(lv,pool,30,false),pool};
+}
+function showKTest(t){
+  T = t; T.items = T.gen(); lastLv = t.lv;
+  const L = LEVELS[t.lv], ok = kSet(store.kOk,t.lv), tot = L.kanji.length;
+  header(T.title, T.id.endsWith('ksou') ? `30 câu ngẫu nhiên trong ${tot} chữ kanji ${L.name} · mỗi lần một đề khác` : `30 câu ngẫu nhiên về ${T.pool.length} chữ kanji của các bài này · mỗi lần một đề khác`, 'Trình độ '+L.name, t.lv+'-kanji');
+  const prog = T.id.endsWith('ksou') ? `<div class="kprog" style="grid-column:1/-1"><p>Tiến độ: đã làm đúng ${ok.size} / ${tot} chữ</p><div class="prog"><span class="pb"><i style="width:${ok.size/tot*100}%"></i></span><b>${Math.round(ok.size/tot*100)}%</b></div></div>` : '';
+  $('parts').innerHTML = prog + `<div><b>4</b>dạng câu: Hán Việt, nghĩa, cách đọc, chọn từ</div><div><b>30</b>câu, tự chấm điểm</div><div><b>${T.id.endsWith('ksou')?'Ưu tiên':'Trộn'}</b>${T.id.endsWith('ksou')?'chữ bạn chưa làm đúng':'câu hỏi mỗi lần làm'}</div>`;
+  syncName(); show('vStart');
+}
+
+// ===== Thẻ lật Hán Việt
+function renderHV(lv){
+  const L = LEVELS[lv]; hvLv = lv; lastLv = lv;
+  header(`${L.name}　漢字 Hán Việt`,`${L.kanji.length} chữ kanji ${L.name} của Sempai House`,'Kanji',lv+'-kanji');
+  const gs = [['Tất cả',0,99],...kGroups(L).map(([a,b])=>[`Bài ${a}–${b}`,a,b])];
+  if(hvGroup>=gs.length) hvGroup=0;
+  $('hvChips').innerHTML = gs.map((g,i)=>`<button class="chip${i===hvGroup?' on':''}" data-g="${i}" data-a="${g[1]}" data-b="${g[2]}">${g[0]}</button>`).join('');
+  renderHVCards(); show('vHV');
+}
+function renderHVCards(){
+  const L = LEVELS[hvLv], known = kSet(store.kKnown,hvLv), hide = $('hvHide').checked;
+  const c = $('hvChips').children[hvGroup], a = c?+c.dataset.a:0, b = c?+c.dataset.b:99;
+  const ks = L.kanji.filter(k=>k.b>=a&&k.b<=b && !(hide&&known.has(k.c)));
+  $('hvKnown').textContent = `Đã thuộc ${known.size} / ${L.kanji.length}`;
+  $('hvGrid').innerHTML = ks.length ? ks.map(k=>{ const e=k.ex[0];
+    return `<div class="fc${known.has(k.c)?' known':''}" data-c="${esc(k.c)}" role="button" tabindex="0" aria-label="Chữ ${esc(k.c)}"><div class="fc-in"><div class="face f"><span class="n">Bài ${k.b}</span><span class="ch">${esc(k.c)}</span></div><div class="face b"><span class="n">${esc(k.c)}</span><span class="hv">${esc(k.hv)}</span><span class="mn">${esc(k.mn)}</span><span class="rd">${esc(k.rd)}</span>${e?`<span class="ex">${esc(e[0])}（${esc(e[1])}）</span>`:''}<button class="mk" data-k="${esc(k.c)}">${known.has(k.c)?'Đã thuộc ✓':'Đã thuộc'}</button></div></div></div>`; }).join('')
+    : '<p style="color:var(--soft)">Bạn đã thuộc hết các chữ trong nhóm này. すごい！</p>';
+}
+function renderChoukai(lv){
+  const L = LEVELS[lv]; lastLv = lv;
+  header(`${L.name}　聴解練習`,'Nghe hội thoại và điền từ còn thiếu','Trình độ '+L.name,lv);
+  $('soonTitle').textContent = 'Phần nghe đang được chuẩn bị';
+  $('soonText').textContent = 'Giáo viên sẽ cập nhật dần file nghe và bài điền từ cho từng bài. Bạn quay lại sau nhé!';
+  show('vSoon');
+}
+
+// ===== 214 bộ thủ
+function renderBothu(){
+  header('214 部首　bộ thủ','Học tên Hán Việt và ý nghĩa của 214 bộ thủ','Kanji', lastLv+'-kanji');
+  $('name2').value = store.name||''; sync2();
+  $('radBar').style.width = (radOk.size/214*100)+'%';
+  $('radNum').textContent = `Đã làm đúng ${radOk.size} / 214`;
+  $('chips').innerHTML = RGROUPS.map((g,i)=>`<button class="chip${i===rgroup?' on':''}" data-g="${i}">${g[0]}</button>`).join('');
+  renderCards();
+  show('vBothu');
+}
+function renderCards(){
+  const f = RGROUPS[rgroup][1], hide = $('hideKnown').checked;
+  const rs = RADS.filter(r=>f(r) && !(hide && radKnown.has(r.n)));
+  $('knownNum').textContent = `Đã thuộc ${radKnown.size} / 214`;
+  $('fcgrid').innerHTML = rs.length ? rs.map(r=>`<div class="fc${radKnown.has(r.n)?' known':''}" data-n="${r.n}" role="button" tabindex="0" aria-label="Bộ số ${r.n}"><div class="fc-in"><div class="face f"><span class="n">${r.n}</span><span class="ch">${esc(r.c)}</span>${r.va?`<span class="va">${esc(r.va)}</span>`:''}</div><div class="face b"><span class="n">${r.n}</span><span class="hv">Bộ ${esc(r.hv)}</span><span class="mn">${esc(r.mn)}</span><span class="st">${r.st} nét</span><button class="mk" data-k="${r.n}">${radKnown.has(r.n)?'Đã thuộc ✓':'Đã thuộc'}</button></div></div></div>`).join('') : '<p style="color:var(--soft)">Bạn đã thuộc hết các bộ trong nhóm này. すごい！</p>';
+}
+function radQuiz(){
+  const fresh = shuffle(RADS.filter(r=>!radOk.has(r.n))), old = shuffle(RADS.filter(r=>radOk.has(r.n)));
+  const pick = fresh.concat(old).slice(0,20);
+  const label = r => `Bộ ${r.hv} – ${r.mn}`;
+  const items = pick.map((r,i)=>{
+    const others = shuffle(RADS.filter(x=>x.n!==r.n)).slice(0,3);
+    const pool = [r,...others];
+    if(Math.random()<.5) return {id:i,rid:r.n,part:4,tag:`Bộ số ${r.n} · ${r.st} nét`,q:r.c,opts:pool.map(label),ans:0,vi:''};
+    return {id:i,rid:r.n,part:5,tag:`Bộ số ${r.n} · ${r.st} nét`,q:label(r),opts:pool.map(x=>x.c),ans:0,vi:''};
+  });
+  return {id:'bothu',title:'214 bộ thủ – luyện tập',items};
+}
+
+// ===== Nghe và điền từ
+const hira = s => s.replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const norm = s => hira(String(s).normalize('NFKC')).replace(/[\s　、。，,．.!?！？「」]/g,'');
+let ck = null;
+function parseCK(lesson){
+  const cands = [], segs = [];
+  lesson.lines.forEach((l,li)=>{
+    if(l==='---'){ segs.push({sep:1}); return; }
+    const parts = []; const re = /\[([^\]]+)\]|\(([^)]+)\)/g; let m, last = 0;
+    while((m = re.exec(l[1]))){
+      if(m.index>last) parts.push({t:l[1].slice(last,m.index)});
+      const spec = (m[1]||m[2]).split('|'), main = spec[0];
+      const acc = [...new Set([plain(main), main.replace(RB,'$2'), ...spec.slice(1)].map(norm))];
+      const b = {main, acc, key:!!m[1]}; parts.push(b); if(!b.key) cands.push(b);
+      last = re.lastIndex;
+    }
+    if(last<l[1].length) parts.push({t:l[1].slice(last)});
+    segs.push({sp:l[0], parts});
+  });
+  return {segs, cands};
+}
+function renderCK(lv, n){
+  const L = LEVELS[lv]; lastLv = lv;
+  const lesson = L.ck.find(x=>x.n===n);
+  header(`${L.name}　聴解練習`,'Chọn bài ở hàng phía trên · nghe hội thoại và điền từ còn thiếu','Trình độ '+L.name,lv);
+  const done = new Set(store.ckDone[lv]||[]), have = new Set(L.ck.map(x=>x.n));
+  let h=''; for(let i=L.ckRange[0];i<=L.ckRange[1];i++) h += `<button class="ckc${have.has(i)?' has':''}${i===n?' on':''}" data-n="${i}" ${have.has(i)?'':'disabled'} role="tab" aria-selected="${i===n}">第${i}課${done.has(i)?'<span class="dn">✓</span>':''}</button>`;
+  $('ckChips').innerHTML = h;
+  $('ckTag').textContent = `Bài ${n} · 会話`;
+  show('vCK');
+  const on = $('ckChips').querySelector('.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  if(!lesson){ $('ckTitle').textContent = `第${n}課`; $('ckBody').hidden = true; $('ckEmpty').hidden = false; ck = null; return; }
+  $('ckBody').hidden = false; $('ckEmpty').hidden = true;
+  store.ckLast[lv] = n; save();
+  $('ckTitle').innerHTML = rb(lesson.title);
+  const au = $('au'); if(!au.src.endsWith(lesson.audio)){ au.src = lesson.audio; }
+  au.playbackRate = +($('vCK').querySelector('.player .chip.on[data-r]')||{dataset:{r:1}}).dataset.r;
+  ck = {lv, n, lesson}; newCK();
+}
+function newCK(){
+  const P = parseCK(ck.lesson);
+  const extra = new Set(shuffle(P.cands).slice(0,2));
+  ck.blanks = [];
+  let lastSp = '';
+  $('ckScript').innerHTML = P.segs.map(sg=>{
+    if(sg.sep) return '<div class="ln sep">・・・・・・</div>';
+    const body = sg.parts.map(pt=>{
+      if(pt.t!==undefined) return rb(pt.t);
+      if(pt.key || extra.has(pt)){ const i = ck.blanks.push(pt)-1; const w = Math.max(3, Math.max(plain(pt.main).length, pt.main.replace(RB,'$2').length)*1.05+1.2);
+        return `<input class="bl" data-i="${i}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ô trống ${i+1}"><span class="ans" data-a="${i}" hidden></span>`; }
+      return rb(pt.main);
+    }).join('');
+    const cont = !sg.sp;
+    return `<div class="ln${cont?' cont':''}"><span class="sp">${sg.sp?rb(sg.sp):''}</span><span>${body}</span></div>`;
+  }).join('');
+  $('ckRes').textContent = `Bài này có ${ck.blanks.length} ô trống.`; $('ckRes').style.color = 'var(--soft)';
+}
+function checkCK(){
+  let ok = 0;
+  ck.blanks.forEach((b,i)=>{ const el = document.querySelector(`.bl[data-i="${i}"]`); const v = norm(el.value);
+    const good = v && b.acc.includes(v); el.classList.toggle('ok',good); el.classList.toggle('ng',!good); if(good) ok++; });
+  const n = ck.blanks.length;
+  $('ckRes').textContent = ok===n ? `Đúng hết ${ok}/${n}! すばらしい！` : `Đúng ${ok}/${n}. Nghe lại và sửa các ô màu đỏ nhé.`;
+  $('ckRes').style.color = ok===n ? 'var(--ok)' : 'var(--rose)';
+  if(ok===n){ const a = store.ckDone[ck.lv]||(store.ckDone[ck.lv]=[]); if(!a.includes(ck.n)){ a.push(ck.n); save(); const c=$('ckChips').querySelector(`[data-n="${ck.n}"]`); if(c) c.insertAdjacentHTML('beforeend','<span class="dn">✓</span>'); } }
+}
+function showCK(){
+  ck.blanks.forEach((b,i)=>{ const s = document.querySelector(`.ans[data-a="${i}"]`); s.innerHTML = '→ '+rb(b.main); s.hidden = false; });
+}
+
+// ===== Router
+function route(){
+  const h = location.hash.slice(1);
+  T = null;
+  const test = ALLTESTS.find(t=>t.id===h && t.items.length);
+  if(test){
+    T = test; lastLv = test.lv;
+    header(T.title,`Ôn tập từ vựng bài ${range(T.lessons)} · ${T.items.length} câu`,'Trình độ '+LEVELS[test.lv].name,test.lv+'-goi');
+    const c = {1:0,2:0,3:0}; T.items.forEach(q=>c[q.part]++);
+    $('parts').innerHTML = `<div><b>${c[1]}</b>Nghĩa của từ: chọn nghĩa tiếng Việt</div><div><b>${c[2]}</b>Chọn từ tiếng Nhật đúng nghĩa</div><div><b>${c[3]}</b>Điền từ thích hợp vào câu</div>`;
+    syncName(); show('vStart');
+  }
+  else if(h==='bothu'){ T = {id:'bothu',title:'214 bộ thủ – luyện tập',items:[]}; renderBothu(); }
+  else if(/^(n\d)-k(\d+)-(\d+)$/.test(h) && LEVELS[h.slice(0,2)] && LEVELS[h.slice(0,2)].kanji.length){ const m=h.match(/^(n\d)-k(\d+)-(\d+)$/); showKTest(kTest(m[1],+m[2],+m[3])); }
+  else if(/^(n\d)-ksou$/.test(h) && LEVELS[h.slice(0,2)] && LEVELS[h.slice(0,2)].kanji.length){ showKTest(kTest(h.slice(0,2),null)); }
+  else if(/^(n\d)-ky-([a-z]+)$/.test(h) && LEVELS[h.slice(0,2)] && LEVELS[h.slice(0,2)].ky.length){ renderKY(h.slice(0,2), h.split('-')[2]); }
+  else if(/^(n\d)-katsuyou$/.test(h) && LEVELS[h.slice(0,2)] && LEVELS[h.slice(0,2)].ky.length){ const lv=h.slice(0,2); renderKY(lv, store.kyLast[lv]); }
+  else if(/^(n\d)-ck-(\d+)$/.test(h) && LEVELS[h.slice(0,2)]){ renderCK(h.slice(0,2), +h.split('-')[2]); }
+  else if(/^(n\d)-choukai$/.test(h) && LEVELS[h.slice(0,2)] && LEVELS[h.slice(0,2)].ck.length){ const lv=h.slice(0,2), L=LEVELS[lv]; renderCK(lv, store.ckLast[lv] || L.ck[0].n); }
+  else if(/^(n\d)-hv$/.test(h) && LEVELS[h.slice(0,2)] && LEVELS[h.slice(0,2)].kanji.length){ renderHV(h.slice(0,2)); }
+  else if(LEVELS[h]) renderLevel(h);
+  else { const m = h.match(/^(n\d)-(goi|kanji|choukai)$/);
+    if(m && LEVELS[m[1]]) ({goi:renderGoi,kanji:renderKanji,choukai:renderChoukai})[m[2]](m[1]);
+    else renderHomeView(); }
+  renderHist(h);
+}
+
+function renderHist(h){
+  let filt = null;
+  if(T) filt = x=>x.test===T.id;
+  else { const m = (h||'').match(/^(n\d)-goi$/); if(m){ const ids = new Set(LEVELS[m[1]].goi.map(t=>t.id)); filt = x=>ids.has(x.test); } }
+  $('hist').hidden = !filt;
+  if(!filt) return;
+  const rows = store.hist.filter(x=>mine(x) && filt(x)).slice().reverse();
+  const box = $('hList');
+  if(!rows.length){ box.innerHTML = '<p class="empty">Chưa có lần làm bài nào trên máy này.</p>'; $('hClear').hidden = true; return; }
+  box.innerHTML = rows.slice(0,20).map(x=>`<div class="hrow"><span>${T?'Lần làm bài':`<span class="jp">${esc(titleOf(x.test))}</span>`}<small>${fmt(x.t)}${x.full?'':' · ôn câu sai'}</small></span><span class="hb"><i style="width:${Math.round(x.s/x.n*100)}%"></i></span><b>${x.s} / ${x.n}</b></div>`).join('');
+  $('hClear').hidden = false;
+  $('hClear').dataset.filter = h||'';
+}
+
+// ===== Quiz engine
+function start(qs, isFull){
+  full = isFull;
+  const sh = (T.id==='bothu'||T.gen) ? true : $('shuf').checked;
+  list = (sh ? shuffle(qs) : qs.slice()).map(q=>{ const o=q.opts.map((t,i)=>({t,ok:i===q.ans})); return {...q, o: sh ? shuffle(o) : o}; });
+  idx=0; score=0; wrong=[]; picks={};
+  $('back').hidden=false; $('back').textContent='← Thoát bài làm';
+  show('vQuiz'); renderQ();
+}
+function renderQ(){
+  const q = list[idx]; answered=false;
+  $('qNum').textContent = `Câu ${idx+1} / ${list.length}`;
+  $('qScore').textContent = `Đúng: ${score}`;
+  $('qBar').style.width = (idx/list.length*100)+'%';
+  $('qPart').textContent = PARTS[q.part];
+  $('qLesson').textContent = q.tag;
+  $('qHint').textContent = q.vi ? `${HINTS[q.part]} (${q.vi})` : HINTS[q.part] + (q.part===1?' Từ dưới đây nghĩa là gì?':'');
+  $('qText').innerHTML =
+    q.part===4||q.part===6||q.part===7 ? `<span class="bigc">${esc(q.q)}</span>` :
+    q.part===8 ? `<span class="bigc" style="font-size:clamp(44px,10vw,64px)">${esc(q.q)}</span>` :
+    q.part===9 ? `<span style="font-family:'Be Vietnam Pro',sans-serif">"${esc(q.q)}" là:</span>` :
+    q.part===2 ? `<span style="font-family:'Be Vietnam Pro',sans-serif">"${esc(q.q)}" là:</span>` :
+    q.part===5 ? `<span style="font-family:'Be Vietnam Pro',sans-serif">${esc(q.q)}</span>` :
+    rb(q.q).replace('＿＿','<span class="blank" aria-label="chỗ trống"></span>');
+  const cls = q.part===1||q.part===4||q.part===6||q.part===7 ? '' : q.part===5 ? ' jp big' : q.part===8||q.part===9 ? ' jp mid' : ' jp';
+  $('qOpts').innerHTML = q.o.map((o,i)=>`<button class="opt${cls}" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${rb(o.t)}</span></button>`).join('');
+  $('qFb').textContent=''; $('qFb').className=''; $('next').hidden = true;
+  $('next').textContent = idx===list.length-1 ? 'Xem kết quả →' : 'Câu tiếp →';
+}
+function pick(i){
+  if(answered) return; answered=true;
+  const q = list[idx], btns=[...$('qOpts').children];
+  btns.forEach((b,j)=>{ b.disabled=true; if(q.o[j].ok) b.classList.add('right'); });
+  if(q.o[i].ok){ score++; $('qFb').textContent='Chính xác! よくできました'; $('qFb').className='y'; if(q.rid){ radOk.add(q.rid); saveRad(); } if(q.kj) kAdd(store.kOk,T.lv,q.kj); }
+  else { btns[i].classList.add('wrong'); wrong.push(q); picks[q.id]=q.o[i].t; $('qFb').textContent='Chưa đúng, đáp án: '+plain(q.o.find(o=>o.ok).t); $('qFb').className='n'; }
+  $('qScore').textContent = `Đúng: ${score}`;
+  $('next').hidden=false; $('next').focus();
+}
+function finish(){
+  const n=list.length, pct=Math.round(score/n*100);
+  store.hist.push({test:T.id,name:store.name,t:Date.now(),s:score,n,full});
+  if(store.hist.length>400) store.hist = store.hist.slice(-400);
+  save(); renderHist(location.hash.slice(1));
+  $('ring').style.setProperty('--p',pct);
+  $('rScore').textContent = score;
+  $('ring').querySelector('small').textContent = `/ ${n} câu`;
+  $('rTitle').textContent = pct===100 ? 'Tuyệt vời, đúng hết! すばらしい！' : pct>=80 ? 'Rất tốt! よくできました' : pct>=50 ? 'Khá ổn, cố thêm chút nữa nhé!' : 'Ôn lại một chút rồi thử lần nữa nhé!';
+  $('rSub').textContent = `${pct}% · ${full?'Bài làm đầy đủ':'Ôn câu sai'} · ${fmt(Date.now())}` + (T.id==='bothu' ? ` · Bộ thủ đã làm đúng: ${radOk.size}/214` : '') + (T.kanji ? ` · Kanji đã làm đúng: ${kSet(store.kOk,T.lv).size}/${LEVELS[T.lv].kanji.length}` : '');
+  $('again').textContent = T.id==='bothu'||T.gen ? (T.gen?'30 câu mới':'20 câu mới') : 'Làm lại từ đầu';
+  $('redo').hidden = !wrong.length;
+  $('copyMsg').textContent=''; $('copyBox').hidden=true;
+  $('wTitle').hidden = !wrong.length;
+  $('wList').innerHTML = wrong.length ? wrong.map(q=>{
+    const right=q.o.find(o=>o.ok).t;
+    const vnStem = q.part===2||q.part===5||q.part===9, vnOpt = q.part===1||q.part===4||q.part===6||q.part===7;
+    const stem = q.part===2||q.part===9 ? '"'+esc(q.q)+'"' : q.part===5 ? esc(q.q) : rb(q.q);
+    const big = q.part===4||q.part===6||q.part===7 ? ' style="font-size:30px"' : '';
+    return `<li><span class="${vnStem?'':'jp'}"${big}>${stem}</span><span><span class="x ${vnOpt?'':'jp'}">${rb(picks[q.id])}</span> → <span class="a ${vnOpt?'':'jp'}">${rb(right)}</span></span><small>${esc(q.tag)} · ${PARTS[q.part]}</small></li>`;
+  }).join('') : '<li class="allok">Không có câu sai nào. がんばりましたね！</li>';
+  $('back').textContent='← Quay lại';
+  show('vResult');
+}
+function resultText(){
+  const n=list.length;
+  let t = `[Sempai House] ${T.title.replace(/　/g,' ')}\nKết quả: ${score}/${n} (${Math.round(score/n*100)}%)${full?'':' – ôn câu sai'}\nThời gian: ${fmt(Date.now())}`;
+  if(wrong.length) t += `\nCâu sai: ` + wrong.map(q=>q.part===2||q.part===5||q.part===9?q.q:plain(q.q).replace(/[「」]/g,'')).join(' / ');
+  return t;
+}
+
+// ===== Events
+const nameIn = $('name');
+nameIn.value = store.name||'';
+function syncName(){ $('go').disabled=false; $('startHint').textContent = `${T?T.items.length:30} câu, khoảng ${T?Math.max(5,Math.round(T.items.length/2)):15} phút`; }
+function sync2(){ $('radGo').disabled = false; }
+nameIn.addEventListener('input', syncName);
+nameIn.addEventListener('change', ()=>{ store.name=nameIn.value.trim(); save(); renderHist(location.hash.slice(1)); });
+nameIn.addEventListener('keydown', e=>{ if(e.key==='Enter' && !$('go').disabled) $('go').click(); });
+$('name2').addEventListener('input', sync2);
+$('name2').addEventListener('change', ()=>{ store.name=$('name2').value.trim(); nameIn.value=store.name; save(); renderHist('bothu'); });
+$('tiles').addEventListener('click', e=>{ const b=e.target.closest('.tile'); if(!b || b.classList.contains('off') || !b.dataset.h) return; const h=b.dataset.h;
+  if(LOCK[h] && !store.unlocked.includes(h)){ showLock(h); return; }
+  location.hash = h; });
+$('lockForm').addEventListener('submit', async e=>{ e.preventDefault();
+  const v = $('lockIn').value.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+  if(!v){ $('lockErr').textContent='Bạn chưa nhập mã.'; return; }
+  let ok=false; try{ ok = (await sha('sempai:'+v)) === LOCK[lockLv]; }catch(err){ $('lockErr').textContent='Trình duyệt này không kiểm tra được mã, bạn thử trình duyệt khác nhé.'; return; }
+  if(!ok){ $('lockErr').textContent='Mã chưa đúng, bạn kiểm tra lại nhé.'; $('lockIn').select(); return; }
+  if(!store.unlocked.includes(lockLv)){ store.unlocked.push(lockLv); save(); }
+  if(location.hash.slice(1)===lockLv) route(); else location.hash = lockLv; });
+$('back').addEventListener('click', ()=>{ if(!$('vQuiz').hidden || !$('vResult').hidden){ route(); return; } location.hash = parent; });
+$('go').addEventListener('click', ()=>{ start(T.items,true); });
+$('radGo').addEventListener('click', ()=>{ T = radQuiz(); start(T.items,true); });
+$('qOpts').addEventListener('click', e=>{ const b=e.target.closest('.opt'); if(b) pick(+b.dataset.i); });
+$('next').addEventListener('click', ()=>{ if(idx<list.length-1){ idx++; renderQ(); } else finish(); });
+document.addEventListener('keydown', e=>{
+  if($('vQuiz').hidden || e.target===nameIn || e.target===$('name2')) return;
+  if(!answered && ['1','2','3','4'].includes(e.key)) pick(+e.key-1);
+  else if(answered && e.key==='Enter' && document.activeElement!==$('next')) $('next').click();
+});
+$('again').addEventListener('click', ()=>{ if(T.id==='bothu') T = radQuiz(); else if(T.gen) T.items = T.gen(); start(T.items,true); });
+$('redo').addEventListener('click', ()=>{ const ids=new Set(wrong.map(q=>q.id)); start(T.items.filter(q=>ids.has(q.id)),false); });
+$('copy').addEventListener('click', async ()=>{
+  const t=resultText();
+  try{ await navigator.clipboard.writeText(t); $('copyMsg').textContent='Đã sao chép! Dán vào group lớp để gửi giáo viên nhé.'; $('copyBox').hidden=true; }
+  catch(e){ $('copyBox').hidden=false; $('copyBox').value=t; $('copyBox').select(); $('copyMsg').textContent='Hãy bôi đen đoạn dưới và sao chép thủ công.'; }
+});
+$('hClear').addEventListener('click', ()=>{
+  const b=$('hClear');
+  if(b.dataset.sure){
+    const h=b.dataset.filter; let ids;
+    if(T) ids=new Set([T.id]); else { const m=h.match(/^(n\d)-goi$/); ids=new Set(m?LEVELS[m[1]].goi.map(t=>t.id):[]); }
+    store.hist = store.hist.filter(x=>!(mine(x) && ids.has(x.test))); save(); renderHist(h);
+    if(/-goi$/.test(h)) renderGoi(h.slice(0,2));
+    delete b.dataset.sure; b.textContent='Xoá lịch sử trên máy này';
+  } else { b.dataset.sure='1'; b.textContent='Bấm lần nữa để xác nhận xoá'; }
+});
+$('chips').addEventListener('click', e=>{ const c=e.target.closest('.chip'); if(!c) return; rgroup=+c.dataset.g; [...$('chips').children].forEach((x,i)=>x.classList.toggle('on',i===rgroup)); renderCards(); });
+$('hideKnown').addEventListener('change', renderCards);
+$('fcgrid').addEventListener('click', e=>{
+  const k=e.target.closest('.mk');
+  if(k){ e.stopPropagation(); const n=+k.dataset.k; radKnown.has(n)?radKnown.delete(n):radKnown.add(n); saveRad(); const card=k.closest('.fc'); card.classList.toggle('known',radKnown.has(n)); k.textContent=radKnown.has(n)?'Đã thuộc ✓':'Đã thuộc'; $('knownNum').textContent=`Đã thuộc ${radKnown.size} / 214`; return; }
+  const c=e.target.closest('.fc'); if(c) c.classList.toggle('on');
+});
+$('fcgrid').addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.classList.contains('fc')){ e.preventDefault(); e.target.classList.toggle('on'); } });
+$('hvChips').addEventListener('click', e=>{ const c=e.target.closest('.chip'); if(!c) return; hvGroup=+c.dataset.g; [...$('hvChips').children].forEach((x,i)=>x.classList.toggle('on',i===hvGroup)); renderHVCards(); });
+$('hvHide').addEventListener('change', renderHVCards);
+$('hvGrid').addEventListener('click', e=>{
+  const k=e.target.closest('.mk');
+  if(k){ e.stopPropagation(); const c=k.dataset.k, kn=kSet(store.kKnown,hvLv); kn.has(c)?kDel(store.kKnown,hvLv,c):kAdd(store.kKnown,hvLv,c); const now=kSet(store.kKnown,hvLv).has(c); const card=k.closest('.fc'); card.classList.toggle('known',now); k.textContent=now?'Đã thuộc ✓':'Đã thuộc'; $('hvKnown').textContent=`Đã thuộc ${kSet(store.kKnown,hvLv).size} / ${LEVELS[hvLv].kanji.length}`; return; }
+  const c=e.target.closest('.fc'); if(c) c.classList.toggle('on');
+});
+$('hvGrid').addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e.target.classList.contains('fc')){ e.preventDefault(); e.target.classList.toggle('on'); } });
+$('ckChips').addEventListener('click', e=>{ const c=e.target.closest('.ckc'); if(c && !c.disabled) location.hash = `${lastLv}-ck-${c.dataset.n}`; });
+$('ckBack').addEventListener('click', ()=>{ const a=$('au'); a.currentTime = Math.max(0, a.currentTime-5); });
+document.querySelectorAll('#vCK .player .chip[data-r]').forEach(b=>b.addEventListener('click', ()=>{ document.querySelectorAll('#vCK .player .chip[data-r]').forEach(x=>x.classList.toggle('on',x===b)); $('au').playbackRate = +b.dataset.r; }));
+$('au').addEventListener('loadedmetadata', ()=>{ const on=document.querySelector('#vCK .player .chip.on[data-r]'); if(on) $('au').playbackRate=+on.dataset.r; });
+$('ckCheck').addEventListener('click', checkCK);
+$('ckShow').addEventListener('click', showCK);
+$('ckNew').addEventListener('click', newCK);
+$('ckScript').addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.classList.contains('bl') && !e.isComposing){ e.preventDefault(); const nx=document.querySelector(`.bl[data-i="${+e.target.dataset.i+1}"]`); if(nx) nx.focus(); else checkCK(); } });
+$('ckScript').addEventListener('input', e=>{ if(e.target.classList.contains('bl')) e.target.classList.remove('ok','ng'); });
+$('kyChips').addEventListener('click', e=>{ const c=e.target.closest('.kyc'); if(c) location.hash = `${lastLv}-ky-${c.dataset.k}`; });
+$('kyLearn').addEventListener('toggle', ()=>{ if(!$('vKY').hidden && store.kyOpen !== $('kyLearn').open){ store.kyOpen = $('kyLearn').open; save(); } });
+$('kyAnsBox').addEventListener('click', e=>{ const g=e.target.closest('.opt'); if(g){ kyAnswer(g.dataset.g); return; } if(e.target.id==='kyCheck') kyAnswer($('kyIn').value); });
+$('kyAnsBox').addEventListener('keydown', e=>{ if(e.target.id==='kyIn' && e.key==='Enter' && !e.isComposing && e.keyCode!==229){ e.preventDefault(); kyAnswer(e.target.value); } });
+$('kyNext').addEventListener('click', ()=>{ if(ky.idx < ky.list.length-1){ ky.idx++; kyQ(); } else kyFinish(); });
+$('kyEnd').addEventListener('click', e=>{ if(e.target.id==='kyMore') kyRound(); });
+$('kyRange').addEventListener('change', ()=>{ store.kyRange[ky.lv] = +$('kyRange').value; save(); kyRound(); });
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
